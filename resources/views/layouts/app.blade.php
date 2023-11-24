@@ -167,6 +167,7 @@
     <script src="{{ asset('assets/js/sweetalert2.all.min.js') }}"></script>
 
     <input type="hidden" name="ws_url" value="{{ env('WS_URL') }}">
+    <input type="hidden" name="apk_name" value="{{ env('APP_NAME') }}">
 
     <script>
         var win = navigator.platform.indexOf('Win') > -1;

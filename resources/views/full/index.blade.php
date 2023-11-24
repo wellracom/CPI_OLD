@@ -295,7 +295,8 @@
                 btn_open_1 = "",
                 btn_close_1 = "",
                 btn_open_2 = "",
-                btn_close_2 = "";
+                btn_close_2 = "",
+                apk_name = $("input[name=apk_name]").val();;
 
             function wsBarrierGate(JB = null) {
                 if (JB == null) {
@@ -359,6 +360,8 @@
                 });
 
                 wsBarrierGate("JB1");
+
+                console.log(apk_name);
 
                 $(document).on("click", ".btn-open-left", function(e) {
                     e.preventDefault();
