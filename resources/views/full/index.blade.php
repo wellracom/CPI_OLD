@@ -39,18 +39,18 @@
                                     <div class="form-group">
                                         <label>Title</label>
                                         <input type="text" readonly class="form-control text-center text-cc bg_val"
-                                            value="Barrier Gate 1">
+                                            value="Jembatan Timbang 1">
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label for="">Search Barrier Gate</label>
+                                        <label for="">Search Jembatan Timbang</label>
                                         <div class="col-md-12">
                                             <select name="select_bg" class="form-select select-bg">
-                                                <option value="JB1">Barrier Gate 1</option>
-                                                <option value="JB2">Barrier Gate 2</option>
-                                                <option value="JB3">Barrier Gate 3</option>
-                                                <option value="JB4">Barrier Gate 4</option>
+                                                <option value="JB1">Jembatan Timbang 1</option>
+                                                <option value="JB2">Jembatan Timbang 2</option>
+                                                <option value="JB3">Jembatan Timbang 3</option>
+                                                <option value="JB4">Jembatan Timbang 4</option>
                                             </select>
                                         </div>
                                     </div>
@@ -58,25 +58,25 @@
                             </div>
                             <div class="row align-items-center">
 
-                                <div class="col-lg-3 col-sm-12">
+                                <div class="col-lg-3 col-sm-12 row-btn-right">
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                        data-type="open" data-action="BG2">Open
+                                        data-tipe="open" data-action="BG2">Open
                                         Gate 2</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                        data-type="close" data-action="BG2">Close
+                                        data-tipe="close" data-action="BG2">Close
                                         Gate 2</a>
                                 </div>
                                 <div class="col-lg-6 col-sm-12 d-flex justify-content-center p-0 m-0" id="bg-svg"></div>
-                                <div class="col-lg-3 col-sm-12">
+                                <div class="col-lg-3 col-sm-12 row-btn-left">
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                        data-type="open" data-action="BG1">Open
+                                        data-tipe="open" data-action="BG1">Open
                                         Gate 1</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                        data-type="close" data-action="BG1">Close
+                                        data-tipe="close" data-action="BG1">Close
                                         Gate 1</a>
                                 </div>
                             </div>
@@ -334,10 +334,16 @@
 
                 });
 
-                ws.onclose = function() {
+                ws.onclose = function(event) {
                     // connection closed, discard old websocket and create a new one in 5s
                     ws = null
-                    setTimeout(wsBarrierGate, 5000)
+                    // Attempt to reconnect after a delay (e.g., 5 seconds)
+                    setTimeout(() => {
+                        console.log('Attempting to reconnect...');
+                        $("#bg-svg").html("");
+                        wsBarrierGate(JB);
+                    }, 5000);
+                    // setTimeout(wsBarrierGate, 5000, JB)
                 }
 
                 ws.error = function(err) {
@@ -354,29 +360,101 @@
 
                 wsBarrierGate("JB1");
 
-                $(".btn-open-left").click(function(e) {
+                $(document).on("click", ".btn-open-left", function(e) {
                     e.preventDefault();
-                    let type = $(this).data('type');
+                    let tipe = $(this).data('tipe');
                     let action = $(this).data('action');
-                    console.log(val_bg, type, action);
+
+                    $.ajax({
+                        type: "post",
+                        url: '{{ route('get_bearier1') }}',
+                        data: {
+                            tipe: tipe,
+                            action: action,
+                            cache: false,
+                            from: "web-btn",
+                        },
+                        dataType: "json",
+                        success: function(res) {
+                            console.log(res);
+                            return;
+                        },
+                        error: function(err) {
+                            console.log(err);
+                        }
+                    });
                 });
-                $(".btn-close-left").click(function(e) {
+                $(document).on("click", ".btn-close-left", function(e) {
                     e.preventDefault();
-                    let type = $(this).data('type');
+                    let tipe = $(this).data('tipe');
                     let action = $(this).data('action');
-                    console.log(val_bg, type, action);
+
+                    $.ajax({
+                        type: "post",
+                        url: '{{ route('get_bearier1') }}',
+                        data: {
+                            tipe: tipe,
+                            action: action,
+                            cache: false,
+                            from: "web-btn",
+                        },
+                        dataType: "json",
+                        success: function(res) {
+                            console.log(res);
+                            return;
+                        },
+                        error: function(err) {
+                            console.log(err);
+                        }
+                    });
                 });
-                $(".btn-open-right").click(function(e) {
+                $(document).on("click", ".btn-open-right", function(e) {
                     e.preventDefault();
-                    let type = $(this).data('type');
+                    let tipe = $(this).data('tipe');
                     let action = $(this).data('action');
-                    console.log(val_bg, type, action);
+
+                    $.ajax({
+                        type: "post",
+                        url: '{{ route('get_bearier1') }}',
+                        data: {
+                            tipe: tipe,
+                            action: action,
+                            cache: false,
+                            from: "web-btn",
+                        },
+                        dataType: "json",
+                        success: function(res) {
+                            console.log(res);
+                            return;
+                        },
+                        error: function(err) {
+                            console.log(err);
+                        }
+                    });
                 });
-                $(".btn-close-right").click(function(e) {
+                $(document).on("click", ".btn-close-right", function(e) {
                     e.preventDefault();
-                    let type = $(this).data('type');
+                    let tipe = $(this).data('tipe');
                     let action = $(this).data('action');
-                    console.log(val_bg, type, action);
+
+                    $.ajax({
+                        type: "post",
+                        url: '{{ route('get_bearier1') }}',
+                        data: {
+                            tipe: tipe,
+                            action: action,
+                            cache: false,
+                            from: "web-btn",
+                        },
+                        dataType: "json",
+                        success: function(res) {
+                            console.log(res);
+                            return;
+                        },
+                        error: function(err) {
+                            console.log(err);
+                        }
+                    });
                 });
 
                 // SEARCH BY JEMBATAN TIMBANG
@@ -384,54 +462,91 @@
                     e.preventDefault();
                     let val = $(this).val();
                     val_bg = val;
-
+                    $(".row-btn-left").html("");
+                    $(".row-btn-right").html("");
                     if (val == "JB1") {
-                        $(".bg_val").val("Barrier Gate 1");
+                        $(".bg_val").val("Jembatan Timbang 1");
                         $("#bg-svg").html("");
-                        $(".btn-open-left").html("Open Gate 1");
-                        $(".btn-close-left").html("Close Gate 1");
-                        $(".btn-open-right").html("Open Gate 2");
-                        $(".btn-close-right").html("Close Gate 2");
-                        $(".btn-open-left").attr("data-action", "BG1");
-                        $(".btn-close-left").attr("data-action", "BG1");
-                        $(".btn-open-right").attr("data-action", "BG2");
-                        $(".btn-close-right").attr("data-action", "BG2");
+                        $(".row-btn-left").html(` <a href="javascript:void(0)"
+                                        class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
+                                        data-tipe="open" data-action="BG1">Open
+                                        Gate 1</a>
+                                    <a href="javascript:void(0)"
+                                        class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
+                                        data-tipe="close" data-action="BG1">Close
+                                        Gate 1</a>`);
+                        $(".row-btn-right").html(` <a href="javascript:void(0)"
+                                        class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
+                                        data-tipe="open" data-action="BG2">Open
+                                        Gate 2</a>
+                                    <a href="javascript:void(0)"
+                                        class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
+                                        data-tipe="close" data-action="BG2">Close
+                                        Gate 2</a>`);
+
                         wsBarrierGate("JB1");
                     } else if (val == "JB2") {
-                        $(".bg_val").val("Barrier Gate 2");
+                        $(".bg_val").val("Jembatan Timbang 2");
                         $("#bg-svg").html("");
-                        $(".btn-open-left").html("Open Gate 3");
-                        $(".btn-close-left").html("Close Gate 3");
-                        $(".btn-open-right").html("Open Gate 4");
-                        $(".btn-close-right").html("Close Gate 4");
-                        $(".btn-open-left").attr("data-action", "BG3");
-                        $(".btn-close-left").attr("data-action", "BG3");
-                        $(".btn-open-right").attr("data-action", "BG4");
-                        $(".btn-close-right").attr("data-action", "BG4");
+                        $(".row-btn-left").html(` <a href="javascript:void(0)"
+                                        class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
+                                        data-tipe="open" data-action="BG3">Open
+                                        Gate 3</a>
+                                    <a href="javascript:void(0)"
+                                        class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
+                                        data-tipe="close" data-action="BG3">Close
+                                        Gate 3</a>`);
+                        $(".row-btn-right").html(` <a href="javascript:void(0)"
+                                        class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
+                                        data-tipe="open" data-action="BG4">Open
+                                        Gate 4</a>
+                                    <a href="javascript:void(0)"
+                                        class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
+                                        data-tipe="close" data-action="BG4">Close
+                                        Gate 4</a>`);
+
                         wsBarrierGate("JB2");
                     } else if (val == "JB3") {
-                        $(".bg_val").val("Barrier Gate 3");
+                        $(".bg_val").val("Jembatan Timbang 3");
                         $("#bg-svg").html("");
-                        $(".btn-open-left").html("Open Gate 5");
-                        $(".btn-close-left").html("Close Gate 5");
-                        $(".btn-open-right").html("Open Gate 6");
-                        $(".btn-close-right").html("Close Gate 6");
-                        $(".btn-open-left").attr("data-action", "BG5");
-                        $(".btn-close-left").attr("data-action", "BG5");
-                        $(".btn-open-right").attr("data-action", "BG6");
-                        $(".btn-close-right").attr("data-action", "BG6");
+                        $(".row-btn-left").html(` <a href="javascript:void(0)"
+                                        class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
+                                        data-tipe="open" data-action="BG5">Open
+                                        Gate 5</a>
+                                    <a href="javascript:void(0)"
+                                        class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
+                                        data-tipe="close" data-action="BG5">Close
+                                        Gate 5</a>`);
+                        $(".row-btn-right").html(` <a href="javascript:void(0)"
+                                        class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
+                                        data-tipe="open" data-action="BG6">Open
+                                        Gate 6</a>
+                                    <a href="javascript:void(0)"
+                                        class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
+                                        data-tipe="close" data-action="BG6">Close
+                                        Gate 6</a>`);
+
                         wsBarrierGate("JB3");
                     } else if (val == "JB4") {
-                        $(".bg_val").val("Barrier Gate 4");
+                        $(".bg_val").val("Jembatan Timbang 4");
                         $("#bg-svg").html("");
-                        $(".btn-open-left").html("Open Gate 7");
-                        $(".btn-close-left").html("Close Gate 7");
-                        $(".btn-open-right").html("Open Gate 8");
-                        $(".btn-close-right").html("Close Gate 8");
-                        $(".btn-open-left").attr("data-action", "BG7");
-                        $(".btn-close-left").attr("data-action", "BG7");
-                        $(".btn-open-right").attr("data-action", "BG8");
-                        $(".btn-close-right").attr("data-action", "BG8");
+                        $(".row-btn-left").html(` <a href="javascript:void(0)"
+                                        class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
+                                        data-tipe="open" data-action="BG7">Open
+                                        Gate 7</a>
+                                    <a href="javascript:void(0)"
+                                        class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
+                                        data-tipe="close" data-action="BG7">Close
+                                        Gate 7</a>`);
+                        $(".row-btn-right").html(` <a href="javascript:void(0)"
+                                        class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
+                                        data-tipe="open" data-action="BG8">Open
+                                        Gate 8</a>
+                                    <a href="javascript:void(0)"
+                                        class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
+                                        data-tipe="close" data-action="BG8">Close
+                                        Gate 8</a>`);
+
                         wsBarrierGate("JB4");
                     } else {
                         $(".bg_val").val("Barrier Gate Not Found!");

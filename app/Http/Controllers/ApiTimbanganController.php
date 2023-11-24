@@ -33,11 +33,11 @@ class ApiTimbanganController extends Controller
                     $log->arrival_date = date('Y-m-d');
                     $log->date_at = date('Y-m-d');
                     if ($request->tipe == 'close') {
-                        $log->status = $action == 'BG1' ? "close gate 1 - by Dashboard Web | {$name}" : ($action == 'BG2' ? "close gate 2 - by Dashboard Web | {$name}" : "");
-                        $log->next_status = $action == 'BG1' ? "close gate 1 - by Dashboard Web | {$name}" : ($action == 'BG2' ? "close gate 2 - by Dashboard Web | {$name}" : "");
+                        $log->status = "close gate {$action} - by Dashboard Web | {$name}";
+                        $log->next_status = "close gate {$action} - by Dashboard Web | {$name}";
                     } else {
-                        $log->status = $action == 'BG1' ? "open gate 1 - by Dashboard Web | {$name}" : ($action == 'BG2' ? "open gate 2 - by Dashboard Web | {$name}" : "");
-                        $log->next_status = $action == 'BG1' ? "open gate 1 - by Dashboard Web | {$name}" : ($action == 'BG2' ? "open gate 2 - by Dashboard Web | {$name}" : "");
+                        $log->status = "open gate {$action} - by Dashboard Web | {$name}";
+                        $log->next_status = "open gate {$action} - by Dashboard Web | {$name}";
                     }
                     $log->code_bg = 0;
                     $log->save();
