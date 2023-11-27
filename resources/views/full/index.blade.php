@@ -494,12 +494,10 @@
                     $(".row-btn-left").html("");
                     $(".row-btn-right").html("");
                     // BARRIER_GATE_KRIAN_PRODUCTION, BARRIER_GATE_KRIAN_DEVELOPMENT
-                    if (apk_name == "BARRIER_GATE_KRIAN_PRODUCTION" || apk_name ==
-                        "BARRIER_GATE_KRIAN_DEVELOPMENT") {
-                        if (val == "JB1") {
-                            $(".bg_val").val("Jembatan Timbang 1");
-                            $("#bg-svg").html("");
-                            $(".row-btn-left").html(` <a href="javascript:void(0)"
+                    if (val == "JB1") {
+                        $(".bg_val").val("Jembatan Timbang 1");
+                        $("#bg-svg").html("");
+                        $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
                                         data-tipe="open" data-action="BG1">Open
                                         Gate 1</a>
@@ -507,7 +505,7 @@
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
                                         data-tipe="close" data-action="BG1">Close
                                         Gate 1</a>`);
-                            $(".row-btn-right").html(` <a href="javascript:void(0)"
+                        $(".row-btn-right").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
                                         data-tipe="open" data-action="BG2">Open
                                         Gate 2</a>
@@ -516,11 +514,11 @@
                                         data-tipe="close" data-action="BG2">Close
                                         Gate 2</a>`);
 
-                            wsBarrierGate("JB1");
-                        } else if (val == "JB2") {
-                            $(".bg_val").val("Jembatan Timbang 2");
-                            $("#bg-svg").html("");
-                            $(".row-btn-left").html(` <a href="javascript:void(0)"
+                        wsBarrierGate("JB1");
+                    } else if (val == "JB2") {
+                        $(".bg_val").val("Jembatan Timbang 2");
+                        $("#bg-svg").html("");
+                        $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
                                         data-tipe="open" data-action="BG3">Open
                                         Gate 3</a>
@@ -528,7 +526,7 @@
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
                                         data-tipe="close" data-action="BG3">Close
                                         Gate 3</a>`);
-                            $(".row-btn-right").html(` <a href="javascript:void(0)"
+                        $(".row-btn-right").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
                                         data-tipe="open" data-action="BG4">Open
                                         Gate 4</a>
@@ -537,11 +535,11 @@
                                         data-tipe="close" data-action="BG4">Close
                                         Gate 4</a>`);
 
-                            wsBarrierGate("JB2");
-                        } else if (val == "JB3") {
-                            $(".bg_val").val("Jembatan Timbang 3");
-                            $("#bg-svg").html("");
-                            $(".row-btn-left").html(` <a href="javascript:void(0)"
+                        wsBarrierGate("JB2");
+                    } else if (val == "JB3") {
+                        $(".bg_val").val("Jembatan Timbang 3");
+                        $("#bg-svg").html("");
+                        $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
                                         data-tipe="open" data-action="BG5">Open
                                         Gate 5</a>
@@ -549,7 +547,7 @@
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
                                         data-tipe="close" data-action="BG5">Close
                                         Gate 5</a>`);
-                            $(".row-btn-right").html(` <a href="javascript:void(0)"
+                        $(".row-btn-right").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
                                         data-tipe="open" data-action="BG6">Open
                                         Gate 6</a>
@@ -558,101 +556,11 @@
                                         data-tipe="close" data-action="BG6">Close
                                         Gate 6</a>`);
 
-                            wsBarrierGate("JB3");
-                        } else if (val == "JB4") {
-                            $(".bg_val").val("Jembatan Timbang 4");
-                            $("#bg-svg").html("");
-                            $(".row-btn-left").html(` <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                        data-tipe="open" data-action="BG9">Open
-                                        Gate 9</a>
-                                    <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                        data-tipe="close" data-action="BG9">Close
-                                        Gate 9</a>`);
-                            $(".row-btn-right").html(` <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                        data-tipe="open" data-action="BG10">Open
-                                        Gate 10</a>
-                                    <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                        data-tipe="close" data-action="BG10">Close
-                                        Gate 10</a>`);
-
-                            wsBarrierGate("JB4");
-                        } else {
-                            $(".bg_val").val("Barrier Gate Not Found!");
-                            $("#bg-svg").html("");
-                            wsBarrierGate(null);
-                        }
-                    } else {
-                        if (val == "JB1") {
-                            $(".bg_val").val("Jembatan Timbang 1");
-                            $("#bg-svg").html("");
-                            $(".row-btn-left").html(` <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                        data-tipe="open" data-action="BG1">Open
-                                        Gate 1</a>
-                                    <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                        data-tipe="close" data-action="BG1">Close
-                                        Gate 1</a>`);
-                            $(".row-btn-right").html(` <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                        data-tipe="open" data-action="BG2">Open
-                                        Gate 2</a>
-                                    <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                        data-tipe="close" data-action="BG2">Close
-                                        Gate 2</a>`);
-
-                            wsBarrierGate("JB1");
-                        } else if (val == "JB2") {
-                            $(".bg_val").val("Jembatan Timbang 2");
-                            $("#bg-svg").html("");
-                            $(".row-btn-left").html(` <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                        data-tipe="open" data-action="BG3">Open
-                                        Gate 3</a>
-                                    <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                        data-tipe="close" data-action="BG3">Close
-                                        Gate 3</a>`);
-                            $(".row-btn-right").html(` <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                        data-tipe="open" data-action="BG4">Open
-                                        Gate 4</a>
-                                    <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                        data-tipe="close" data-action="BG4">Close
-                                        Gate 4</a>`);
-
-                            wsBarrierGate("JB2");
-                        } else if (val == "JB3") {
-                            $(".bg_val").val("Jembatan Timbang 3");
-                            $("#bg-svg").html("");
-                            $(".row-btn-left").html(` <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                        data-tipe="open" data-action="BG5">Open
-                                        Gate 5</a>
-                                    <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                        data-tipe="close" data-action="BG5">Close
-                                        Gate 5</a>`);
-                            $(".row-btn-right").html(` <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                        data-tipe="open" data-action="BG6">Open
-                                        Gate 6</a>
-                                    <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                        data-tipe="close" data-action="BG6">Close
-                                        Gate 6</a>`);
-
-                            wsBarrierGate("JB3");
-                        } else if (val == "JB4") {
-                            $(".bg_val").val("Jembatan Timbang 4");
-                            $("#bg-svg").html("");
-                            $(".row-btn-left").html(` <a href="javascript:void(0)"
+                        wsBarrierGate("JB3");
+                    } else if (val == "JB4") {
+                        $(".bg_val").val("Jembatan Timbang 4");
+                        $("#bg-svg").html("");
+                        $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
                                         data-tipe="open" data-action="BG7">Open
                                         Gate 7</a>
@@ -660,7 +568,7 @@
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
                                         data-tipe="close" data-action="BG7">Close
                                         Gate 7</a>`);
-                            $(".row-btn-right").html(` <a href="javascript:void(0)"
+                        $(".row-btn-right").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
                                         data-tipe="open" data-action="BG8">Open
                                         Gate 8</a>
@@ -669,12 +577,32 @@
                                         data-tipe="close" data-action="BG8">Close
                                         Gate 8</a>`);
 
-                            wsBarrierGate("JB4");
-                        } else {
-                            $(".bg_val").val("Barrier Gate Not Found!");
-                            $("#bg-svg").html("");
-                            wsBarrierGate(null);
-                        }
+                        wsBarrierGate("JB4");
+                    } else if (val == "JB5") {
+                        $(".bg_val").val("Jembatan Timbang 4");
+                        $("#bg-svg").html("");
+                        $(".row-btn-left").html(` <a href="javascript:void(0)"
+                                        class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
+                                        data-tipe="open" data-action="BG9">Open
+                                        Gate 9</a>
+                                    <a href="javascript:void(0)"
+                                        class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
+                                        data-tipe="close" data-action="BG9">Close
+                                        Gate 9</a>`);
+                        $(".row-btn-right").html(` <a href="javascript:void(0)"
+                                        class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
+                                        data-tipe="open" data-action="BG10">Open
+                                        Gate 10</a>
+                                    <a href="javascript:void(0)"
+                                        class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
+                                        data-tipe="close" data-action="BG10">Close
+                                        Gate 10</a>`);
+
+                        wsBarrierGate("JB4");
+                    } else {
+                        $(".bg_val").val("Barrier Gate Not Found!");
+                        $("#bg-svg").html("");
+                        wsBarrierGate(null);
                     }
 
                 });
