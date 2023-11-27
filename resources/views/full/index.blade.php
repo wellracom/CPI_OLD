@@ -361,8 +361,6 @@
 
                 wsBarrierGate("JB1");
 
-
-
                 $(document).on("click", ".btn-open-left", function(e) {
                     e.preventDefault();
                     let tipe = $(this).data('tipe');
