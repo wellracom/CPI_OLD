@@ -50,7 +50,11 @@
                                                 <option value="JB1">Jembatan Timbang 1</option>
                                                 <option value="JB2">Jembatan Timbang 2</option>
                                                 <option value="JB3">Jembatan Timbang 3</option>
-                                                <option value="JB4">Jembatan Timbang 4</option>
+                                                @if (env('APP_NAME') == 'BARRIER_GATE_KRIAN_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_KRIAN_DEVELOPMENT')
+                                                    <option value="JB5">Jembatan Timbang 4</option>
+                                                @else
+                                                    <option value="JB4">Jembatan Timbang 4</option>
+                                                @endif
                                             </select>
                                         </div>
                                     </div>
@@ -141,10 +145,6 @@
             </div>
         </div>
     </div>
-    <audio id="open-gate-1" src="{{ asset('audio/open-gate-1.wav') }}"></audio>
-    <audio id="open-gate-2" src="{{ asset('audio/open-gate-2.wav') }}"></audio>
-    <audio id="close-gate-1" src="{{ asset('audio/close-gate-1.wav') }}"></audio>
-    <audio id="close-gate-2" src="{{ asset('audio/close-gate-2.wav') }}"></audio>
 @endsection
 @section('script')
     <script src="{{ asset('assets/plugins/bootstrap-datatable/js/jquery.dataTables.min.js') }}"></script>
@@ -159,6 +159,7 @@
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     }
                 });
+
                 let auto;
                 $(".btn-pause").click(function(e) {
                     e.preventDefault();
@@ -293,6 +294,9 @@
         <script>
             let val_bg = $('.select-bg').find(":selected").val(),
                 apk_name = $("input[name=apk_name]").val();
+            let audioFiles = null;
+            let currentAudioIndex = 0;
+            let auto;
 
             function wsBarrierGate(JB = null) {
                 if (JB == null) {
@@ -348,6 +352,22 @@
                 }
             }
 
+            function playAudio() {
+                const audio = new Audio(audioFiles);
+                // Move to the next audio file in the array
+
+                if (auto) {
+                    audio.play();
+                } else {
+                    audio.pause();
+                    audio.currentTime = 0;
+                }
+
+                // Listen for the 'ended' event to play the next audio
+                audio.addEventListener('ended', playAudio);
+                audioFiles = null;
+            }
+
             $(function() {
                 $.ajaxSetup({
                     headers: {
@@ -376,6 +396,9 @@
                         dataType: "json",
                         success: function(res) {
                             console.log(res);
+
+                            audioFiles = `/audio/open/${action}.mp3`;
+                            playAudio();
                             return;
                         },
                         error: function(err) {
@@ -400,6 +423,8 @@
                         dataType: "json",
                         success: function(res) {
                             console.log(res);
+                            audioFiles = `/audio/close/${action}.mp3`;
+                            playAudio();
                             return;
                         },
                         error: function(err) {
@@ -424,6 +449,9 @@
                         dataType: "json",
                         success: function(res) {
                             console.log(res);
+
+                            audioFiles = `/audio/open/${action}.mp3`;
+                            playAudio();
                             return;
                         },
                         error: function(err) {
@@ -448,6 +476,8 @@
                         dataType: "json",
                         success: function(res) {
                             console.log(res);
+                            audioFiles = `/audio/close/${action}.mp3`;
+                            playAudio();
                             return;
                         },
                         error: function(err) {
@@ -649,7 +679,6 @@
 
                 });
 
-                let auto;
                 $(".btn-pause").click(function(e) {
                     e.preventDefault();
                     $(".btn-pause").hide();
