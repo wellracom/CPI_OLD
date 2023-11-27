@@ -598,7 +598,7 @@
                                         data-tipe="close" data-action="BG10">Close
                                         Gate 10</a>`);
 
-                        wsBarrierGate("JB4");
+                        wsBarrierGate("JB5");
                     } else {
                         $(".bg_val").val("Barrier Gate Not Found!");
                         $("#bg-svg").html("");
