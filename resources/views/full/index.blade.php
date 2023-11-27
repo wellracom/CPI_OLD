@@ -292,11 +292,7 @@
     @else
         <script>
             let val_bg = $('.select-bg').find(":selected").val(),
-                btn_open_1 = "",
-                btn_close_1 = "",
-                btn_open_2 = "",
-                btn_close_2 = "",
-                apk_name = $("input[name=apk_name]").val();;
+                apk_name = $("input[name=apk_name]").val();
 
             function wsBarrierGate(JB = null) {
                 if (JB == null) {
@@ -360,6 +356,8 @@
                 });
 
                 wsBarrierGate("JB1");
+
+                initClock();
 
                 $(document).on("click", ".btn-open-left", function(e) {
                     e.preventDefault();
@@ -651,8 +649,6 @@
 
                 });
 
-                initClock();
-
                 let auto;
                 $(".btn-pause").click(function(e) {
                     e.preventDefault();
@@ -672,15 +668,11 @@
                 let type_scenario = "";
                 let next_status = "";
 
-
-
                 $(document).on("click", ".btn-delete-bg", function(e) {
                     e.preventDefault();
                     let plant = $(this).data('plant');
                     let sequence = $(this).data('seq');
                     let arrival_date = $(this).data('date');
-
-                    // console.log([plant, sequence, arrival_date]);
 
                     $.confirm({
                         title: "Confirmation",
@@ -840,193 +832,6 @@
                     }
                 });
 
-                $(".btn-closebg").click(function(e) {
-                    e.preventDefault();
-                    let val = $(this).data('val');
-                    let tipe = $(this).data('type');
-                    let bg;
-                    if (val == 'BG1') {
-                        bg = "Barrier Gate 1";
-                    } else if (val == 'BG2') {
-                        bg = "Barrier Gate 2";
-                    }
-                    $.confirm({
-                        title: "Confirmation",
-                        content: `Are you sure, will close ${bg}?`,
-                        theme: 'bootstrap',
-                        columnClass: 'medium',
-                        typeAnimated: true,
-                        buttons: {
-                            hapus: {
-                                text: 'Submit',
-                                btnClass: 'btn-red',
-                                action: function() {
-                                    $.ajax({
-                                        type: "post",
-                                        url: '{{ route('get_bearier1') }}',
-                                        data: {
-                                            action: val,
-                                            tipe: tipe,
-                                            from: "web-btn",
-                                        },
-                                        dataType: "json",
-                                        success: function(res) {
-                                            Swal.fire({
-                                                icon: 'success',
-                                                title: 'Success!',
-                                                text: `${bg} is close`,
-                                            }).then(function() {
-                                                if ('speechSynthesis' in
-                                                    window) {
-                                                    let status;
-                                                    if (val == 'BG1') {
-                                                        status = "close-gate-1";
-                                                    } else if (val == 'BG2') {
-                                                        status = "close-gate-2";
-                                                    }
-
-                                                    // let msg =
-                                                    //     new SpeechSynthesisUtterance();
-                                                    // let voices = speechSynthesis
-                                                    //     .getVoices()[2];
-
-
-                                                    // msg.voice = voices;
-                                                    // msg.rate = 1;
-                                                    // msg.pitch = 3;
-                                                    // msg.text = status;
-                                                    // msg.lang = 'id-ID';
-
-                                                    // speechSynthesis.speak(
-                                                    //     msg);
-                                                    if (auto) {
-                                                        document.getElementById(
-                                                            status).pause();
-                                                        document.getElementById(
-                                                                status)
-                                                            .currentTime = 0;
-                                                        document.getElementById(
-                                                            status).play();
-
-                                                        //set delay
-                                                        totalWaktu = document
-                                                            .getElementById(
-                                                                status)
-                                                            .duration * 1000;
-                                                    }
-
-                                                } else {
-                                                    console.log(
-                                                        "Browser not support in speech!"
-                                                    );
-                                                }
-                                                start();
-                                                $(".api_val_cm").val(res.Mode);
-                                                $(".api_bg_1").val(res
-                                                    .Status_bg1);
-                                                $(".api_bg_2").val(res
-                                                    .Status_bg2);
-                                                $(".api_val_cc").val(
-                                                    `${res.ControllerConnetion}`
-                                                );
-                                                $(".api_val_w").val(res
-                                                    .BeratTimbangan
-                                                    .toFixed(2));
-                                            });
-
-                                        }
-                                    });
-                                }
-                            },
-                            close: function() {}
-                        }
-                    });
-
-                });
-
-                $(".btn-open").click(function(e) {
-                    e.preventDefault();
-                    let val = $(this).data('val');
-                    let bg;
-                    if (val == 'BG1') {
-                        bg = "Barrier Gate 1";
-                    } else if (val == 'BG2') {
-                        bg = "Barrier Gate 2";
-                    }
-                    $.confirm({
-                        title: "Confirmation",
-                        content: `Are you sure, will open ${bg}?`,
-                        theme: 'bootstrap',
-                        columnClass: 'medium',
-                        typeAnimated: true,
-                        buttons: {
-                            hapus: {
-                                text: 'Submit',
-                                btnClass: 'btn-blue',
-                                action: function() {
-                                    $.ajax({
-                                        type: "post",
-                                        url: '{{ route('get_bearier1') }}',
-                                        data: {
-                                            action: val,
-                                            from: "web-btn",
-                                        },
-                                        dataType: "json",
-                                        success: function(res) {
-                                            Swal.fire({
-                                                icon: 'success',
-                                                title: 'Success!',
-                                                text: `${bg} is open`,
-                                            }).then(function() {
-                                                let status;
-                                                if (val == 'BG1') {
-                                                    status = "open-gate-1";
-                                                } else if (val == 'BG2') {
-                                                    status = "open-gate-2";
-                                                }
-
-                                                if (auto) {
-                                                    document.getElementById(
-                                                        status).pause();
-                                                    document.getElementById(
-                                                            status)
-                                                        .currentTime = 0;
-                                                    document.getElementById(
-                                                        status).play();
-
-                                                    //set delay
-                                                    totalWaktu = document
-                                                        .getElementById(
-                                                            status)
-                                                        .duration * 1000;
-                                                }
-
-
-
-                                                start();
-                                                $(".api_val_cm").val(res.Mode);
-                                                $(".api_bg_1").val(res
-                                                    .Status_bg1);
-                                                $(".api_bg_2").val(res
-                                                    .Status_bg2);
-                                                $(".api_val_cc").val(
-                                                    `${res.ControllerConnetion}`
-                                                );
-                                                $(".api_val_w").val(res
-                                                    .BeratTimbangan
-                                                    .toFixed(2));
-                                            });
-
-                                        }
-                                    });
-                                }
-                            },
-                            close: function() {}
-                        }
-                    });
-
-                });
-
                 const Http = window.axios;
                 const Echo = window.Echo;
                 let channel = Echo.channel('channel-barier');
@@ -1158,9 +963,6 @@
                 if (hou == 0) {
                     hou = 12;
                 }
-                // if (hou > 12) {
-                //     hou = hou - 12;
-                // }
 
                 Number.prototype.pad = function(digits) {
                     for (var n = this.toString(); n.length < digits; n = 0 + n);
