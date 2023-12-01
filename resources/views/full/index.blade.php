@@ -65,23 +65,19 @@
                                 <div class="col-lg-3 col-sm-12 row-btn-right">
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                        data-tipe="open" data-action="BG2">Open
-                                        Gate 2</a>
+                                        data-tipe="open" data-action="BG2">Open Gate 2</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                        data-tipe="close" data-action="BG2">Close
-                                        Gate 2</a>
+                                        data-tipe="close" data-action="BG2">Close Gate 2</a>
                                 </div>
                                 <div class="col-lg-6 col-sm-12 d-flex justify-content-center p-0 m-0" id="bg-svg"></div>
                                 <div class="col-lg-3 col-sm-12 row-btn-left">
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                        data-tipe="open" data-action="BG1">Open
-                                        Gate 1</a>
+                                        data-tipe="open" data-action="BG1">Open Gate 1</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                        data-tipe="close" data-action="BG1">Close
-                                        Gate 1</a>
+                                        data-tipe="close" data-action="BG1">Close Gate 1</a>
                                 </div>
                             </div>
 
@@ -499,20 +495,16 @@
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                        data-tipe="open" data-action="BG1">Open
-                                        Gate 1</a>
+                                        data-tipe="open" data-action="BG1">Open Gate 1</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                        data-tipe="close" data-action="BG1">Close
-                                        Gate 1</a>`);
+                                        data-tipe="close" data-action="BG1">Close Gate 1</a>`);
                         $(".row-btn-right").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                        data-tipe="open" data-action="BG2">Open
-                                        Gate 2</a>
+                                        data-tipe="open" data-action="BG2">Open Gate 2</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                        data-tipe="close" data-action="BG2">Close
-                                        Gate 2</a>`);
+                                        data-tipe="close" data-action="BG2">Close Gate 2</a>`);
 
                         wsBarrierGate("JB1");
                     } else if (val == "JB2") {
@@ -520,20 +512,16 @@
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                        data-tipe="open" data-action="BG3">Open
-                                        Gate 3</a>
+                                        data-tipe="open" data-action="BG3">Open Gate 3</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                        data-tipe="close" data-action="BG3">Close
-                                        Gate 3</a>`);
+                                        data-tipe="close" data-action="BG3">Close Gate 3</a>`);
                         $(".row-btn-right").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                        data-tipe="open" data-action="BG4">Open
-                                        Gate 4</a>
+                                        data-tipe="open" data-action="BG4">Open Gate 4</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                        data-tipe="close" data-action="BG4">Close
-                                        Gate 4</a>`);
+                                        data-tipe="close" data-action="BG4">Close Gate 4</a>`);
 
                         wsBarrierGate("JB2");
                     } else if (val == "JB3") {
@@ -541,20 +529,16 @@
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                        data-tipe="open" data-action="BG5">Open
-                                        Gate 5</a>
+                                        data-tipe="open" data-action="BG5">Open Gate 5</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                        data-tipe="close" data-action="BG5">Close
-                                        Gate 5</a>`);
+                                        data-tipe="close" data-action="BG5">Close Gate 5</a>`);
                         $(".row-btn-right").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                        data-tipe="open" data-action="BG6">Open
-                                        Gate 6</a>
+                                        data-tipe="open" data-action="BG6">Open Gate 6</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                        data-tipe="close" data-action="BG6">Close
-                                        Gate 6</a>`);
+                                        data-tipe="close" data-action="BG6">Close Gate 6</a>`);
 
                         wsBarrierGate("JB3");
                     } else if (val == "JB4") {
@@ -562,12 +546,10 @@
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                        data-tipe="open" data-action="BG7">Open
-                                        Gate 7</a>
+                                        data-tipe="open" data-action="BG7">Open Gate 7</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                        data-tipe="close" data-action="BG7">Close
-                                        Gate 7</a>`);
+                                        data-tipe="close" data-action="BG7">Close Gate 7</a>`);
                         $(".row-btn-right").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
                                         data-tipe="open" data-action="BG8">Open
@@ -583,20 +565,16 @@
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                        data-tipe="open" data-action="BG9">Open
-                                        Gate 9</a>
+                                        data-tipe="open" data-action="BG9">Open Gate 9</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                        data-tipe="close" data-action="BG9">Close
-                                        Gate 9</a>`);
+                                        data-tipe="close" data-action="BG9">Close Gate 9</a>`);
                         $(".row-btn-right").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                        data-tipe="open" data-action="BG10">Open
-                                        Gate 10</a>
+                                        data-tipe="open" data-action="BG10">Open Gate 10</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                        data-tipe="close" data-action="BG10">Close
-                                        Gate 10</a>`);
+                                        data-tipe="close" data-action="BG10">Close Gate 10</a>`);
 
                         wsBarrierGate("JB5");
                     } else {
