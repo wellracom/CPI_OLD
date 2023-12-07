@@ -31,9 +31,9 @@ Route::post('/reset-password', [ResetPassword::class, 'send'])->middleware('gues
 Route::get('/change-password', [ChangePassword::class, 'show'])->middleware('guest')->name('change-password');
 Route::post('/change-password', [ChangePassword::class, 'update'])->middleware('guest')->name('change.perform');
 
-Route::post('/api_msi/registrasi', [BarierRealTimeController::class, 'registrasi'])->middleware('guest');
-Route::post('/api_msi/delete', [BarierRealTimeController::class, 'destroy'])->name('delete.bg');
-Route::post('/api_msi', [BarierRealTimeController::class, 'timbangan'])->middleware('guest');
+Route::post('/api_cpi/registrasi', [BarierRealTimeController::class, 'registrasi'])->middleware('guest');
+Route::post('/api_cpi/delete', [BarierRealTimeController::class, 'destroy'])->name('delete.bg');
+Route::post('/api_cpi', [BarierRealTimeController::class, 'timbangan'])->middleware('guest');
 
 Route::post('logout', [LoginController::class, 'logout'])->name('logout');
 
