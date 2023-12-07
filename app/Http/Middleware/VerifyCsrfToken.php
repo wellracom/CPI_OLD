@@ -12,8 +12,8 @@ class VerifyCsrfToken extends Middleware
      * @var array<int, string>
      */
     protected $except = [
-        'api_msi',
-        'api_msi/registrasi',
-        'api_msi/delete'
+        'api_cpi',
+        'api_cpi/registrasi',
+        'api_cpi/delete'
     ];
 }
