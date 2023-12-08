@@ -47,12 +47,15 @@
                                         <label for="">Search Jembatan Timbang</label>
                                         <div class="col-md-12">
                                             <select name="select_bg" class="form-select select-bg">
-                                                <option value="JB1">Jembatan Timbang 1</option>
-                                                <option value="JB2">Jembatan Timbang 2</option>
-                                                <option value="JB3">Jembatan Timbang 3</option>
                                                 @if (env('APP_NAME') == 'BARRIER_GATE_KRIAN_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_KRIAN_DEVELOPMENT')
-                                                    <option value="JB5">Jembatan Timbang 4</option>
+                                                    <option value="JB3">Jembatan Timbang 1</option>
+                                                    <option value="JB5">Jembatan Timbang 2</option>
+                                                    <option value="JB1">Jembatan Timbang 3</option>
+                                                    <option value="JB2">Jembatan Timbang 4</option>
                                                 @else
+                                                    <option value="JB1">Jembatan Timbang 1</option>
+                                                    <option value="JB2">Jembatan Timbang 2</option>
+                                                    <option value="JB3">Jembatan Timbang 3</option>
                                                     <option value="JB4">Jembatan Timbang 4</option>
                                                 @endif
                                             </select>
@@ -487,6 +490,7 @@
                     e.preventDefault();
                     let val = $(this).val();
                     val_bg = val;
+                    let apk_name = $('input[name=apk_name]').val();
                     $(".row-btn-left").html("");
                     $(".row-btn-right").html("");
                     // BARRIER_GATE_KRIAN_PRODUCTION, BARRIER_GATE_KRIAN_DEVELOPMENT
