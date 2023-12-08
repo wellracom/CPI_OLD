@@ -395,8 +395,12 @@
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     }
                 });
-
-                wsBarrierGate("JB1");
+                if (apk_name == 'BARRIER_GATE_KRIAN_PRODUCTION' || apk_name ==
+                    'BARRIER_GATE_KRIAN_DEVELOPMENT') {
+                    wsBarrierGate("JB3");
+                } else {
+                    wsBarrierGate("JB1");
+                }
 
                 initClock();
 
@@ -512,7 +516,7 @@
                     e.preventDefault();
                     let val = $(this).val();
                     val_bg = val;
-                    let apk_name = $('input[name=apk_name]').val();
+
                     $(".row-btn-left").html("");
                     $(".row-btn-right").html("");
                     // BARRIER_GATE_KRIAN_PRODUCTION, BARRIER_GATE_KRIAN_DEVELOPMENT
