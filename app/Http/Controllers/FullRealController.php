@@ -21,7 +21,7 @@ class FullRealController extends Controller
                     ->where('type_scenario', $type_scenario)
                     ->where('next_status', $next_status)
                     ->where(function ($query) {
-                        $query->whereBetween('created_at', [now()->subDays(2)->startOfDay(), now()->endOfDay()]);
+                        $query->whereBetween('created_at', [now()->subDays(7)->startOfDay(), now()->endOfDay()]);
                         $query->whereNot(function ($query) {
                             $query->where('next_status', 'completed')
                                 ->orWhere('next_status', 'reject all by qc');
@@ -39,7 +39,7 @@ class FullRealController extends Controller
                 $bg = RealBarier::with('track')
                     ->where('type_scenario', $type_scenario)
                     ->where(function ($query) {
-                        $query->whereBetween('created_at', [now()->subDays(2)->startOfDay(), now()->endOfDay()]);
+                        $query->whereBetween('created_at', [now()->subDays(7)->startOfDay(), now()->endOfDay()]);
                         $query->whereNot(function ($query) {
                             $query->where('next_status', 'completed')
                                 ->orWhere('next_status', 'reject all by qc');
@@ -57,7 +57,7 @@ class FullRealController extends Controller
                 $bg = RealBarier::with('track')
                     ->where('next_status', $next_status)
                     ->where(function ($query) {
-                        $query->whereBetween('created_at', [now()->subDays(2)->startOfDay(), now()->endOfDay()]);
+                        $query->whereBetween('created_at', [now()->subDays(7)->startOfDay(), now()->endOfDay()]);
                         $query->whereNot(function ($query) {
                             $query->where('next_status', 'completed')
                                 ->orWhere('next_status', 'reject all by qc');
@@ -74,7 +74,7 @@ class FullRealController extends Controller
             } else {
                 $bg = RealBarier::with('track')
                     ->where(function ($query) {
-                        $query->whereBetween('created_at', [now()->subDays(2)->startOfDay(), now()->endOfDay()]);
+                        $query->whereBetween('created_at', [now()->subDays(7)->startOfDay(), now()->endOfDay()]);
                         $query->whereNot(function ($query) {
                             $query->where('next_status', 'completed')
                                 ->orWhere('next_status', 'reject all by qc');
@@ -96,6 +96,7 @@ class FullRealController extends Controller
                 ->addColumn('orders', function ($bg) {
                     $orders = null;
                     $do_no = $bg->delivery_order_no;
+                    $po_no = $bg->po;
                     $type_scenario = explode(" ", $bg->type_scenario);
 
                     $orders .= "
@@ -109,6 +110,12 @@ class FullRealController extends Controller
                     } else {
                         $orders .= "
                             <span class='badge bg-dark'>BT: {$bg->sequence}</span> <br>
+                        ";
+                    }
+
+                    if ($po_no) {
+                        $orders .= "
+                            <span class='badge bg-dark'>PO: {$po_no}</span> <br>
                         ";
                     }
 

@@ -94,6 +94,7 @@ class BarierRealTimeController extends Controller
         $sequence = $request->sequence;
         $truck_no = $request->truck_no;
         $arrival_date = $request->arrival_date;
+        $po = $request->po;
         $arrival_time = $request->arrival_time;
         $type_scenario = strtolower($request->type_scenario);
         $vendor_do = $request->vendor_do;
@@ -136,6 +137,7 @@ class BarierRealTimeController extends Controller
             $rb->sequence = $sequence;
             $rb->truck_no = $truck_no;
             $rb->arrival_date = $arrival_date;
+            $rb->po = $po;
             $rb->arrival_time = $arrival_time;
             $rb->type_scenario = $type_scenario;
             $rb->vendor_do = $vendor_do;
@@ -161,6 +163,7 @@ class BarierRealTimeController extends Controller
             $log->sequence = $sequence;
             $log->truck_no = $truck_no;
             $log->arrival_date = $arrival_date;
+            $log->po = $po;
             $log->ship_to_party = $ship_to_party;
             $log->arrival_time = $arrival_time;
             $log->type_scenario = $type_scenario;
@@ -223,6 +226,7 @@ class BarierRealTimeController extends Controller
         $sequence = $request->sequence;
         $truck_no = $request->truck_no;
         $arrival_date = $request->arrival_date;
+        $po = $request->po;
         $arrival_time = $request->arrival_time;
         $type_scenario = strtolower($request->type_scenario);
         $vendor_do = $request->vendor_do;
@@ -264,6 +268,7 @@ class BarierRealTimeController extends Controller
                         $cek_rb->plant = $plant;
                         $cek_rb->sequence = $sequence;
                         $cek_rb->arrival_date = $arrival_date;
+                        $cek_rb->po = !empty($po) ? $po : $cek_rb->po;
                         $cek_rb->truck_no = !empty($truck_no) ? $truck_no : $cek_rb->truck_no;
                         $cek_rb->arrival_time = !empty($arrival_time) ? $arrival_time : $cek_rb->arrival_time;
                         $cek_rb->type_scenario = !empty($type_scenario) ? $type_scenario : $cek_rb->type_scenario;
@@ -405,6 +410,7 @@ class BarierRealTimeController extends Controller
                         $cek_rb->plant = $plant;
                         $cek_rb->sequence = $sequence;
                         $cek_rb->arrival_date = $arrival_date;
+                        $cek_rb->po = !empty($po) ? $po : $cek_rb->po;
                         $cek_rb->truck_no = !empty($truck_no) ? $truck_no : $cek_rb->truck_no;
                         $cek_rb->arrival_time = !empty($arrival_time) ? $arrival_time : $cek_rb->arrival_time;
                         $cek_rb->type_scenario = !empty($type_scenario) ? $type_scenario : $cek_rb->type_scenario;
@@ -603,255 +609,12 @@ class BarierRealTimeController extends Controller
                         }
                     }
                 } else {
-                    if (!empty($next_status)) {
-                        $rb = new RealBarier();
-                        $code_bg = CodeNumbering::custom_code($rb, 'code_bg');
+                    DB::rollback();
 
-                        $rb->code_bg = $code_bg;
-                        $rb->plant = $plant;
-                        $rb->sequence = $sequence;
-                        $rb->truck_no = $truck_no;
-                        $rb->arrival_date = $arrival_date;
-                        $rb->arrival_time = $arrival_time;
-                        $rb->type_scenario = $type_scenario;
-                        $rb->vendor_do = $vendor_do;
-                        $rb->jenis_kendaraan = $jenis_kendaraan;
-                        $rb->status = $next_status;
-                        $rb->next_status = $next_status;
-                        $rb->scaling_date_1 = $scaling_date_1;
-                        $rb->scaling_time_1 = $scaling_time_1;
-                        $rb->qty_scaling_1 = $qty_scaling_1;
-                        $rb->scaling_date_2 = $scaling_date_2;
-                        $rb->scaling_time_2 = $scaling_time_2;
-                        $rb->qty_scaling_2 = $qty_scaling_2;
-                        $rb->ship_to_party = $ship_to_party;
-                        $rb->delivery_order_no = $delivery_order_no;
-                        $rb->from_storage_location = $from_storage_location;
-                        $rb->upto_storage_location = $upto_storage_location;
-                        $rb->truck_type = $truck_type;
-                        $rb->save();
-
-                        $ts = new TrackStatus();
-                        $ts_arr = [
-                            [
-                                'plant' => $plant,
-                                'sequence' => $sequence,
-                                'arrival_date' => $arrival_date,
-                                'status'    => $action == 'BG1' ? 'open gate 1' : ($action == 'BG2' ? 'open gate 2' : ""),
-                                'created_at' => now(),
-                                'updated_at' => now()
-                            ],
-                            [
-                                'plant' => $plant,
-                                'sequence' => $sequence,
-                                'arrival_date' => $arrival_date,
-                                'status' => $next_status,
-                                'created_at' => now(),
-                                'updated_at' => now()
-                            ]
-                        ];
-                        $ts->insert($ts_arr);
-
-                        $log = new LogBarierGate();
-                        $log_arr = [
-                            [
-                                'plant' => $plant,
-                                'sequence' => $sequence,
-                                'truck_no' => $truck_no,
-                                'arrival_date' => $arrival_date,
-                                'arrival_time' => $arrival_time,
-                                'type_scenario' => $type_scenario,
-                                'vendor_do' => $vendor_do,
-                                'jenis_kendaraan' => $jenis_kendaraan,
-                                'status' => $action == 'BG1' ? 'open gate 1 - by SAP' : ($action == 'BG2' ? 'open gate 2 - by SAP' : ""),
-                                'next_status' => $action == 'BG1' ? 'open gate 1 - by SAP' : ($action == 'BG2' ? 'open gate 2 - by SAP' : ""),
-                                'scaling_date_1' => $scaling_date_1,
-                                'scaling_time_1' => $scaling_time_1,
-                                'qty_scaling_1' => $qty_scaling_1,
-                                'scaling_date_2' => $scaling_date_2,
-                                'scaling_time_2' => $scaling_time_2,
-                                'qty_scaling_2' => $qty_scaling_2,
-                                'ship_to_party' => $ship_to_party,
-                                'delivery_order_no' => $delivery_order_no,
-                                'from_storage_location' => $from_storage_location,
-                                'upto_storage_location' => $upto_storage_location,
-                                'code_bg' => $cek_rb->code_bg,
-                                'date_at' => date('Y-m-d'),
-                                'created_at' => now(),
-                                'updated_at' => now()
-                            ],
-                            [
-                                'plant' => $plant,
-                                'sequence' => $sequence,
-                                'truck_no' => $truck_no,
-                                'arrival_date' => $arrival_date,
-                                'arrival_time' => $arrival_time,
-                                'type_scenario' => $type_scenario,
-                                'vendor_do' => $vendor_do,
-                                'jenis_kendaraan' => $jenis_kendaraan,
-                                'status' => $next_status,
-                                'next_status' => $next_status,
-                                'scaling_date_1' => $scaling_date_1,
-                                'scaling_time_1' => $scaling_time_1,
-                                'qty_scaling_1' => $qty_scaling_1,
-                                'scaling_date_2' => $scaling_date_2,
-                                'scaling_time_2' => $scaling_time_2,
-                                'qty_scaling_2' => $qty_scaling_2,
-                                'ship_to_party' => $ship_to_party,
-                                'delivery_order_no' => $delivery_order_no,
-                                'from_storage_location' => $from_storage_location,
-                                'upto_storage_location' => $upto_storage_location,
-                                'code_bg' => $cek_rb->code_bg,
-                                'date_at' => date('Y-m-d'),
-                                'created_at' => now(),
-                                'updated_at' => now()
-                            ]
-                        ];
-                        $log->insert($log_arr);
-
-                        Http::get("{$endpoint}?Action={$action}");
-
-                        if ($action == 'BG1') {
-                            DB::commit();
-
-                            try {
-                                return response()->json([
-                                    'status' => 'success',
-                                    'message'   => 'Data has been successfully saved, barrier gate 1 is open!',
-                                ], 202);
-                            } finally {
-                                BarierGateEvent::dispatch([
-                                    'status'  => $next_status,
-                                    'action'  => 'open gate 1',
-                                    'truck_no' => $truck_no
-                                ]);
-                            }
-                        } else if ($action == 'BG2') {
-                            DB::commit();
-
-                            try {
-                                return response()->json([
-                                    'status' => 'success',
-                                    'message'   => 'Data has been successfully saved, barrier gate 2 is open!',
-                                ], 202);
-                            } finally {
-                                BarierGateEvent::dispatch([
-                                    'status'  => $next_status,
-                                    'action'  => 'open gate 2',
-                                    'truck_no' => $truck_no
-                                ]);
-                            }
-                        } else {
-                            DB::rollBack();
-                            return response()->json([
-                                'status' => 'error',
-                                'message'   => 'Barier gate is not found!',
-                            ], 404);
-                        }
-                    } else {
-                        $ts_old = TrackStatus::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->orderBy('id', 'DESC')->first();
-
-                        if (!empty($ts_old)) {
-                            $status_ts_old = $ts_old->status;
-
-                            TrackStatus::insert([
-                                [
-                                    'plant' => $plant,
-                                    'sequence' => $sequence,
-                                    'arrival_date' => $arrival_date,
-                                    'status' => $action == 'BG1' ? 'open gate 1' : ($action == 'BG2' ? 'open gate 2' : $next_status),
-                                    'created_at' => now(),
-                                    'updated_at' => now()
-                                ],
-                                [
-                                    'plant' => $plant,
-                                    'sequence' => $sequence,
-                                    'arrival_date' => $arrival_date,
-                                    'status' => $status_ts_old,
-                                    'created_at' => now(),
-                                    'updated_at' => now()
-                                ],
-                            ]);
-
-                            $ts_old->delete();
-                        } else {
-                            TrackStatus::insert([
-                                [
-                                    'plant' => $plant,
-                                    'sequence' => $sequence,
-                                    'arrival_date' => $arrival_date,
-                                    'status' => $action == 'BG1' ? 'open gate 1' : ($action == 'BG2' ? 'open gate 2' : $next_status),
-                                    'created_at' => now(),
-                                    'updated_at' => now()
-                                ],
-                            ]);
-                        }
-
-
-                        $log = new LogBarierGate();
-                        $log->plant = $plant;
-                        $log->sequence = $sequence;
-                        $log->truck_no = $truck_no;
-                        $log->arrival_date = $arrival_date;
-                        $log->arrival_time = $arrival_time;
-                        $log->type_scenario = $type_scenario;
-                        $log->vendor_do = $vendor_do;
-                        $log->jenis_kendaraan = $jenis_kendaraan;
-                        $log->status = $action == 'BG1' ? 'open gate 1 - by SAP' : ($action == 'BG2' ? 'open gate 2 - by SAP' : $next_status);
-                        $log->next_status = $action == 'BG1' ? 'open gate 1 - by SAP' : ($action == 'BG2' ? 'open gate 2 - by SAP' : $next_status);
-                        $log->scaling_date_1 = $scaling_date_1;
-                        $log->scaling_time_1 = $scaling_time_1;
-                        $log->qty_scaling_1 = $qty_scaling_1;
-                        $log->scaling_date_2 = $scaling_date_2;
-                        $log->scaling_time_2 = $scaling_time_2;
-                        $log->qty_scaling_2 = $qty_scaling_2;
-                        $log->ship_to_party = $ship_to_party;
-                        $log->delivery_order_no = $delivery_order_no;
-                        $log->from_storage_location = $from_storage_location;
-                        $log->upto_storage_location = $upto_storage_location;
-                        $log->code_bg = 0;
-                        $log->date_at = date('Y-m-d');
-                        $log->save();
-
-                        Http::get("{$endpoint}?Action={$action}");
-
-                        if ($action == 'BG1') {
-                            DB::commit();
-
-                            try {
-                                return response()->json([
-                                    'status' => 'success',
-                                    'message'   => 'Log data has been successfully saved, barrier gate 1 is open!',
-                                ], 202);
-                            } finally {
-                                BarierGateEvent::dispatch([
-                                    'status'  => $action == 'BG1' ? 'open gate 1' : ($action == 'BG2' ? 'open gate 2' : $next_status),
-                                    'action'  => 'open gate 1',
-                                    'truck_no' => $truck_no
-                                ]);
-                            }
-                        } else if ($action == 'BG2') {
-                            DB::commit();
-                            try {
-                                return response()->json([
-                                    'status' => 'success',
-                                    'message'   => 'Log data has been successfully saved, barrier gate 2 is open!',
-                                ], 202);
-                            } finally {
-                                BarierGateEvent::dispatch([
-                                    'status'  => $action == 'BG1' ? 'open gate 1' : ($action == 'BG2' ? 'open gate 2' : $next_status),
-                                    'action'  => 'open gate 2',
-                                    'truck_no' => $truck_no
-                                ]);
-                            }
-                        } else {
-                            DB::rollBack();
-                            return response()->json([
-                                'status' => 'error',
-                                'message'   => 'Barier gate is not found!',
-                            ], 404);
-                        }
-                    }
+                    return response()->json([
+                        'status' => 'error',
+                        'message'   => 'Plant or sequence or arrival date. is not found, please register first!',
+                    ], 422);
                 }
             } else {
                 if ($cek_rb) {
@@ -859,6 +622,7 @@ class BarierRealTimeController extends Controller
                         $cek_rb->plant = $plant;
                         $cek_rb->sequence = $sequence;
                         $cek_rb->arrival_date = $arrival_date;
+                        $cek_rb->po = !empty($po) ? $po : $cek_rb->po;
                         $cek_rb->truck_no = !empty($truck_no) ? $truck_no : $cek_rb->truck_no;
                         $cek_rb->arrival_time = !empty($arrival_time) ? $arrival_time : $cek_rb->arrival_time;
                         $cek_rb->type_scenario = !empty($type_scenario) ? $type_scenario : $cek_rb->type_scenario;
@@ -931,6 +695,7 @@ class BarierRealTimeController extends Controller
                         $log->sequence = $sequence;
                         $log->truck_no = $truck_no;
                         $log->arrival_date = $arrival_date;
+                        $log->po = $po;
                         $log->arrival_time = $arrival_time;
                         $log->type_scenario = $type_scenario;
                         $log->vendor_do = $vendor_do;
@@ -959,113 +724,12 @@ class BarierRealTimeController extends Controller
                         ], 202);
                     }
                 } else {
-                    if (!empty($next_status)) {
-                        $rb = new RealBarier();
-                        $code_bg = CodeNumbering::custom_code($rb, 'code_bg');
+                    DB::rollback();
 
-                        $rb->code_bg = $code_bg;
-                        $rb->plant = $plant;
-                        $rb->sequence = $sequence;
-                        $rb->truck_no = $truck_no;
-                        $rb->arrival_date = $arrival_date;
-                        $rb->arrival_time = $arrival_time;
-                        $rb->type_scenario = $type_scenario;
-                        $rb->vendor_do = $vendor_do;
-                        $rb->jenis_kendaraan = $jenis_kendaraan;
-                        $rb->status = $next_status;
-                        $rb->next_status = $next_status;
-                        $rb->scaling_date_1 = $scaling_date_1;
-                        $rb->scaling_time_1 = $scaling_time_1;
-                        $rb->qty_scaling_1 = $qty_scaling_1;
-                        $rb->scaling_date_2 = $scaling_date_2;
-                        $rb->scaling_time_2 = $scaling_time_2;
-                        $rb->qty_scaling_2 = $qty_scaling_2;
-                        $rb->ship_to_party = $ship_to_party;
-                        $rb->delivery_order_no = $delivery_order_no;
-                        $rb->from_storage_location = $from_storage_location;
-                        $rb->upto_storage_location = $upto_storage_location;
-                        $rb->truck_type = $truck_type;
-                        $rb->save();
-
-                        $ts = new TrackStatus();
-                        $ts->plant = $plant;
-                        $ts->sequence = $sequence;
-                        $ts->arrival_date = $arrival_date;
-                        $ts->status = $next_status;
-                        $ts->save();
-
-                        $log = new LogBarierGate();
-                        $log->plant = $plant;
-                        $log->sequence = $sequence;
-                        $log->truck_no = $truck_no;
-                        $log->arrival_date = $arrival_date;
-                        $log->arrival_time = $arrival_time;
-                        $log->type_scenario = $type_scenario;
-                        $log->vendor_do = $vendor_do;
-                        $log->jenis_kendaraan = $jenis_kendaraan;
-                        $log->status = $next_status;
-                        $log->next_status = $next_status;
-                        $log->scaling_date_1 = $scaling_date_1;
-                        $log->scaling_time_1 = $scaling_time_1;
-                        $log->qty_scaling_1 = $qty_scaling_1;
-                        $log->scaling_date_2 = $scaling_date_2;
-                        $log->scaling_time_2 = $scaling_time_2;
-                        $log->qty_scaling_2 = $qty_scaling_2;
-                        $log->ship_to_party = $ship_to_party;
-                        $log->delivery_order_no = $delivery_order_no;
-                        $log->from_storage_location = $from_storage_location;
-                        $log->upto_storage_location = $upto_storage_location;
-                        $log->code_bg = $code_bg;
-                        $log->date_at = date('Y-m-d');
-                        $log->save();
-
-                        DB::commit();
-
-                        try {
-                            return response()->json([
-                                'status' => 'success',
-                                'message'   => 'Data has been successfully saved!',
-                            ], 202);
-                        } finally {
-                            BarierGateEvent::dispatch([
-                                'status'  => $next_status,
-                                'action'  => null,
-                                'truck_no' => $truck_no
-                            ]);
-                        }
-                    } else {
-                        $log = new LogBarierGate();
-                        $log->plant = $plant;
-                        $log->sequence = $sequence;
-                        $log->truck_no = $truck_no;
-                        $log->arrival_date = $arrival_date;
-                        $log->arrival_time = $arrival_time;
-                        $log->type_scenario = $type_scenario;
-                        $log->vendor_do = $vendor_do;
-                        $log->jenis_kendaraan = $jenis_kendaraan;
-                        $log->status = $next_status;
-                        $log->next_status = $next_status;
-                        $log->scaling_date_1 = $scaling_date_1;
-                        $log->scaling_time_1 = $scaling_time_1;
-                        $log->qty_scaling_1 = $qty_scaling_1;
-                        $log->scaling_date_2 = $scaling_date_2;
-                        $log->scaling_time_2 = $scaling_time_2;
-                        $log->qty_scaling_2 = $qty_scaling_2;
-                        $log->ship_to_party = $ship_to_party;
-                        $log->delivery_order_no = $delivery_order_no;
-                        $log->from_storage_location = $from_storage_location;
-                        $log->upto_storage_location = $upto_storage_location;
-                        $log->code_bg = 0;
-                        $log->date_at = date('Y-m-d');
-                        $log->save();
-
-                        DB::commit();
-
-                        return response()->json([
-                            'status' => 'success',
-                            'message'   => 'Log data has been successfully saved!',
-                        ], 202);
-                    }
+                    return response()->json([
+                        'status' => 'error',
+                        'message'   => 'Plant or sequence or arrival date. is not found, please register first!',
+                    ], 422);
                 }
             }
         } catch (QueryException $th) {
