@@ -95,6 +95,7 @@ class BarierRealTimeController extends Controller
         $truck_no = $request->truck_no;
         $arrival_date = $request->arrival_date;
         $po = $request->po;
+        $sppb_no = $request->sppb_no;
         $arrival_time = $request->arrival_time;
         $type_scenario = strtolower($request->type_scenario);
         $vendor_do = $request->vendor_do;
@@ -140,6 +141,7 @@ class BarierRealTimeController extends Controller
             $rb->po = $po;
             $rb->arrival_time = $arrival_time;
             $rb->type_scenario = $type_scenario;
+            $rb->sppb_no = $sppb_no;
             $rb->vendor_do = $vendor_do;
             $rb->jenis_kendaraan = $jenis_kendaraan;
             $rb->status = $type_scenario == 'scaling others' ? 'registration scale' : 'registration';
@@ -164,6 +166,7 @@ class BarierRealTimeController extends Controller
             $log->truck_no = $truck_no;
             $log->arrival_date = $arrival_date;
             $log->po = $po;
+            $log->sppb_no = $sppb_no;
             $log->ship_to_party = $ship_to_party;
             $log->arrival_time = $arrival_time;
             $log->type_scenario = $type_scenario;
@@ -171,6 +174,15 @@ class BarierRealTimeController extends Controller
             $log->jenis_kendaraan = $jenis_kendaraan;
             $log->status = $type_scenario == 'scaling others' ? 'registration scale' : 'registration';
             $log->next_status = $next_status;
+            $log->scaling_date_1 = $scaling_date_1;
+            $log->scaling_time_1 = $scaling_time_1;
+            $log->qty_scaling_1 = $qty_scaling_1;
+            $log->scaling_date_2 = $scaling_date_2;
+            $log->scaling_time_2 = $scaling_time_2;
+            $log->qty_scaling_2 = $qty_scaling_2;
+            $log->delivery_order_no = $delivery_order_no;
+            $log->from_storage_location = $from_storage_location;
+            $log->upto_storage_location = $upto_storage_location;
             $log->date_at = date('Y-m-d');
             $log->save();
 
@@ -227,6 +239,7 @@ class BarierRealTimeController extends Controller
         $truck_no = $request->truck_no;
         $arrival_date = $request->arrival_date;
         $po = $request->po;
+        $sppb_no = $request->sppb_no;
         $arrival_time = $request->arrival_time;
         $type_scenario = strtolower($request->type_scenario);
         $vendor_do = $request->vendor_do;
@@ -270,6 +283,7 @@ class BarierRealTimeController extends Controller
                         $cek_rb->arrival_date = $arrival_date;
                         $cek_rb->po = !empty($po) ? $po : $cek_rb->po;
                         $cek_rb->truck_no = !empty($truck_no) ? $truck_no : $cek_rb->truck_no;
+                        $cek_rb->sppb_no = !empty($sppb_no) ? $sppb_no : $cek_rb->sppb_no;
                         $cek_rb->arrival_time = !empty($arrival_time) ? $arrival_time : $cek_rb->arrival_time;
                         $cek_rb->type_scenario = !empty($type_scenario) ? $type_scenario : $cek_rb->type_scenario;
                         $cek_rb->vendor_do = !empty($vendor_do) ? $vendor_do : $cek_rb->vendor_do;
@@ -412,6 +426,7 @@ class BarierRealTimeController extends Controller
                         $cek_rb->arrival_date = $arrival_date;
                         $cek_rb->po = !empty($po) ? $po : $cek_rb->po;
                         $cek_rb->truck_no = !empty($truck_no) ? $truck_no : $cek_rb->truck_no;
+                        $cek_rb->sppb_no = !empty($sppb_no) ? $sppb_no : $cek_rb->sppb_no;
                         $cek_rb->arrival_time = !empty($arrival_time) ? $arrival_time : $cek_rb->arrival_time;
                         $cek_rb->type_scenario = !empty($type_scenario) ? $type_scenario : $cek_rb->type_scenario;
                         $cek_rb->vendor_do = !empty($vendor_do) ? $vendor_do : $cek_rb->vendor_do;
@@ -624,6 +639,7 @@ class BarierRealTimeController extends Controller
                         $cek_rb->arrival_date = $arrival_date;
                         $cek_rb->po = !empty($po) ? $po : $cek_rb->po;
                         $cek_rb->truck_no = !empty($truck_no) ? $truck_no : $cek_rb->truck_no;
+                        $cek_rb->sppb_no = !empty($sppb_no) ? $sppb_no : $cek_rb->sppb_no;
                         $cek_rb->arrival_time = !empty($arrival_time) ? $arrival_time : $cek_rb->arrival_time;
                         $cek_rb->type_scenario = !empty($type_scenario) ? $type_scenario : $cek_rb->type_scenario;
                         $cek_rb->vendor_do = !empty($vendor_do) ? $vendor_do : $cek_rb->vendor_do;
@@ -696,6 +712,7 @@ class BarierRealTimeController extends Controller
                         $log->truck_no = $truck_no;
                         $log->arrival_date = $arrival_date;
                         $log->po = $po;
+                        $log->sppb_no = $sppb_no;
                         $log->arrival_time = $arrival_time;
                         $log->type_scenario = $type_scenario;
                         $log->vendor_do = $vendor_do;
