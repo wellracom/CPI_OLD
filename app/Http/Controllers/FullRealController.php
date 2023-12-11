@@ -149,6 +149,12 @@ class FullRealController extends Controller
                         $bg->sppb_no</span> <br>
                         ";
                     }
+                    if ($bg->material) {
+                        $orders .= "
+                       <span class='badge bg-light text-dark'>#
+                        $bg->material</span> <br>
+                        ";
+                    }
 
                     if ($bg->arrival_time) {
                         $orders .= "
