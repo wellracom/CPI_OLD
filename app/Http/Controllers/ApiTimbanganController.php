@@ -43,6 +43,7 @@ class ApiTimbanganController extends Controller
                     $log->save();
                 }
             } else {
+                // OPEN OR CLOSE FROM SAP
                 if ($request->tipe == 'close') {
                     $response = Http::get("{$endpoint}?action_close={$action}");
                 } else {
@@ -58,31 +59,81 @@ class ApiTimbanganController extends Controller
         }
     }
 
-    public function getTestChart1()
+    public function get_barrier_new(Request $request)
     {
-        $dataTest = [
-            ["2023-04-01",  254722.1],
-            ["2023-04-08",  292175.1],
-            ["2023-04-15",  369565],
-            ["2023-04-20",  284918.9],
-            ["2023-04-21",  325574.7],
-            ["2023-04-23",  254689.8],
-            ["2023-04-25",  303909],
-            ["2023-04-28",  335092.9],
-            ["2023-04-30",  408128],
-            ["2023-05-01",  300992.2],
-            ["2023-05-02",  401911.5],
-            ["2023-05-05",  299009.2],
-            ["2023-05-08",  319814.4],
-            ["2023-05-10",  357303.9],
-            ["2023-05-12",  353838.9],
-            ["2023-05-28",  288386.5],
-            ["2023-06-01",  485058.4],
-            ["2023-06-05",  326794.4],
-            ["2023-06-20",  483812.3],
-            ["2023-06-26",  254484]
-        ];
+        try {
+            $api_url = env('API_URL');
+            $from = $request->from;
+            $wb = $request->wb;
+            /* type truck = short (gandeng = 1),
+            type truck = long (manuver = 1),
+            type truck = normal (manuver = 0, gandeng = 0) */
+            $wb_condition = $request->wb_condition;
+            $open_gate = $request->open_gate;
+            $close_gate = $request->close_gate;
 
-        return json_encode($dataTest);
+            if ($from) {
+                try {
+                    $response = Http::post("{$api_url}?WB={$wb}", [
+                        "open" => $open_gate,
+                        "close" => $close_gate,
+                        "gandeng" => ($wb_condition == "short") ? 1 : 0,
+                        "manuver" => ($wb_condition == "long") ? 1 : 0
+                    ]);
+
+                    $data = $response->body();
+
+                    return $data;
+                } finally {
+                    $name = auth()->user()->fullname;
+                    $log = new LogBarierGate();
+                    $log->plant = "-";
+                    $log->sequence = "-";
+                    $log->arrival_date = date('Y-m-d');
+                    $log->date_at = date('Y-m-d');
+                    if ($close_gate) {
+                        $log->status = "WB {$wb}, close gate {$close_gate} - by Dashboard Web | {$name}";
+                        $log->next_status = "WB {$wb}, close gate {$close_gate} - by Dashboard Web | {$name}";
+                    } else {
+                        $log->status = "WB {$wb}, open gate {$open_gate} - by Dashboard Web | {$name}";
+                        $log->next_status = " WB {$wb}, open gate {$open_gate} - by Dashboard Web | {$name}";
+                    }
+                    $log->code_bg = 0;
+                    $log->save();
+                }
+            } else {
+                // OPEN OR CLOSE FROM SAP
+                try {
+                    $response = Http::post("{$api_url}?WB={$wb}", [
+                        "open" => $open_gate,
+                        "close" => $close_gate,
+                        "gandeng" => ($wb_condition == "short") ? 1 : 0,
+                        "manuver" => ($wb_condition == "long") ? 1 : 0
+                    ]);
+
+                    $data = $response->body();
+
+                    return $data;
+                } finally {
+                    $name = auth()->user()->fullname;
+                    $log = new LogBarierGate();
+                    $log->plant = "-";
+                    $log->sequence = "-";
+                    $log->arrival_date = date('Y-m-d');
+                    $log->date_at = date('Y-m-d');
+                    if ($close_gate) {
+                        $log->status = "WB {$wb}, close gate {$close_gate} - by SAP";
+                        $log->next_status = "WB {$wb}, close gate {$close_gate} - by SAP";
+                    } else {
+                        $log->status = "WB {$wb}, open gate {$open_gate} - by SAP";
+                        $log->next_status = " WB {$wb}, open gate {$open_gate} - by SAP";
+                    }
+                    $log->code_bg = 0;
+                    $log->save();
+                }
+            }
+        } catch (\Throwable $th) {
+            return $th->getMessage();
+        }
     }
 }

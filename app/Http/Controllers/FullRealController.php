@@ -6,6 +6,7 @@ use DateTime;
 use App\Models\RealBarier;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 
 class FullRealController extends Controller

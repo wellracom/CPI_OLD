@@ -47,10 +47,10 @@
                                         <label for="">Search Jembatan Timbang</label>
                                         <div class="col-md-12">
                                             <select name="select_bg" class="form-select select-bg">
-                                                <option value="JB1">Jembatan Timbang 1</option>
-                                                <option value="JB2">Jembatan Timbang 2</option>
-                                                <option value="JB3">Jembatan Timbang 3</option>
-                                                <option value="JB4">Jembatan Timbang 4</option>
+                                                <option value="WB1">Jembatan Timbang 1</option>
+                                                <option value="WB2">Jembatan Timbang 2</option>
+                                                <option value="WB3">Jembatan Timbang 3</option>
+                                                <option value="WB4">Jembatan Timbang 4</option>
                                             </select>
                                         </div>
                                     </div>
@@ -60,20 +60,20 @@
                                 <div class="col-lg-3 col-sm-12 row-btn-right">
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                        data-tipe="open" data-action="BG2">Open Gate 2</a>
+                                        data-open_gate="BG2" data-wb="1">Open Gate 2</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                        data-tipe="close" data-action="BG2">Close Gate 2</a>
+                                        data-close_gate="BG2" data-wb="1">Close Gate 2</a>
                                 </div>
                                 <div class="col-lg-6 col-sm-12 d-flex justify-content-center p-0 m-0" id="bg-svg">
                                 </div>
                                 <div class="col-lg-3 col-sm-12 row-btn-left">
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                        data-tipe="open" data-action="BG1">Open Gate 1</a>
+                                        data-open_gate="BG1" data-wb="1">Open Gate 1</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                        data-tipe="close" data-action="BG1">Close Gate 1</a>
+                                        data-close_gate="BG1" data-wb="1">Close Gate 1</a>
                                 </div>
                             </div>
 
@@ -290,13 +290,13 @@
             let currentAudioIndex = 0;
             let auto;
 
-            function wsBarrierGate(JB = null) {
-                if (JB == null) {
+            function wsBarrierGate(WB = null) {
+                if (WB == null) {
                     return alert('Connection websocket failed!');
                 }
                 let ws_url = $("input[name=ws_url]").val();
 
-                let ws = new WebSocket(`${ws_url}/${JB}`);
+                let ws = new WebSocket(`${ws_url}/${WB}`);
 
                 ws.onopen = function(event) {
                     console.log('Connection Established');
@@ -322,6 +322,8 @@
                         sv.storeValue("@Sensor2", parseFloat(data.sensor2));
                         sv.storeValue("@Sensor3", parseFloat(data.sensor3));
                         sv.storeValue("@Sensor4", parseFloat(data.sensor4));
+                        sv.storeValue("@gandeng", parseFloat(data.gandeng));
+                        sv.storeValue("@manuver", parseFloat(data.manuver));
                         sv.updateValues();
                     }
 
@@ -334,9 +336,9 @@
                     setTimeout(() => {
                         console.log('Attempting to reconnect...');
                         $("#bg-svg").html("");
-                        wsBarrierGate(JB);
+                        wsBarrierGate(WB);
                     }, 5000);
-                    // setTimeout(wsBarrierGate, 5000, JB)
+                    // setTimeout(wsBarrierGate, 5000, WB)
                 }
 
                 ws.error = function(err) {
@@ -367,30 +369,29 @@
                     }
                 });
 
-                wsBarrierGate("JB1");
+                wsBarrierGate("WB1");
 
                 initClock();
 
                 $(document).on("click", ".btn-open-left", function(e) {
                     e.preventDefault();
-                    let tipe = $(this).data('tipe');
-                    let action = $(this).data('action');
+                    let wb = $(this).data('wb');
+                    let open_gate = $(this).data('open_gate');
 
                     $.ajax({
                         type: "post",
-                        url: '{{ route('get_bearier1') }}',
+                        url: '{{ route('get_bearier') }}',
                         data: {
-                            tipe: tipe,
-                            action: action,
+                            wb: wb,
+                            open_gate: open_gate,
                             cache: false,
                             from: "web-btn",
                         },
                         dataType: "json",
                         success: function(res) {
-                            console.log(res);
-
-                            audioFiles = `/audio/open/${action}.mp3`;
-                            playAudio();
+                            // console.log(res);
+                            // audioFiles = `/audio/open/${action}.mp3`;
+                            // playAudio();
                             return;
                         },
                         error: function(err) {
@@ -400,23 +401,23 @@
                 });
                 $(document).on("click", ".btn-close-left", function(e) {
                     e.preventDefault();
-                    let tipe = $(this).data('tipe');
-                    let action = $(this).data('action');
+                    let wb = $(this).data('wb');
+                    let close_gate = $(this).data('close_gate');
 
                     $.ajax({
                         type: "post",
-                        url: '{{ route('get_bearier1') }}',
+                        url: '{{ route('get_bearier') }}',
                         data: {
-                            tipe: tipe,
-                            action: action,
+                            wb: wb,
+                            close_gate: close_gate,
                             cache: false,
                             from: "web-btn",
                         },
                         dataType: "json",
                         success: function(res) {
-                            console.log(res);
-                            audioFiles = `/audio/close/${action}.mp3`;
-                            playAudio();
+                            // console.log(res);
+                            // audioFiles = `/audio/close/${action}.mp3`;
+                            // playAudio();
                             return;
                         },
                         error: function(err) {
@@ -426,24 +427,23 @@
                 });
                 $(document).on("click", ".btn-open-right", function(e) {
                     e.preventDefault();
-                    let tipe = $(this).data('tipe');
-                    let action = $(this).data('action');
+                    let wb = $(this).data('wb');
+                    let open_gate = $(this).data('open_gate');
 
                     $.ajax({
                         type: "post",
-                        url: '{{ route('get_bearier1') }}',
+                        url: '{{ route('get_bearier') }}',
                         data: {
-                            tipe: tipe,
-                            action: action,
+                            wb: wb,
+                            open_gate: open_gate,
                             cache: false,
                             from: "web-btn",
                         },
                         dataType: "json",
                         success: function(res) {
-                            console.log(res);
-
-                            audioFiles = `/audio/open/${action}.mp3`;
-                            playAudio();
+                            // console.log(res);
+                            // audioFiles = `/audio/open/${action}.mp3`;
+                            // playAudio();
                             return;
                         },
                         error: function(err) {
@@ -453,23 +453,23 @@
                 });
                 $(document).on("click", ".btn-close-right", function(e) {
                     e.preventDefault();
-                    let tipe = $(this).data('tipe');
-                    let action = $(this).data('action');
+                    let wb = $(this).data('wb');
+                    let close_gate = $(this).data('close_gate');
 
                     $.ajax({
                         type: "post",
-                        url: '{{ route('get_bearier1') }}',
+                        url: '{{ route('get_bearier') }}',
                         data: {
-                            tipe: tipe,
-                            action: action,
+                            wb: wb,
+                            close_gate: close_gate,
                             cache: false,
                             from: "web-btn",
                         },
                         dataType: "json",
                         success: function(res) {
-                            console.log(res);
-                            audioFiles = `/audio/close/${action}.mp3`;
-                            playAudio();
+                            // console.log(res);
+                            // audioFiles = `/audio/close/${action}.mp3`;
+                            // playAudio();
                             return;
                         },
                         error: function(err) {
@@ -487,93 +487,86 @@
                     $(".row-btn-left").html("");
                     $(".row-btn-right").html("");
 
-                    if (val == "JB1") {
+                    if (val == "WB1") {
                         $(".bg_val").val("Jembatan Timbang 1");
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                        data-tipe="open" data-action="BG1">Open Gate 1</a>
+                                        data-open_gate="BG1" data-wb="1">Open Gate 1</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                        data-tipe="close" data-action="BG1">Close Gate 1</a>`);
+                                        data-close_gate="BG1" data-wb="1">Close Gate 1</a>`);
                         $(".row-btn-right").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                        data-tipe="open" data-action="BG2">Open Gate 2</a>
+                                        data-open_gate="BG2" data-wb="1">Open Gate 2</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                        data-tipe="close" data-action="BG2">Close Gate 2</a>`);
-
-                        wsBarrierGate("JB1");
-                    } else if (val == "JB2") {
+                                        data-close_gate="BG2" data-wb="1">Close Gate 2</a>`);
+                        wsBarrierGate("WB1");
+                    } else if (val == "WB2") {
                         $(".bg_val").val("Jembatan Timbang 2");
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                        data-tipe="open" data-action="BG3">Open Gate 3</a>
+                                        data-open_gate="BG1" data-wb="2">Open Gate 1</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                        data-tipe="close" data-action="BG3">Close Gate 3</a>`);
+                                        data-close_gate="BG1" data-wb="2">Close Gate 1</a>`);
                         $(".row-btn-right").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                        data-tipe="open" data-action="BG4">Open Gate 4</a>
+                                        data-open_gate="BG2" data-wb="2">Open Gate 2</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                        data-tipe="close" data-action="BG4">Close Gate 4</a>`);
-
-                        wsBarrierGate("JB2");
-                    } else if (val == "JB3") {
+                                        data-close_gate="BG2" data-wb="2">Close Gate 2</a>`);
+                        wsBarrierGate("WB2");
+                    } else if (val == "WB3") {
                         $(".bg_val").val("Jembatan Timbang 3");
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                        data-tipe="open" data-action="BG5">Open Gate 5</a>
+                                        data-open_gate="BG1" data-wb="3">Open Gate 1</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                        data-tipe="close" data-action="BG5">Close Gate 5</a>`);
+                                        data-close_gate="BG1" data-wb="3">Close Gate 1</a>`);
                         $(".row-btn-right").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                        data-tipe="open" data-action="BG6">Open Gate 6</a>
+                                        data-open_gate="BG2" data-wb="3">Open Gate 2</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                        data-tipe="close" data-action="BG6">Close Gate 6</a>`);
-
-                        wsBarrierGate("JB3");
-                    } else if (val == "JB4") {
+                                        data-close_gate="BG2" data-wb="3">Close Gate 2</a>`);
+                        wsBarrierGate("WB3");
+                    } else if (val == "WB4") {
                         $(".bg_val").val("Jembatan Timbang 4");
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                        data-tipe="open" data-action="BG7">Open Gate 7</a>
+                                        data-open_gate="BG1" data-wb="4">Open Gate 1</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                        data-tipe="close" data-action="BG7">Close Gate 7</a>`);
+                                        data-close_gate="BG1" data-wb="4">Close Gate 1</a>`);
                         $(".row-btn-right").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                        data-tipe="open" data-action="BG8">Open
-                                        Gate 8</a>
+                                        data-open_gate="BG2" data-wb="4">Open Gate 2</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                        data-tipe="close" data-action="BG8">Close
-                                        Gate 8</a>`);
-
-                        wsBarrierGate("JB4");
-                    } else if (val == "JB5") {
+                                        data-close_gate="BG2" data-wb="4">Close Gate 2</a>`);
+                        wsBarrierGate("WB4");
+                    } else if (val == "WB5") {
                         $(".bg_val").val("Jembatan Timbang 5");
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                        data-tipe="open" data-action="BG9">Open Gate 9</a>
+                                        data-open_gate="BG1" data-wb="5">Open Gate 1</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                        data-tipe="close" data-action="BG9">Close Gate 9</a>`);
+                                        data-close_gate="BG1" data-wb="5">Close Gate 1</a>`);
                         $(".row-btn-right").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                        data-tipe="open" data-action="BG10">Open Gate 10</a>
+                                        data-open_gate="BG2" data-wb="5">Open Gate 2</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                        data-tipe="close" data-action="BG10">Close Gate 10</a>`);
-
-                        wsBarrierGate("JB5");
+                                        data-close_gate="BG2" data-wb="5">Close Gate 2</a>`);
+                        wsBarrierGate("WB5");
                     } else {
                         $(".bg_val").val("Barrier Gate Not Found!");
                         $("#bg-svg").html("");

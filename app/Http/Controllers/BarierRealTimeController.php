@@ -2,14 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use App\Events\BarierGateEvent;
-use App\Helpers\CodeNumbering;
-use App\Models\LogBarierGate;
 use App\Models\RealBarier;
 use App\Models\TrackStatus;
 use Illuminate\Http\Request;
+use App\Models\LogBarierGate;
 use Illuminate\Http\Response;
+use App\Helpers\CodeNumbering;
+use App\Events\BarierGateEvent;
+use App\Models\TokenBarrierGate;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Validator;
@@ -96,6 +98,8 @@ class BarierRealTimeController extends Controller
         $arrival_date = $request->arrival_date;
         $po = $request->po;
         $sppb_no = $request->sppb_no;
+        $reservation_no = $request->reservation_no;
+        $sales_order_no = $request->sales_order_no;
         $material = $request->material;
         $arrival_time = $request->arrival_time;
         $type_scenario = strtolower($request->type_scenario);
@@ -113,6 +117,8 @@ class BarierRealTimeController extends Controller
         $scaling_date_2 = $request->scaling_date_2;
         $scaling_time_2 = $request->scaling_time_2;
         $qty_scaling_2 = preg_replace("/[^0-9]/", "", $request->qty_scaling_2);
+        $quotation_no = $request->quotation_no;
+        $upto_plant = $request->upto_plant;
 
         DB::beginTransaction();
         try {
@@ -159,6 +165,10 @@ class BarierRealTimeController extends Controller
             $rb->from_storage_location = $from_storage_location;
             $rb->upto_storage_location = $upto_storage_location;
             $rb->truck_type = $truck_type;
+            $rb->reservation_no = $reservation_no;
+            $rb->sales_order_no = $sales_order_no;
+            $rb->quotation_no = $quotation_no;
+            $rb->upto_plant = $upto_plant;
             $rb->save();
 
             $log = new LogBarierGate();
@@ -186,6 +196,11 @@ class BarierRealTimeController extends Controller
             $log->delivery_order_no = $delivery_order_no;
             $log->from_storage_location = $from_storage_location;
             $log->upto_storage_location = $upto_storage_location;
+            $log->reservation_no = $reservation_no;
+            $log->sales_order_no = $sales_order_no;
+            $log->quotation_no = $quotation_no;
+            $log->upto_plant = $upto_plant;
+            $log->truck_type = $truck_type;
             $log->date_at = date('Y-m-d');
             $log->save();
 
@@ -209,7 +224,7 @@ class BarierRealTimeController extends Controller
                 return response()->json([
                     'status' => 'success',
                     'message'   => 'Data has been successfully saved!',
-                ], 202);
+                ], 201);
             } finally {
                 BarierGateEvent::dispatch([
                     'status'  => $next_status,
@@ -233,9 +248,68 @@ class BarierRealTimeController extends Controller
         }
     }
 
+    public function update_token(Request $request)
+    {
+        $token = $request->token;
+        try {
+            $cek_token = TokenBarrierGate::first();
+            if (!$cek_token) {
+                // cek if toke is null
+                $tkn = new TokenBarrierGate();
+                $tkn->token = Hash::make($token);
+                $tkn->save();
+
+                return response()->json([
+                    'status' => 'success',
+                    'message'   => 'Token saved succesfully!',
+                ], 201);
+            } else {
+                $cek_token->token = Hash::make($token);
+                $cek_token->update();
+
+                return response()->json([
+                    'status' => 'success',
+                    'message'   => 'Token updated succesfully!',
+                ]);
+            }
+        } catch (\Throwable $th) {
+            return response()->json([
+                'status' => 'error',
+                'message'   => $th->getMessage(),
+            ], 422);
+        }
+    }
+
+    public function status(Request $request)
+    {
+        $wb = $request->wb;
+        $api_url = env('API_URL');
+
+        if ($wb) {
+            $response = Http::get("{$api_url}/status?WB={$wb}");
+
+            $data = $response->json();
+
+            return response()->json([
+                'status' => 'success',
+                'message'   => "Status is found!",
+                'data'  => $data
+            ]);
+        } else {
+            return response()->json([
+                'status' => 'error',
+                'message'   => "Parameter WB is null, status is not found!",
+            ], 422);
+        }
+    }
+
     public function timbangan(Request $request)
     {
-        $action = $request->action;
+        $wb_condition = $request->wb_condition;
+        $open_gate = $request->open_gate;
+        $close_gate = $request->close_gate;
+        $wb = $request->wb;
+        $token = $request->token;
 
         $plant = $request->plant;
         $sequence = $request->sequence;
@@ -260,8 +334,13 @@ class BarierRealTimeController extends Controller
         $from_storage_location = $request->from_storage_location;
         $upto_storage_location = $request->upto_storage_location;
         $truck_type = $request->truck_type;
+        $reservation_no = $request->reservation_no;
+        $sales_order_no = $request->sales_order_no;
+        $quotation_no = $request->quotation_no;
+        $upto_plant = $request->upto_plant;
 
-        $endpoint = env('ENDPOINT_URL');
+
+        $api_url = env('API_URL');
 
         DB::beginTransaction();
         try {
@@ -279,7 +358,8 @@ class BarierRealTimeController extends Controller
             }
 
             $cek_rb = RealBarier::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->first();
-            if (!empty($action)) {
+
+            if (!empty($wb) || !empty($wb_condition) || !empty($open_gate) || !empty($close_gate)) {
                 if ($cek_rb) {
                     if (!empty($next_status)) {
                         $cek_rb->plant = $plant;
@@ -306,6 +386,10 @@ class BarierRealTimeController extends Controller
                         $cek_rb->from_storage_location = !empty($from_storage_location) ? $from_storage_location : $cek_rb->from_storage_location;
                         $cek_rb->upto_storage_location = !empty($upto_storage_location) ? $upto_storage_location : $cek_rb->upto_storage_location;
                         $cek_rb->truck_type = !empty($truck_type) ? $truck_type : $cek_rb->truck_type;
+                        $cek_rb->reservation_no = !empty($reservation_no) ? $reservation_no : $cek_rb->reservation_no;
+                        $cek_rb->sales_order_no = !empty($sales_order_no) ? $sales_order_no : $cek_rb->sales_order_no;
+                        $cek_rb->quotation_no = !empty($quotation_no) ? $quotation_no : $cek_rb->quotation_no;
+                        $cek_rb->upto_plant = !empty($upto_plant) ? $upto_plant : $cek_rb->upto_plant;
                         $cek_rb->update();
 
                         $ts = new TrackStatus();
@@ -314,7 +398,7 @@ class BarierRealTimeController extends Controller
                                 'plant' => $plant,
                                 'sequence' => $sequence,
                                 'arrival_date' => $arrival_date,
-                                'status'    => $action == 'BG1' ? 'open gate 1' : ($action == 'BG2' ? 'open gate 2' : ""),
+                                'status'    => "WB {$wb}, open gate {$open_gate}",
                                 'created_at' => now(),
                                 'updated_at' => now()
                             ],
@@ -340,8 +424,8 @@ class BarierRealTimeController extends Controller
                                 'type_scenario' => $type_scenario,
                                 'vendor_do' => $vendor_do,
                                 'jenis_kendaraan' => $jenis_kendaraan,
-                                'status' => $action == 'BG1' ? 'open gate 1 - by SAP' : ($action == 'BG2' ? 'open gate 2 - by SAP' : ""),
-                                'next_status' => $action == 'BG1' ? 'open gate 1 - by SAP' : ($action == 'BG2' ? 'open gate 2 - by SAP' : ""),
+                                'status' => "WB {$wb}, open gate {$open_gate} - by SAP",
+                                'next_status' => "WB {$wb}, open gate {$open_gate} - by SAP",
                                 'scaling_date_1' => $scaling_date_1,
                                 'scaling_time_1' => $scaling_time_1,
                                 'qty_scaling_1' => $qty_scaling_1,
@@ -352,6 +436,11 @@ class BarierRealTimeController extends Controller
                                 'delivery_order_no' => $delivery_order_no,
                                 'from_storage_location' => $from_storage_location,
                                 'upto_storage_location' => $upto_storage_location,
+                                'truck_type' => $truck_type,
+                                'reservation_no' => $reservation_no,
+                                'sales_order_no' => $sales_order_no,
+                                'quotation_no' => $quotation_no,
+                                'upto_plant' => $upto_plant,
                                 'code_bg' => $cek_rb->code_bg,
                                 'date_at' => date('Y-m-d'),
                                 'created_at' => now(),
@@ -378,6 +467,11 @@ class BarierRealTimeController extends Controller
                                 'delivery_order_no' => $delivery_order_no,
                                 'from_storage_location' => $from_storage_location,
                                 'upto_storage_location' => $upto_storage_location,
+                                'truck_type' => $truck_type,
+                                'reservation_no' => $reservation_no,
+                                'sales_order_no' => $sales_order_no,
+                                'quotation_no' => $quotation_no,
+                                'upto_plant' => $upto_plant,
                                 'code_bg' => $cek_rb->code_bg,
                                 'date_at' => date('Y-m-d'),
                                 'created_at' => now(),
@@ -386,44 +480,54 @@ class BarierRealTimeController extends Controller
                         ];
                         $log->insert($log_arr);
 
-                        Http::get("{$endpoint}?Action={$action}");
+                        // CEK TOKEN
+                        if ($token) {
+                            $get_token = TokenBarrierGate::first();
+                            if ($get_token) {
+                                $cek_token = Hash::check($token, $get_token->token);
+                                if ($cek_token) {
+                                    Http::post("{$api_url}?WB={$wb}", [
+                                        "open" => $open_gate,
+                                        "close" => $close_gate,
+                                        "gandeng" => ($wb_condition == "short") ? 1 : 0,
+                                        "manuver" => ($wb_condition == "long") ? 1 : 0
+                                    ]);
 
-                        if ($action == 'BG1') {
-                            DB::commit();
-
-                            try {
+                                    try {
+                                        DB::commit();
+                                        return response()->json([
+                                            'status' => 'success',
+                                            'message'   => "Data has been successfully updated, wb {$wb} barrier gate {$open_gate} is open!",
+                                        ], 200);
+                                    } finally {
+                                        BarierGateEvent::dispatch([
+                                            'status'  => $next_status,
+                                            'wb'  => $wb,
+                                            'open_gate'  => $open_gate,
+                                            'wb_condition'  => $wb_condition,
+                                            'truck_no' => $truck_no
+                                        ]);
+                                    }
+                                } else {
+                                    DB::rollback();
+                                    return response()->json([
+                                        'status' => 'error',
+                                        'message'   => "Token is invalid!",
+                                    ], 422);
+                                }
+                            } else {
+                                DB::rollback();
                                 return response()->json([
-                                    'status' => 'success',
-                                    'message'   => 'Data has been successfully updated, barrier gate 1 is open!',
-                                ], 200);
-                            } finally {
-                                BarierGateEvent::dispatch([
-                                    'status'  => $next_status,
-                                    'action'  => 'open gate 1',
-                                    'truck_no' => $truck_no
-                                ]);
-                            }
-                        } else if ($action == 'BG2') {
-                            DB::commit();
-
-                            try {
-                                return response()->json([
-                                    'status' => 'success',
-                                    'message'   => 'Data has been successfully updated, barrier gate 2 is open!',
-                                ], 200);
-                            } finally {
-                                BarierGateEvent::dispatch([
-                                    'status'  => $next_status,
-                                    'action'  => 'open gate 2',
-                                    'truck_no' => $truck_no
-                                ]);
+                                    'status' => 'error',
+                                    'message'   => "Token has not been registered, please register the token first",
+                                ], 422);
                             }
                         } else {
-                            DB::rollBack();
+                            DB::rollback();
                             return response()->json([
                                 'status' => 'error',
-                                'message'   => 'Barier gate is not found!',
-                            ], 404);
+                                'message'   => "Token cannot be empty!",
+                            ], 422);
                         }
                     } else {
                         $cek_rb->plant = $plant;
@@ -450,15 +554,17 @@ class BarierRealTimeController extends Controller
                         $cek_rb->from_storage_location = !empty($from_storage_location) ? $from_storage_location : $cek_rb->from_storage_location;
                         $cek_rb->upto_storage_location = !empty($upto_storage_location) ? $upto_storage_location : $cek_rb->upto_storage_location;
                         $cek_rb->truck_type = !empty($truck_type) ? $truck_type : $cek_rb->truck_type;
+                        $cek_rb->reservation_no = !empty($reservation_no) ? $reservation_no : $cek_rb->reservation_no;
+                        $cek_rb->sales_order_no = !empty($sales_order_no) ? $sales_order_no : $cek_rb->sales_order_no;
+                        $cek_rb->quotation_no = !empty($quotation_no) ? $quotation_no : $cek_rb->quotation_no;
+                        $cek_rb->upto_plant = !empty($upto_plant) ? $upto_plant : $cek_rb->upto_plant;
                         $cek_rb->update();
 
                         $ts_old = TrackStatus::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->orderBy('id', 'DESC')->first();
-
                         if (!empty($ts_old)) {
                             $status_ts_old = $ts_old->status;
 
                             $ts_limit_2 = TrackStatus::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->orderBy('id', 'DESC')->limit('2')->select('plant', 'sequence', 'arrival_date', 'status')->get();
-
 
                             $ts_data_old = [
                                 [
@@ -471,7 +577,7 @@ class BarierRealTimeController extends Controller
                                     'plant' => $plant,
                                     'sequence' => $sequence,
                                     'arrival_date' => $arrival_date,
-                                    'status' => $action == 'BG1' ? 'open gate 1' : ($action == 'BG2' ? 'open gate 2' : $next_status),
+                                    'status' => "WB {$wb}, open gate {$open_gate}",
                                 ],
                             ];
 
@@ -483,7 +589,7 @@ class BarierRealTimeController extends Controller
                                         'plant' => $plant,
                                         'sequence' => $sequence,
                                         'arrival_date' => $arrival_date,
-                                        'status' => $action == 'BG1' ? 'open gate 1' : ($action == 'BG2' ? 'open gate 2' : $next_status),
+                                        'status' => "WB {$wb}, open gate {$open_gate}",
                                         'created_at' => now(),
                                         'updated_at' => now()
                                     ],
@@ -499,68 +605,30 @@ class BarierRealTimeController extends Controller
                                 TrackStatus::insert($ts_data);
                             } else {
                                 // CEK KONDISI BOLEH MENAMPILKAN DATA OPEN GATE TRACK STATUS 2X, JIKA TYPE SCENARIONYA SCALLING OTHERS
-                                if ($action == 'BG1') {
-                                    $count_get = TrackStatus::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->where('status', 'open gate 1')->limit('3')->orderBy('id', 'DESC')->get();
+                                $count_get = TrackStatus::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->where('status', "WB {$wb}, open gate {$open_gate}")->limit('3')->orderBy('id', 'DESC')->get();
+                                // if ($cek_rb->type_scenario == 'scaling others') {
+                                if (count($count_get) == 1) {
+                                    $ts_old->delete();
+                                    $ts_data = [
 
-                                    // if ($cek_rb->type_scenario == 'scaling others') {
-                                    if (count($count_get) == 1) {
-                                        $ts_old->delete();
-                                        $ts_data = [
-
-                                            [
-                                                'plant' => $plant,
-                                                'sequence' => $sequence,
-                                                'arrival_date' => $arrival_date,
-                                                'status' => $action == 'BG1' ? 'open gate 1' : ($action == 'BG2' ? 'open gate 2' : $next_status),
-                                                'created_at' => now(),
-                                                'updated_at' => now()
-                                            ],
-                                            [
-                                                'plant' => $plant,
-                                                'sequence' => $sequence,
-                                                'arrival_date' => $arrival_date,
-                                                'status' => $ts_old->status,
-                                                'created_at' => now(),
-                                                'updated_at' => now()
-                                            ],
-                                        ];
-                                        TrackStatus::insert($ts_data);
-                                    }
-                                    // }
-                                } else if ($action == 'BG2') {
-                                    $count_get = TrackStatus::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->where('status', 'open gate 2')->limit('3')->orderBy('id', 'DESC')->get();
-
-                                    // if ($cek_rb->type_scenario == 'scaling others') {
-                                    if (count($count_get) == 1) {
-                                        $ts_old->delete();
-                                        $ts_data = [
-
-                                            [
-                                                'plant' => $plant,
-                                                'sequence' => $sequence,
-                                                'arrival_date' => $arrival_date,
-                                                'status' => $action == 'BG1' ? 'open gate 1' : ($action == 'BG2' ? 'open gate 2' : $next_status),
-                                                'created_at' => now(),
-                                                'updated_at' => now()
-                                            ],
-                                            [
-                                                'plant' => $plant,
-                                                'sequence' => $sequence,
-                                                'arrival_date' => $arrival_date,
-                                                'status' => $ts_old->status,
-                                                'created_at' => now(),
-                                                'updated_at' => now()
-                                            ],
-                                        ];
-                                        TrackStatus::insert($ts_data);
-                                    }
-                                    // }
-                                } else {
-                                    DB::rollBack();
-                                    return response()->json([
-                                        'status' => 'error',
-                                        'message'   => 'Barier gate is not found!',
-                                    ], 404);
+                                        [
+                                            'plant' => $plant,
+                                            'sequence' => $sequence,
+                                            'arrival_date' => $arrival_date,
+                                            'status' => "WB {$wb}, open gate {$open_gate}",
+                                            'created_at' => now(),
+                                            'updated_at' => now()
+                                        ],
+                                        [
+                                            'plant' => $plant,
+                                            'sequence' => $sequence,
+                                            'arrival_date' => $arrival_date,
+                                            'status' => $ts_old->status,
+                                            'created_at' => now(),
+                                            'updated_at' => now()
+                                        ],
+                                    ];
+                                    TrackStatus::insert($ts_data);
                                 }
                             }
                         }
@@ -574,8 +642,8 @@ class BarierRealTimeController extends Controller
                         $log->type_scenario = $type_scenario;
                         $log->vendor_do = $vendor_do;
                         $log->jenis_kendaraan = $jenis_kendaraan;
-                        $log->status = $action == 'BG1' ? 'open gate 1 - by SAP' : ($action == 'BG2' ? 'open gate 2 - by SAP' : $next_status);
-                        $log->next_status = $action == 'BG1' ? 'open gate 1 - by SAP' : ($action == 'BG2' ? 'open gate 2 - by SAP' : $next_status);
+                        $log->status = "WB {$wb}, open gate {$open_gate} - by SAP";
+                        $log->next_status = "WB {$wb}, open gate {$open_gate} - by SAP";
                         $log->scaling_date_1 = $scaling_date_1;
                         $log->scaling_time_1 = $scaling_time_1;
                         $log->qty_scaling_1 = $qty_scaling_1;
@@ -586,47 +654,63 @@ class BarierRealTimeController extends Controller
                         $log->delivery_order_no = $delivery_order_no;
                         $log->from_storage_location = $from_storage_location;
                         $log->upto_storage_location = $upto_storage_location;
+                        $log->truck_type = $truck_type;
+                        $log->reservation_no = $reservation_no;
+                        $log->sales_order_no = $sales_order_no;
+                        $log->quotation_no = $quotation_no;
+                        $log->upto_plant = $upto_plant;
                         $log->code_bg = $cek_rb->code_bg;
                         $log->date_at = date('Y-m-d');
                         $log->save();
 
-                        Http::get("{$endpoint}?Action={$action}");
+                        // CEK TOKEN
+                        if ($token) {
+                            $get_token = TokenBarrierGate::first();
+                            if ($get_token) {
+                                $cek_token = Hash::check($token, $get_token->token);
+                                if ($cek_token) {
+                                    Http::post("{$api_url}?WB={$wb}", [
+                                        "open" => $open_gate,
+                                        "close" => $close_gate,
+                                        "gandeng" => ($wb_condition == "short") ? 1 : 0,
+                                        "manuver" => ($wb_condition == "long") ? 1 : 0
+                                    ]);
 
-                        if ($action == 'BG1') {
-                            DB::commit();
-                            try {
+                                    try {
+                                        DB::commit();
+                                        return response()->json([
+                                            'status' => 'success',
+                                            'message'   => "Data has been successfully updated, wb {$wb} barrier gate {$open_gate} is open!",
+                                        ], 200);
+                                    } finally {
+                                        BarierGateEvent::dispatch([
+                                            'status'  => $next_status,
+                                            'wb'  => $wb,
+                                            'open_gate'  => $open_gate,
+                                            'wb_condition'  => $wb_condition,
+                                            'truck_no' => $truck_no
+                                        ]);
+                                    }
+                                } else {
+                                    DB::rollback();
+                                    return response()->json([
+                                        'status' => 'error',
+                                        'message'   => "Token is invalid!",
+                                    ], 422);
+                                }
+                            } else {
+                                DB::rollback();
                                 return response()->json([
-                                    'status' => 'success',
-                                    'message'   => 'Log data has been successfully saved, barrier gate 1 is open!',
-                                ], 202);
-                            } finally {
-                                BarierGateEvent::dispatch([
-                                    'status'  => $next_status,
-                                    'action'  => 'open gate 1',
-                                    'truck_no' => $truck_no
-                                ]);
-                            }
-                        } else if ($action == 'BG2') {
-                            DB::commit();
-
-                            try {
-                                return response()->json([
-                                    'status' => 'success',
-                                    'message'   => 'Log data has been successfully saved, barrier gate 2 is open!',
-                                ], 202);
-                            } finally {
-                                BarierGateEvent::dispatch([
-                                    'status'  => $next_status,
-                                    'action'  => 'open gate 2',
-                                    'truck_no' => $truck_no
-                                ]);
+                                    'status' => 'error',
+                                    'message'   => "Token has not been registered, please register the token first",
+                                ], 422);
                             }
                         } else {
-                            DB::rollBack();
+                            DB::rollback();
                             return response()->json([
                                 'status' => 'error',
-                                'message'   => 'Barier gate is not found!',
-                            ], 404);
+                                'message'   => "Token cannot be empty!",
+                            ], 422);
                         }
                     }
                 } else {
@@ -664,6 +748,10 @@ class BarierRealTimeController extends Controller
                         $cek_rb->from_storage_location = !empty($from_storage_location) ? $from_storage_location : $cek_rb->from_storage_location;
                         $cek_rb->upto_storage_location = !empty($upto_storage_location) ? $upto_storage_location : $cek_rb->upto_storage_location;
                         $cek_rb->truck_type = !empty($truck_type) ? $truck_type : $cek_rb->truck_type;
+                        $cek_rb->reservation_no = !empty($reservation_no) ? $reservation_no : $cek_rb->reservation_no;
+                        $cek_rb->sales_order_no = !empty($sales_order_no) ? $sales_order_no : $cek_rb->sales_order_no;
+                        $cek_rb->quotation_no = !empty($quotation_no) ? $quotation_no : $cek_rb->quotation_no;
+                        $cek_rb->upto_plant = !empty($upto_plant) ? $upto_plant : $cek_rb->upto_plant;
                         $cek_rb->update();
 
                         $ts = new TrackStatus();
@@ -694,6 +782,11 @@ class BarierRealTimeController extends Controller
                         $log->delivery_order_no = $delivery_order_no;
                         $log->from_storage_location = $from_storage_location;
                         $log->upto_storage_location = $upto_storage_location;
+                        $log->truck_type = $truck_type;
+                        $log->reservation_no = $reservation_no;
+                        $log->sales_order_no = $sales_order_no;
+                        $log->quotation_no = $quotation_no;
+                        $log->upto_plant = $upto_plant;
                         $log->code_bg = $cek_rb->code_bg;
                         $log->date_at = date('Y-m-d');
                         $log->save();
@@ -708,7 +801,9 @@ class BarierRealTimeController extends Controller
                         } finally {
                             BarierGateEvent::dispatch([
                                 'status'  => $next_status,
-                                'action'  => null,
+                                'wb'  => null,
+                                'open_gate'  => null,
+                                'wb_condition'  => $wb_condition,
                                 'truck_no' => $truck_no
                             ]);
                         }
@@ -737,6 +832,11 @@ class BarierRealTimeController extends Controller
                         $log->delivery_order_no = $delivery_order_no;
                         $log->from_storage_location = $from_storage_location;
                         $log->upto_storage_location = $upto_storage_location;
+                        $log->truck_type = $truck_type;
+                        $log->reservation_no = $reservation_no;
+                        $log->sales_order_no = $sales_order_no;
+                        $log->quotation_no = $quotation_no;
+                        $log->upto_plant = $upto_plant;
                         $log->code_bg = $cek_rb->code_bg;
                         $log->date_at = date('Y-m-d');
                         $log->save();

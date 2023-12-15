@@ -13,7 +13,9 @@ class VerifyCsrfToken extends Middleware
      */
     protected $except = [
         'api_cpi',
+        'api_cpi/status',
         'api_cpi/registrasi',
+        'api_cpi/regis_token',
         'api_cpi/delete'
     ];
 }
