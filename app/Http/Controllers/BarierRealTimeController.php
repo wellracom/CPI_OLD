@@ -23,6 +23,7 @@ class BarierRealTimeController extends Controller
         $plant = $request->plant;
         $sequence = $request->sequence;
         $arrival_date = $request->arrival_date;
+        $body_sap = json_encode($request->all());
 
         DB::beginTransaction();
         try {
@@ -55,6 +56,7 @@ class BarierRealTimeController extends Controller
                 $log->plant = $plant;
                 $log->sequence = $sequence;
                 $log->arrival_date = $arrival_date;
+                $log->body_sap = $body_sap;
                 $log->status = 'deleted';
                 $log->next_status = 'deleted';
                 $log->date_at = date('Y-m-d');
@@ -119,6 +121,7 @@ class BarierRealTimeController extends Controller
         $qty_scaling_2 = preg_replace("/[^0-9]/", "", $request->qty_scaling_2);
         $quotation_no = $request->quotation_no;
         $upto_plant = $request->upto_plant;
+        $body_sap = json_encode($request->all());
 
         DB::beginTransaction();
         try {
@@ -201,6 +204,7 @@ class BarierRealTimeController extends Controller
             $log->quotation_no = $quotation_no;
             $log->upto_plant = $upto_plant;
             $log->truck_type = $truck_type;
+            $log->body_sap = $body_sap;
             $log->date_at = date('Y-m-d');
             $log->save();
 
@@ -338,7 +342,7 @@ class BarierRealTimeController extends Controller
         $sales_order_no = $request->sales_order_no;
         $quotation_no = $request->quotation_no;
         $upto_plant = $request->upto_plant;
-
+        $body_sap = json_encode($request->all());
 
         $api_url = env('API_URL');
 
@@ -441,6 +445,7 @@ class BarierRealTimeController extends Controller
                                 'sales_order_no' => $sales_order_no,
                                 'quotation_no' => $quotation_no,
                                 'upto_plant' => $upto_plant,
+                                'body_sap' => $body_sap,
                                 'code_bg' => $cek_rb->code_bg,
                                 'date_at' => date('Y-m-d'),
                                 'created_at' => now(),
@@ -472,6 +477,7 @@ class BarierRealTimeController extends Controller
                                 'sales_order_no' => $sales_order_no,
                                 'quotation_no' => $quotation_no,
                                 'upto_plant' => $upto_plant,
+                                'body_sap' => $body_sap,
                                 'code_bg' => $cek_rb->code_bg,
                                 'date_at' => date('Y-m-d'),
                                 'created_at' => now(),
@@ -659,6 +665,7 @@ class BarierRealTimeController extends Controller
                         $log->sales_order_no = $sales_order_no;
                         $log->quotation_no = $quotation_no;
                         $log->upto_plant = $upto_plant;
+                        $log->body_sap = $body_sap;
                         $log->code_bg = $cek_rb->code_bg;
                         $log->date_at = date('Y-m-d');
                         $log->save();
@@ -787,6 +794,7 @@ class BarierRealTimeController extends Controller
                         $log->sales_order_no = $sales_order_no;
                         $log->quotation_no = $quotation_no;
                         $log->upto_plant = $upto_plant;
+                        $log->body_sap = $body_sap;
                         $log->code_bg = $cek_rb->code_bg;
                         $log->date_at = date('Y-m-d');
                         $log->save();
@@ -837,6 +845,7 @@ class BarierRealTimeController extends Controller
                         $log->sales_order_no = $sales_order_no;
                         $log->quotation_no = $quotation_no;
                         $log->upto_plant = $upto_plant;
+                        $log->body_sap = $body_sap;
                         $log->code_bg = $cek_rb->code_bg;
                         $log->date_at = date('Y-m-d');
                         $log->save();
