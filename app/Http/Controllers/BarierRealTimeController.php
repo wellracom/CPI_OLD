@@ -24,6 +24,7 @@ class BarierRealTimeController extends Controller
         $sequence = $request->sequence;
         $arrival_date = $request->arrival_date;
         $body_sap = json_encode($request->all());
+        $api_url = env('API_URL');
 
         DB::beginTransaction();
         try {
@@ -70,7 +71,7 @@ class BarierRealTimeController extends Controller
                         'message'   => 'Data has been successfully deleted!',
                     ], 200);
                 } finally {
-                    BarierGateEvent::dispatch([
+                    Http::post("{$api_url}/real-time", [
                         'status' => $log->next_status,
                         'action' => null
                     ]);
@@ -122,6 +123,7 @@ class BarierRealTimeController extends Controller
         $quotation_no = $request->quotation_no;
         $upto_plant = $request->upto_plant;
         $body_sap = json_encode($request->all());
+        $api_url = env('API_URL');
 
         DB::beginTransaction();
         try {
@@ -230,7 +232,7 @@ class BarierRealTimeController extends Controller
                     'message'   => 'Data has been successfully saved!',
                 ], 201);
             } finally {
-                BarierGateEvent::dispatch([
+                Http::post("{$api_url}/real-time", [
                     'status'  => $next_status,
                     'action'  => null,
                     'truck_no' => $truck_no
@@ -506,7 +508,7 @@ class BarierRealTimeController extends Controller
                                             'message'   => "Data has been successfully updated, wb {$wb} barrier gate {$open_gate} is open!",
                                         ], 200);
                                     } finally {
-                                        BarierGateEvent::dispatch([
+                                        Http::post("{$api_url}/real-time", [
                                             'status'  => $next_status,
                                             'wb'  => $wb,
                                             'open_gate'  => $open_gate,
@@ -690,7 +692,7 @@ class BarierRealTimeController extends Controller
                                             'message'   => "Data has been successfully updated, wb {$wb} barrier gate {$open_gate} is open!",
                                         ], 200);
                                     } finally {
-                                        BarierGateEvent::dispatch([
+                                        Http::post("{$api_url}/real-time", [
                                             'status'  => $next_status,
                                             'wb'  => $wb,
                                             'open_gate'  => $open_gate,
@@ -807,7 +809,7 @@ class BarierRealTimeController extends Controller
                                 'message'   => 'Data has been successfully updated!',
                             ], 200);
                         } finally {
-                            BarierGateEvent::dispatch([
+                            Http::post("{$api_url}/real-time", [
                                 'status'  => $next_status,
                                 'wb'  => null,
                                 'open_gate'  => null,

@@ -145,12 +145,15 @@
 
     @if (Request::is('full_table*'))
         <script>
+            let ws_url = $("input[name=ws_url]").val();
             $(function() {
                 $.ajaxSetup({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     }
                 });
+
+                wsRealTime();
 
                 let auto;
                 $(".btn-pause").click(function(e) {
@@ -167,64 +170,6 @@
                     auto = true;
                 });
 
-                const Http = window.axios;
-                const Echo = window.Echo;
-                let channel = Echo.channel('channel-barier');
-                channel.listen('BarierGateEvent', function(data) {
-                    let status = data.message.status;
-                    let action = data.message.action;
-                    let truck_no = data.message.truck_no != null ? data.message.truck_no.replaceAll(" ", "")
-                        .split("") : null;
-                    if (action == 'open gate 1' || action == 'open gate 2') {
-                        let status_bg;
-                        if (action == 'open gate 1') {
-                            status_bg = "open-gate-1";
-                        } else if (action == 'open gate 2') {
-                            status_bg = "open-gate-2";
-                        }
-
-                        let audioFiles = [];
-                        let currentAudioIndex = 0;
-                        if (truck_no) {
-                            audioFiles.push(`/audio/plat-nomor.mp3`);
-                            for (let i = 0; i < truck_no.length; i++) {
-                                audioFiles.push(`/audio/${truck_no[i]}.mp3`);
-                            }
-                            audioFiles.push(`/audio/${status_bg}.wav`);
-                            audioFiles.push(``);
-                        } else {
-                            audioFiles.push(`/audio/${status_bg}.wav`);
-                            audioFiles.push(``);
-                        }
-
-                        function playAudio() {
-                            const audio = new Audio(audioFiles[currentAudioIndex]);
-                            // Move to the next audio file in the array
-                            currentAudioIndex = (currentAudioIndex + 1) % audioFiles.length;
-
-                            if (currentAudioIndex == 0) {
-                                audio.pause();
-                                audio.currentTime = 0;
-                            } else {
-                                if (auto) {
-                                    audio.play();
-                                } else {
-                                    audio.pause();
-                                    audio.currentTime = 0;
-                                }
-
-                                // audio.play();
-                            }
-
-                            // Listen for the 'ended' event to play the next audio
-                            audio.addEventListener('ended', playAudio);
-                        }
-
-                        playAudio();
-                    }
-
-                    $('.my-table').DataTable().ajax.reload();
-                });
 
                 $.fn.DataTable.ext.pager.numbers_length = 5;
                 let table = $('.my-table').DataTable({
@@ -281,53 +226,17 @@
                     table.page(pageNum).draw(false);
                 }, 15000);
             });
-        </script>
-    @else
-        <script>
-            let val_bg = $('.select-bg').find(":selected").val(),
-                apk_name = $("input[name=apk_name]").val();
-            let audioFiles = null;
-            let currentAudioIndex = 0;
-            let auto;
-
-            function wsBarrierGate(WB = null) {
-                if (WB == null) {
-                    return alert('Connection websocket failed!');
-                }
-                let ws_url = $("input[name=ws_url]").val();
-
-                let ws = new WebSocket(`${ws_url}/${WB}`);
+            function wsRealTime() {
+                let ws = new WebSocket(`${ws_url}/real-time`);
 
                 ws.onopen = function(event) {
-                    console.log('Connection Established');
+                    console.log('Connection Dashboard Real Time Established');
                 };
 
-                let svgExample = "{{ asset('img/svg/barrier-gate.svg') }}";
-                scadavisInit({
-                    container: 'bg-svg',
-                    iframeparams: 'frameborder="0" height="360" width="650"',
-                    svgurl: svgExample
-                }).then(sv => {
-                    sv.zoomTo(2.2);
-                    // sv.enableTools(true, true);
-                    sv.hideWatermark();
-                    // console.log(data);
-                    ws.onmessage = function(e) {
-                        var data = JSON.parse(e.data);
-                        sv.storeValue("@controller", parseFloat(data.controller));
-                        sv.storeValue("@BG1Stat", parseFloat(data.bg1stat));
-                        sv.storeValue("@Weight", parseFloat(data.weight));
-                        sv.storeValue("@BG2Stat", parseFloat(data.bg2stat));
-                        sv.storeValue("@Sensor1", parseFloat(data.sensor1));
-                        sv.storeValue("@Sensor2", parseFloat(data.sensor2));
-                        sv.storeValue("@Sensor3", parseFloat(data.sensor3));
-                        sv.storeValue("@Sensor4", parseFloat(data.sensor4));
-                        sv.storeValue("@gandeng", parseFloat(data.gandeng));
-                        sv.storeValue("@manuver", parseFloat(data.manuver));
-                        sv.updateValues();
-                    }
-
-                });
+                ws.onmessage = function(e) {
+                    let data = JSON.parse(e.data);
+                    $('.my-table').DataTable().ajax.reload();
+                }
 
                 ws.onclose = function(event) {
                     // connection closed, discard old websocket and create a new one in 5s
@@ -335,8 +244,7 @@
                     // Attempt to reconnect after a delay (e.g., 5 seconds)
                     setTimeout(() => {
                         console.log('Attempting to reconnect...');
-                        $("#bg-svg").html("");
-                        wsBarrierGate(WB);
+                        wsRealTime();
                     }, 5000);
                     // setTimeout(wsBarrierGate, 5000, WB)
                 }
@@ -345,22 +253,15 @@
                     console.log(err); // Write errors to console
                 }
             }
-
-            function playAudio() {
-                const audio = new Audio(audioFiles);
-                // Move to the next audio file in the array
-
-                if (auto) {
-                    audio.play();
-                } else {
-                    audio.pause();
-                    audio.currentTime = 0;
-                }
-
-                // Listen for the 'ended' event to play the next audio
-                audio.addEventListener('ended', playAudio);
-                audioFiles = null;
-            }
+        </script>
+    @else
+        <script>
+            let val_bg = $('.select-bg').find(":selected").val(),
+                apk_name = $("input[name=apk_name]").val(),
+                ws_url = $("input[name=ws_url]").val();
+            let audioFiles = null;
+            let currentAudioIndex = 0;
+            let auto;
 
             $(function() {
                 $.ajaxSetup({
@@ -370,6 +271,8 @@
                 });
 
                 wsBarrierGate("WB3");
+
+                wsRealTime();
 
                 initClock();
 
@@ -757,66 +660,6 @@
                     }
                 });
 
-                const Http = window.axios;
-                const Echo = window.Echo;
-                let channel = Echo.channel('channel-barier');
-                channel.listen('BarierGateEvent', function(data) {
-                    let status = data.message.status;
-                    let action = data.message.action;
-                    let truck_no = data.message.truck_no != null ? data.message.truck_no.replaceAll(" ", "")
-                        .split("") : null;
-                    if (action == 'open gate 1' || action == 'open gate 2') {
-                        let status_bg;
-                        if (action == 'open gate 1') {
-                            status_bg = "open-gate-1";
-                        } else if (action == 'open gate 2') {
-                            status_bg = "open-gate-2";
-                        }
-
-                        let audioFiles = [];
-                        let currentAudioIndex = 0;
-                        if (truck_no) {
-                            audioFiles.push(`/audio/plat-nomor.mp3`);
-                            for (let i = 0; i < truck_no.length; i++) {
-                                audioFiles.push(`/audio/${truck_no[i]}.mp3`);
-                            }
-                            audioFiles.push(`/audio/${status_bg}.wav`);
-                            audioFiles.push(``);
-                        } else {
-                            audioFiles.push(`/audio/${status_bg}.wav`);
-                            audioFiles.push(``);
-                        }
-
-                        function playAudio() {
-                            const audio = new Audio(audioFiles[currentAudioIndex]);
-                            // Move to the next audio file in the array
-                            currentAudioIndex = (currentAudioIndex + 1) % audioFiles.length;
-
-                            if (currentAudioIndex == 0) {
-                                audio.pause();
-                                audio.currentTime = 0;
-                            } else {
-                                if (auto) {
-                                    audio.play();
-                                } else {
-                                    audio.pause();
-                                    audio.currentTime = 0;
-                                }
-
-                                // audio.play();
-                            }
-
-                            // Listen for the 'ended' event to play the next audio
-                            audio.addEventListener('ended', playAudio);
-                        }
-
-
-                        playAudio();
-                    }
-
-                    $('.my-table').DataTable().ajax.reload();
-                });
-
                 let url_page = '{{ route('full_page', ':id') }}';
                 url_page = url_page.replace(':id', `?type_scenario=${type_scenario}&next_status=${next_status}`);
 
@@ -870,6 +713,106 @@
 
                 });
             });
+
+            function wsRealTime() {
+                let ws = new WebSocket(`${ws_url}/real-time`);
+
+                ws.onopen = function(event) {
+                    console.log('Connection Dashboard Real Time Established');
+                };
+
+                ws.onmessage = function(e) {
+                    let data = JSON.parse(e.data);
+                    $('.my-table').DataTable().ajax.reload();
+                }
+
+                ws.onclose = function(event) {
+                    // connection closed, discard old websocket and create a new one in 5s
+                    ws = null
+                    // Attempt to reconnect after a delay (e.g., 5 seconds)
+                    setTimeout(() => {
+                        console.log('Attempting to reconnect...');
+                        wsRealTime();
+                    }, 5000);
+                    // setTimeout(wsBarrierGate, 5000, WB)
+                }
+
+                ws.error = function(err) {
+                    console.log(err); // Write errors to console
+                }
+            }
+
+            function wsBarrierGate(WB = null) {
+                if (WB == null) {
+                    return alert('Connection websocket failed!');
+                }
+                let ws_url = $("input[name=ws_url]").val();
+
+                let ws = new WebSocket(`${ws_url}/${WB}`);
+
+                ws.onopen = function(event) {
+                    console.log('Connection Established');
+                };
+
+                let svgExample = "{{ asset('img/svg/barrier-gate.svg') }}";
+                scadavisInit({
+                    container: 'bg-svg',
+                    iframeparams: 'frameborder="0" height="360" width="650"',
+                    svgurl: svgExample
+                }).then(sv => {
+                    sv.zoomTo(2.2);
+                    // sv.enableTools(true, true);
+                    sv.hideWatermark();
+                    // console.log(data);
+                    ws.onmessage = function(e) {
+                        var data = JSON.parse(e.data);
+                        sv.storeValue("@controller", parseFloat(data.controller));
+                        sv.storeValue("@BG1Stat", parseFloat(data.bg1stat));
+                        sv.storeValue("@Weight", parseFloat(data.weight));
+                        sv.storeValue("@BG2Stat", parseFloat(data.bg2stat));
+                        sv.storeValue("@Sensor1", parseFloat(data.sensor1));
+                        sv.storeValue("@Sensor2", parseFloat(data.sensor2));
+                        sv.storeValue("@Sensor3", parseFloat(data.sensor3));
+                        sv.storeValue("@Sensor4", parseFloat(data.sensor4));
+                        sv.storeValue("@gandeng", parseFloat(data.gandeng));
+                        sv.storeValue("@manuver", parseFloat(data.manuver));
+                        sv.updateValues();
+                    }
+
+                });
+
+                ws.onclose = function(event) {
+                    // connection closed, discard old websocket and create a new one in 5s
+                    ws = null
+                    // Attempt to reconnect after a delay (e.g., 5 seconds)
+                    setTimeout(() => {
+                        console.log('Attempting to reconnect...');
+                        $("#bg-svg").html("");
+                        wsBarrierGate(WB);
+                    }, 5000);
+                    // setTimeout(wsBarrierGate, 5000, WB)
+                }
+
+                ws.error = function(err) {
+                    console.log(err); // Write errors to console
+                }
+            }
+
+            function playAudio() {
+                const audio = new Audio(audioFiles);
+                // Move to the next audio file in the array
+
+                if (auto) {
+                    audio.play();
+                } else {
+                    audio.pause();
+                    audio.currentTime = 0;
+                }
+
+                // Listen for the 'ended' event to play the next audio
+                audio.addEventListener('ended', playAudio);
+                audioFiles = null;
+            }
 
             function updateClock() {
                 var now = new Date();
