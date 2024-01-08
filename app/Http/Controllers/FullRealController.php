@@ -34,7 +34,7 @@ class FullRealController extends Controller
                                 ->orWhere('next_status', 'reject all by qc');
                         });
                     })
-                    ->orderByRaw("CASE WHEN next_status = 'completed' THEN 1 WHEN next_status  = 'reject all by qc' then 2 END ASC")
+                    ->orderByRaw("CASE WHEN next_status = 'completed' THEN 1  END ASC")
                     ->select('*');
             } else if (!empty($type_scenario)) {
                 $bg = RealBarier::with('track')
@@ -52,7 +52,7 @@ class FullRealController extends Controller
                                 ->orWhere('next_status', 'reject all by qc');
                         });
                     })
-                    ->orderByRaw("CASE WHEN next_status = 'completed' THEN 1 WHEN next_status  = 'reject all by qc' then 2 END ASC")
+                    ->orderByRaw("CASE WHEN next_status = 'completed' THEN 1  END ASC")
                     ->select('*');
             } else if (!empty($next_status)) {
                 $bg = RealBarier::with('track')
@@ -70,7 +70,7 @@ class FullRealController extends Controller
                                 ->orWhere('next_status', 'reject all by qc');
                         });
                     })
-                    ->orderByRaw("CASE WHEN next_status = 'completed' THEN 1 WHEN next_status  = 'reject all by qc' then 2 END ASC")
+                    ->orderByRaw("CASE WHEN next_status = 'completed' THEN 1  END ASC")
                     ->select('*');
             } else {
                 $bg = RealBarier::with('track')
@@ -86,7 +86,7 @@ class FullRealController extends Controller
                             $query->where('next_status', 'completed')
                                 ->orWhere('next_status', 'reject all by qc');
                         });
-                    })->orderByRaw("CASE WHEN next_status = 'completed' THEN 1 WHEN next_status  = 'reject all by qc' then 2 ELSE updated_at END DESC")
+                    })->orderByRaw("CASE WHEN next_status = 'completed' THEN 1  ELSE updated_at END DESC")
                     ->select('*');
             }
 

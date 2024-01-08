@@ -7,7 +7,14 @@
     <link rel="apple-touch-icon" sizes="76x76" href="/img/apple-icon.png">
     <link rel="icon" type="image/png" href="{{ asset('img/icon-cp.png') }}">
     <title>
-        Barrier Gate
+        @if (env('APP_NAME') == 'BARRIER_GATE_KRIAN_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_KRIAN_DEVELOPMENT')
+            Barrier Gate - Krian
+        @elseif (env('APP_NAME') == 'BARRIER_GATE_BALAJARA_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_BALAJARA_DEVELOPMENT')
+            Barrier Gate - Balaraja
+        @else
+            Barrier Gate    
+        @endif
+       
     </title>
     <!--  Fonts and icons  -->
     <link href="{{ asset('assets/css/font-google.css?v=1.0.0') }}" rel="stylesheet" />

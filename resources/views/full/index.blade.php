@@ -498,6 +498,23 @@
                 let type_scenario = "";
                 let next_status = "";
 
+ 
+
+
+                // let plat = "AA 455 KI/E";
+                // let formattedPlat = plat.replace(/\s/g, ''); // Remove spaces
+                // let platArray = formattedPlat.split('');
+
+                // // Remove '/' and 'E' from the array
+                // platArray = platArray.filter(char => char !== '/' && char !== 'E');
+
+                // platArray.push('/E');
+
+                // console.log(platArray);
+
+
+
+
                 $(document).on("click", ".btn-delete-bg", function(e) {
                     e.preventDefault();
                     let plant = $(this).data('plant');
