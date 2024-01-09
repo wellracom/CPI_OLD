@@ -48,9 +48,9 @@
                                         <div class="col-md-12">
                                             <select name="select_bg" class="form-select select-bg">
                                                 <option value="WB1">Jembatan Timbang 1</option>
+                                                <option value="WB2">Jembatan Timbang 4</option>
                                                 <option value="WB3">Jembatan Timbang 2</option>
                                                 <option value="WB4">Jembatan Timbang 3</option>
-                                                <option value="WB2">Jembatan Timbang 4</option>
                                             </select>
                                         </div>
                                     </div>
