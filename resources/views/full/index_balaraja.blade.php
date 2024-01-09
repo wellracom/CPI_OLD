@@ -39,7 +39,7 @@
                                     <div class="form-group">
                                         <label>Title</label>
                                         <input type="text" readonly class="form-control text-center text-cc bg_val"
-                                            value="Jembatan Timbang A">
+                                            value="Jembatan Timbang 1">
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -47,10 +47,10 @@
                                         <label for="">Search Jembatan Timbang</label>
                                         <div class="col-md-12">
                                             <select name="select_bg" class="form-select select-bg">
-                                                <option value="WB1">Jembatan Timbang A</option>
-                                                <option value="WB2">Jembatan Timbang D</option>
-                                                <option value="WB3">Jembatan Timbang B</option>
-                                                <option value="WB4">Jembatan Timbang C</option>
+                                                <option value="WB1">Jembatan Timbang 1</option>
+                                                <option value="WB2">Jembatan Timbang 4</option>
+                                                <option value="WB3">Jembatan Timbang 2</option>
+                                                <option value="WB4">Jembatan Timbang 3</option>
                                             </select>
                                         </div>
                                     </div>
@@ -390,7 +390,7 @@
                     $(".row-btn-right").html("");
                     // BARRIER_GATE_BALARAJA_PRODUCTION, BARRIER_GATE_BALARAJA_DEVELOPMENT
                     if (val == "WB1") {
-                        $(".bg_val").val("Jembatan Timbang A");
+                        $(".bg_val").val("Jembatan Timbang 1");
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
@@ -406,7 +406,7 @@
                                         data-close_gate="BG2" data-wb="1">Close Gate 2</a>`);
                         wsBarrierGate("WB1");
                     } else if (val == "WB2") {
-                        $(".bg_val").val("Jembatan Timbang D");
+                        $(".bg_val").val("Jembatan Timbang 4");
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
@@ -423,7 +423,7 @@
 
                         wsBarrierGate("WB2");
                     } else if (val == "WB3") {
-                        $(".bg_val").val("Jembatan Timbang B");
+                        $(".bg_val").val("Jembatan Timbang 2");
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
@@ -439,7 +439,7 @@
                                         data-close_gate="BG2" data-wb="3">Close Gate 2</a>`);
                         wsBarrierGate("WB3");
                     } else if (val == "WB4") {
-                        $(".bg_val").val("Jembatan Timbang C");
+                        $(".bg_val").val("Jembatan Timbang 3");
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
@@ -455,7 +455,7 @@
                                         data-close_gate="BG2" data-wb="4">Close Gate 2</a>`);
                         wsBarrierGate("WB4");
                     } else if (val == "WB5") {
-                        $(".bg_val").val("Jembatan Timbang C");
+                        $(".bg_val").val("Jembatan Timbang 3");
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
