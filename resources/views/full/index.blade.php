@@ -498,22 +498,71 @@
                 let type_scenario = "";
                 let next_status = "";
 
- 
+                $(document).on("click", ".btn-plat", function(e) {
+                    e.preventDefault();
+                    let plat = $(this).data('plat');
+                    let truck_no = plat != null ? plat.replace(/\s/g, '').split(/(\/[A-Z])?/).filter(Boolean) : null;
+                    let audioFiles = [];
+                    let currentAudioIndex = 0;
 
+                    if (plat) {
+                        if (truck_no.indexOf('/E') !== -1) {
+                            console.log(truck_no);
+                            audioFiles.push(`/audio/plat-nomor.mp3`);
+                            for (let i = 0; i < truck_no.length; i++) {
+                                let element = `/audio/${truck_no[i]}.mp3`;
+                                // Skip elements containing "/E.mp3"
+                                if (element.includes('/E.mp3')) {
+                                    continue;
+                                }
+                                audioFiles.push(element);
+                            }
+                            audioFiles.push(`/audio/ekor.mp3`);
+                            audioFiles.push(``);
+                        } else if (truck_no.indexOf('/K') !== -1) {
+                            audioFiles.push(`/audio/plat-nomor.mp3`);
+                            for (let i = 0; i < truck_no.length; i++) {
+                                let element = `/audio/${truck_no[i]}.mp3`;
+                                // Skip elements containing "/K.mp3"
+                                if (element.includes('/K.mp3')) {
+                                    continue;
+                                }
+                                audioFiles.push(element);
+                            }
+                            audioFiles.push(`/audio/kepala.mp3`);
+                            audioFiles.push(``);
+                        } else {
+                            audioFiles.push(`/audio/plat-nomor.mp3`);
+                            for (let i = 0; i < truck_no.length; i++) {
+                                audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                            }
+                            audioFiles.push(``);
+                        }
+                     
+                        function playAudio() {
+                            const audio = new Audio(audioFiles[currentAudioIndex]);
+                            // Move to the next audio file in the array
+                            currentAudioIndex = (currentAudioIndex + 1) % audioFiles.length;
 
-                // let plat = "AA 455 KI/E";
-                // let formattedPlat = plat.replace(/\s/g, ''); // Remove spaces
-                // let platArray = formattedPlat.split('');
+                            if (currentAudioIndex == 0) {
+                                audio.pause();
+                                audio.currentTime = 0;
+                            } else {
+                                if (auto) {
+                                    audio.play();
+                                } else {
+                                    audio.pause();
+                                    audio.currentTime = 0;
+                                }
+                            }
 
-                // // Remove '/' and 'E' from the array
-                // platArray = platArray.filter(char => char !== '/' && char !== 'E');
+                            // Listen for the 'ended' event to play the next audio
+                            audio.addEventListener('ended', playAudio);
+                        }
 
-                // platArray.push('/E');
-
-                // console.log(platArray);
-
-
-
+                        playAudio();
+                    }
+                });
 
                 $(document).on("click", ".btn-delete-bg", function(e) {
                     e.preventDefault();
@@ -572,45 +621,6 @@
                             close: function() {}
                         }
                     });
-                });
-
-                $(document).on("click", ".btn-plat", function(e) {
-                    e.preventDefault();
-                    let plat = $(this).data('plat');
-                    let truck_no = plat != null ? plat.replaceAll(" ", "").split("") : null;
-                    let audioFiles = [];
-                    let currentAudioIndex = 0;
-
-                    if (plat) {
-                        audioFiles.push(`/audio/plat-nomor.mp3`);
-                        for (let i = 0; i < truck_no.length; i++) {
-                            audioFiles.push(`/audio/${truck_no[i]}.mp3`);
-                        }
-                        audioFiles.push(``);
-
-                        function playAudio() {
-                            const audio = new Audio(audioFiles[currentAudioIndex]);
-                            // Move to the next audio file in the array
-                            currentAudioIndex = (currentAudioIndex + 1) % audioFiles.length;
-
-                            if (currentAudioIndex == 0) {
-                                audio.pause();
-                                audio.currentTime = 0;
-                            } else {
-                                if (auto) {
-                                    audio.play();
-                                } else {
-                                    audio.pause();
-                                    audio.currentTime = 0;
-                                }
-                            }
-
-                            // Listen for the 'ended' event to play the next audio
-                            audio.addEventListener('ended', playAudio);
-                        }
-
-                        playAudio();
-                    }
                 });
 
                 $('.ts-bg').change(function(e) {

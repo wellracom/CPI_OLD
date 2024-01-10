@@ -558,17 +558,44 @@
                 $(document).on("click", ".btn-plat", function(e) {
                     e.preventDefault();
                     let plat = $(this).data('plat');
-                    let truck_no = plat != null ? plat.replaceAll(" ", "").split("") : null;
+                    let truck_no = plat != null ? plat.replace(/\s/g, '').split(/(\/[A-Z])?/).filter(Boolean) : null;
                     let audioFiles = [];
                     let currentAudioIndex = 0;
 
                     if (plat) {
-                        audioFiles.push(`/audio/plat-nomor.mp3`);
-                        for (let i = 0; i < truck_no.length; i++) {
-                            audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                        if (truck_no.indexOf('/E') !== -1) {
+                            console.log(truck_no);
+                            audioFiles.push(`/audio/plat-nomor.mp3`);
+                            for (let i = 0; i < truck_no.length; i++) {
+                                let element = `/audio/${truck_no[i]}.mp3`;
+                                // Skip elements containing "/E.mp3"
+                                if (element.includes('/E.mp3')) {
+                                    continue;
+                                }
+                                audioFiles.push(element);
+                            }
+                            audioFiles.push(`/audio/ekor.mp3`);
+                            audioFiles.push(``);
+                        } else if (truck_no.indexOf('/K') !== -1) {
+                            audioFiles.push(`/audio/plat-nomor.mp3`);
+                            for (let i = 0; i < truck_no.length; i++) {
+                                let element = `/audio/${truck_no[i]}.mp3`;
+                                // Skip elements containing "/K.mp3"
+                                if (element.includes('/K.mp3')) {
+                                    continue;
+                                }
+                                audioFiles.push(element);
+                            }
+                            audioFiles.push(`/audio/kepala.mp3`);
+                            audioFiles.push(``);
+                        } else {
+                            audioFiles.push(`/audio/plat-nomor.mp3`);
+                            for (let i = 0; i < truck_no.length; i++) {
+                                audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                            }
+                            audioFiles.push(``);
                         }
-                        audioFiles.push(``);
-
+                     
                         function playAudio() {
                             const audio = new Audio(audioFiles[currentAudioIndex]);
                             // Move to the next audio file in the array
