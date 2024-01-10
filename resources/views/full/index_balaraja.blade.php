@@ -565,7 +565,6 @@
 
                     if (plat) {
                         if (truck_no.indexOf('/E') !== -1) {
-                            console.log(truck_no);
                             audioFiles.push(`/audio/plat-nomor.mp3`);
                             for (let i = 0; i < truck_no.length; i++) {
                                 let element = `/audio/${truck_no[i]}.mp3`;
