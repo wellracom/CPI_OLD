@@ -235,7 +235,6 @@ class BarierRealTimeController extends Controller
                 Http::post("{$api_url}/real-time", [
                     'status'  => $next_status,
                     'action'  => null,
-                    'truck_no' => $truck_no
                 ]);
             }
         } catch (QueryException $th) {
@@ -513,7 +512,7 @@ class BarierRealTimeController extends Controller
                                             'wb'  => $wb,
                                             'open_gate'  => $open_gate,
                                             'wb_condition'  => $wb_condition,
-                                            'truck_no' => $truck_no
+                                            'truck_no' => !empty($truck_no) ? $truck_no : $cek_rb->truck_no
                                         ]);
                                     }
                                 } else {
@@ -697,7 +696,7 @@ class BarierRealTimeController extends Controller
                                             'wb'  => $wb,
                                             'open_gate'  => $open_gate,
                                             'wb_condition'  => $wb_condition,
-                                            'truck_no' => $truck_no
+                                            'truck_no' => !empty($truck_no) ? $truck_no : $cek_rb->truck_no
                                         ]);
                                     }
                                 } else {
@@ -814,7 +813,6 @@ class BarierRealTimeController extends Controller
                                 'wb'  => null,
                                 'open_gate'  => null,
                                 'wb_condition'  => $wb_condition,
-                                'truck_no' => $truck_no
                             ]);
                         }
                     } else {
