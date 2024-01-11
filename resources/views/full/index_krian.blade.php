@@ -47,10 +47,10 @@
                                         <label for="">Search Jembatan Timbang</label>
                                         <div class="col-md-12">
                                             <select name="select_bg" class="form-select select-bg">
-                                                <option value="WB3">Jembatan Timbang 1</option>
-                                                <option value="WB5">Jembatan Timbang 2</option>
-                                                <option value="WB1">Jembatan Timbang 3</option>
-                                                <option value="WB2">Jembatan Timbang 4</option>
+                                                <option value="WB1">Jembatan Timbang 1</option>
+                                                <option value="WB2">Jembatan Timbang 2</option>
+                                                <option value="WB3">Jembatan Timbang 3</option>
+                                                <option value="WB4">Jembatan Timbang 4</option>
                                             </select>
                                         </div>
                                     </div>
@@ -60,20 +60,20 @@
                                 <div class="col-lg-3 col-sm-12 row-btn-right">
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                        data-open_gate="BG2" data-wb="3">Open Gate 2</a>
+                                        data-open_gate="BG2" data-wb="1">Open Gate 2</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                        data-close_gate="BG2" data-wb="3">Close Gate 2</a>
+                                        data-close_gate="BG2" data-wb="1">Close Gate 2</a>
                                 </div>
                                 <div class="col-lg-6 col-sm-12 d-flex justify-content-center p-0 m-0" id="bg-svg">
                                 </div>
                                 <div class="col-lg-3 col-sm-12 row-btn-left">
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                        data-open_gate="BG1" data-wb="3">Open Gate 1</a>
+                                        data-open_gate="BG1" data-wb="1">Open Gate 1</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                        data-close_gate="BG1" data-wb="3">Close Gate 1</a>
+                                        data-close_gate="BG1" data-wb="1">Close Gate 1</a>
                                 </div>
                             </div>
 
@@ -226,6 +226,7 @@
                     table.page(pageNum).draw(false);
                 }, 15000);
             });
+
             function wsRealTime() {
                 let ws = new WebSocket(`${ws_url}/real-time`);
 
@@ -338,7 +339,7 @@
                     }
                 });
 
-                wsBarrierGate("WB3");
+                wsBarrierGate("WB1");
 
                 wsRealTime();
 
@@ -457,9 +458,9 @@
 
                     $(".row-btn-left").html("");
                     $(".row-btn-right").html("");
-                    // BARRIER_GATE_KRIAN_PRODUCTION, BARRIER_GATE_KRIAN_DEVELOPMENT
+
                     if (val == "WB1") {
-                        $(".bg_val").val("Jembatan Timbang 3");
+                        $(".bg_val").val("Jembatan Timbang 1");
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
@@ -473,10 +474,9 @@
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
                                         data-close_gate="BG2" data-wb="1">Close Gate 2</a>`);
-
                         wsBarrierGate("WB1");
                     } else if (val == "WB2") {
-                        $(".bg_val").val("Jembatan Timbang 4");
+                        $(".bg_val").val("Jembatan Timbang 2");
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
@@ -492,7 +492,7 @@
                                         data-close_gate="BG2" data-wb="2">Close Gate 2</a>`);
                         wsBarrierGate("WB2");
                     } else if (val == "WB3") {
-                        $(".bg_val").val("Jembatan Timbang 1");
+                        $(".bg_val").val("Jembatan Timbang 3");
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
@@ -508,7 +508,7 @@
                                         data-close_gate="BG2" data-wb="3">Close Gate 2</a>`);
                         wsBarrierGate("WB3");
                     } else if (val == "WB4") {
-                        $(".bg_val").val("Jembatan Timbang 2");
+                        $(".bg_val").val("Jembatan Timbang 4");
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
@@ -524,7 +524,7 @@
                                         data-close_gate="BG2" data-wb="4">Close Gate 2</a>`);
                         wsBarrierGate("WB4");
                     } else if (val == "WB5") {
-                        $(".bg_val").val("Jembatan Timbang 2");
+                        $(".bg_val").val("Jembatan Timbang 5");
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
@@ -544,6 +544,8 @@
                         $("#bg-svg").html("");
                         wsBarrierGate(null);
                     }
+
+
                 });
 
                 $(".btn-pause").click(function(e) {
@@ -563,65 +565,6 @@
                 let interval = null;
                 let type_scenario = "";
                 let next_status = "";
-
-                $(document).on("click", ".btn-delete-bg", function(e) {
-                    e.preventDefault();
-                    let plant = $(this).data('plant');
-                    let sequence = $(this).data('seq');
-                    let arrival_date = $(this).data('date');
-
-                    $.confirm({
-                        title: "Confirmation",
-                        content: `Are you sure, you will delete the data with plant <strong>${plant}</strong>, sequence <strong>${sequence}</strong> and arrival date <strong>${arrival_date}</strong>?`,
-                        theme: 'bootstrap',
-                        columnClass: 'medium',
-                        typeAnimated: true,
-                        buttons: {
-                            hapus: {
-                                text: 'Submit',
-                                btnClass: 'btn-red',
-                                action: function() {
-                                    $.ajax({
-                                        type: "post",
-                                        url: '{{ route('delete.bg') }}',
-                                        data: {
-                                            plant: plant,
-                                            sequence: sequence,
-                                            arrival_date: arrival_date
-                                        },
-                                        dataType: "json",
-                                        success: function(res) {
-                                            if (res.status == 'success') {
-                                                Swal.fire({
-                                                    icon: 'success',
-                                                    title: 'Success!',
-                                                    text: res.message,
-                                                }).then(function() {
-                                                    $('.my-table').DataTable()
-                                                        .ajax
-                                                        .reload();
-                                                });
-                                                return;
-                                            } else {
-                                                Swal.fire({
-                                                    icon: 'warning',
-                                                    title: 'Oops...',
-                                                    text: res.message,
-                                                }).then(function() {
-                                                    $('.my-table').DataTable()
-                                                        .ajax
-                                                        .reload();
-                                                });
-                                                return;
-                                            }
-                                        }
-                                    });
-                                }
-                            },
-                            close: function() {}
-                        }
-                    });
-                });
 
                 $(document).on("click", ".btn-plat", function(e) {
                     e.preventDefault();
@@ -686,6 +629,65 @@
 
                         playAudio();
                     }
+                });
+
+                $(document).on("click", ".btn-delete-bg", function(e) {
+                    e.preventDefault();
+                    let plant = $(this).data('plant');
+                    let sequence = $(this).data('seq');
+                    let arrival_date = $(this).data('date');
+
+                    $.confirm({
+                        title: "Confirmation",
+                        content: `Are you sure, you will delete the data with plant <strong>${plant}</strong>, sequence <strong>${sequence}</strong> and arrival date <strong>${arrival_date}</strong>?`,
+                        theme: 'bootstrap',
+                        columnClass: 'medium',
+                        typeAnimated: true,
+                        buttons: {
+                            hapus: {
+                                text: 'Submit',
+                                btnClass: 'btn-red',
+                                action: function() {
+                                    $.ajax({
+                                        type: "post",
+                                        url: '{{ route('delete.bg') }}',
+                                        data: {
+                                            plant: plant,
+                                            sequence: sequence,
+                                            arrival_date: arrival_date
+                                        },
+                                        dataType: "json",
+                                        success: function(res) {
+                                            if (res.status == 'success') {
+                                                Swal.fire({
+                                                    icon: 'success',
+                                                    title: 'Success!',
+                                                    text: res.message,
+                                                }).then(function() {
+                                                    $('.my-table').DataTable()
+                                                        .ajax
+                                                        .reload();
+                                                });
+                                                return;
+                                            } else {
+                                                Swal.fire({
+                                                    icon: 'warning',
+                                                    title: 'Oops...',
+                                                    text: res.message,
+                                                }).then(function() {
+                                                    $('.my-table').DataTable()
+                                                        .ajax
+                                                        .reload();
+                                                });
+                                                return;
+                                            }
+                                        }
+                                    });
+                                }
+                            },
+                            close: function() {}
+                        }
+                    });
                 });
 
                 $('.ts-bg').change(function(e) {
@@ -908,12 +910,11 @@
                 if (WB == null) {
                     return alert('Connection websocket failed!');
                 }
-                let ws_url = $("input[name=ws_url]").val();
 
                 let ws = new WebSocket(`${ws_url}/${WB}`);
 
                 ws.onopen = function(event) {
-                    console.log('Connection Established');
+                    console.log('Connection Barrier Gate Established');
                 };
 
                 let svgExample = "{{ asset('img/svg/barrier-gate.svg') }}";
