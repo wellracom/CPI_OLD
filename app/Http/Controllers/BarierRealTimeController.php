@@ -124,6 +124,7 @@ class BarierRealTimeController extends Controller
         $upto_plant = $request->upto_plant;
         $body_sap = json_encode($request->all());
         $api_url = env('API_URL');
+        $status_timbang = $request->status_timbang;
 
         DB::beginTransaction();
         try {
@@ -174,6 +175,7 @@ class BarierRealTimeController extends Controller
             $rb->sales_order_no = $sales_order_no;
             $rb->quotation_no = $quotation_no;
             $rb->upto_plant = $upto_plant;
+            $rb->status_timbang = $status_timbang;
             $rb->save();
 
             $log = new LogBarierGate();
@@ -207,6 +209,7 @@ class BarierRealTimeController extends Controller
             $log->upto_plant = $upto_plant;
             $log->truck_type = $truck_type;
             $log->body_sap = $body_sap;
+            $log->status_timbang = $status_timbang;
             $log->date_at = date('Y-m-d');
             $log->save();
 
@@ -344,6 +347,7 @@ class BarierRealTimeController extends Controller
         $quotation_no = $request->quotation_no;
         $upto_plant = $request->upto_plant;
         $body_sap = json_encode($request->all());
+        $status_timbang = $request->status_timbang;
 
         $api_url = env('API_URL');
 
@@ -395,6 +399,7 @@ class BarierRealTimeController extends Controller
                         $cek_rb->sales_order_no = !empty($sales_order_no) ? $sales_order_no : $cek_rb->sales_order_no;
                         $cek_rb->quotation_no = !empty($quotation_no) ? $quotation_no : $cek_rb->quotation_no;
                         $cek_rb->upto_plant = !empty($upto_plant) ? $upto_plant : $cek_rb->upto_plant;
+                        $cek_rb->status_timbang = !empty($status_timbang) ? $status_timbang : $cek_rb->status_timbang;
                         $cek_rb->update();
 
                         $ts = new TrackStatus();
@@ -447,6 +452,7 @@ class BarierRealTimeController extends Controller
                                 'quotation_no' => $quotation_no,
                                 'upto_plant' => $upto_plant,
                                 'body_sap' => $body_sap,
+                                'status_timbang' => $status_timbang,
                                 'code_bg' => $cek_rb->code_bg,
                                 'date_at' => date('Y-m-d'),
                                 'created_at' => now(),
@@ -479,6 +485,7 @@ class BarierRealTimeController extends Controller
                                 'quotation_no' => $quotation_no,
                                 'upto_plant' => $upto_plant,
                                 'body_sap' => $body_sap,
+                                'status_timbang' => $status_timbang,
                                 'code_bg' => $cek_rb->code_bg,
                                 'date_at' => date('Y-m-d'),
                                 'created_at' => now(),
@@ -565,6 +572,7 @@ class BarierRealTimeController extends Controller
                         $cek_rb->sales_order_no = !empty($sales_order_no) ? $sales_order_no : $cek_rb->sales_order_no;
                         $cek_rb->quotation_no = !empty($quotation_no) ? $quotation_no : $cek_rb->quotation_no;
                         $cek_rb->upto_plant = !empty($upto_plant) ? $upto_plant : $cek_rb->upto_plant;
+                        $cek_rb->status_timbang = !empty($status_timbang) ? $status_timbang : $cek_rb->status_timbang;
                         $cek_rb->update();
 
                         $ts_old = TrackStatus::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->orderBy('id', 'DESC')->first();
@@ -667,6 +675,7 @@ class BarierRealTimeController extends Controller
                         $log->quotation_no = $quotation_no;
                         $log->upto_plant = $upto_plant;
                         $log->body_sap = $body_sap;
+                        $log->status_timbang = $status_timbang;
                         $log->code_bg = $cek_rb->code_bg;
                         $log->date_at = date('Y-m-d');
                         $log->save();
@@ -760,6 +769,7 @@ class BarierRealTimeController extends Controller
                         $cek_rb->sales_order_no = !empty($sales_order_no) ? $sales_order_no : $cek_rb->sales_order_no;
                         $cek_rb->quotation_no = !empty($quotation_no) ? $quotation_no : $cek_rb->quotation_no;
                         $cek_rb->upto_plant = !empty($upto_plant) ? $upto_plant : $cek_rb->upto_plant;
+                        $cek_rb->status_timbang = !empty($status_timbang) ? $status_timbang : $cek_rb->status_timbang;
                         $cek_rb->update();
 
                         $ts = new TrackStatus();
@@ -796,6 +806,7 @@ class BarierRealTimeController extends Controller
                         $log->quotation_no = $quotation_no;
                         $log->upto_plant = $upto_plant;
                         $log->body_sap = $body_sap;
+                        $log->status_timbang = $status_timbang;
                         $log->code_bg = $cek_rb->code_bg;
                         $log->date_at = date('Y-m-d');
                         $log->save();
@@ -846,6 +857,7 @@ class BarierRealTimeController extends Controller
                         $log->quotation_no = $quotation_no;
                         $log->upto_plant = $upto_plant;
                         $log->body_sap = $body_sap;
+                        $log->status_timbang = $status_timbang;
                         $log->code_bg = $cek_rb->code_bg;
                         $log->date_at = date('Y-m-d');
                         $log->save();

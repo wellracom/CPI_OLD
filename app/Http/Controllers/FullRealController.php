@@ -217,9 +217,13 @@ class FullRealController extends Controller
                         $bg->scaling_date_1</span> <br>
                         <span class='badge bg-dark'>
                         $bg->scaling_time_1</span> <br>
-                        <span class='badge bg-dark'>
-                        $qty KG</span>
+                        <span class='badge bg-dark'>$qty KG</span> 
                         ";
+
+                        if($bg->status_timbang) 
+                            $scale_1 .= "
+                            <br> <span class='badge bg-danger'>$bg->status_timbang</span>
+                            ";
                     }
 
                     return $scale_1;
@@ -236,6 +240,11 @@ class FullRealController extends Controller
                         $bg->scaling_time_2</span> <br>
                         <span class='badge bg-dark'>
                         $qty KG</span>
+                        ";
+
+                        if($bg->status_timbang) 
+                            $scale_2 .= "
+                            <br> <span class='badge bg-danger'>$bg->status_timbang</span>
                         ";
                     }
 
