@@ -964,7 +964,7 @@
                             audioFiles.push(``);
                         }
 
-                        if (wb_condition == 'long') {
+                        if (wb_condition == 'short') {
                             audioFiles = [];
                             if (truck_no.indexOf('/E') !== -1) {
                                 audioFiles.push(`/audio/plat-nomor.mp3`);
