@@ -361,9 +361,34 @@
                         },
                         dataType: "json",
                         success: function(res) {
-                            // console.log(res);
-                            // audioFiles = `/audio/open/${action}.mp3`;
-                            // playAudio();
+                            let audioFiles = [];
+                            let currentAudioIndex = 0;
+
+                            audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                            audioFiles.push(``);
+
+                            function playAudio() {
+                                const audio = new Audio(audioFiles[currentAudioIndex]);
+                                // Move to the next audio file in the array
+                                currentAudioIndex = (currentAudioIndex + 1) % audioFiles.length;
+
+                                if (currentAudioIndex == 0) {
+                                    audio.pause();
+                                    audio.currentTime = 0;
+                                } else {
+                                    if (auto) {
+                                        audio.play();
+                                    } else {
+                                        audio.pause();
+                                        audio.currentTime = 0;
+                                    }
+                                }
+
+                                    // Listen for the 'ended' event to play the next audio
+                                    audio.addEventListener('ended', playAudio);
+                            }
+
+                            playAudio();
                             return;
                         },
                         error: function(err) {
@@ -387,9 +412,34 @@
                         },
                         dataType: "json",
                         success: function(res) {
-                            // console.log(res);
-                            // audioFiles = `/audio/close/${action}.mp3`;
-                            // playAudio();
+                            let audioFiles = [];
+                            let currentAudioIndex = 0;
+
+                            audioFiles.push(`/audio/close/wb${data.wb}-${data.open_gate}.mp3`);
+                            audioFiles.push(``);
+
+                            function playAudio() {
+                                const audio = new Audio(audioFiles[currentAudioIndex]);
+                                // Move to the next audio file in the array
+                                currentAudioIndex = (currentAudioIndex + 1) % audioFiles.length;
+
+                                if (currentAudioIndex == 0) {
+                                    audio.pause();
+                                    audio.currentTime = 0;
+                                } else {
+                                    if (auto) {
+                                        audio.play();
+                                    } else {
+                                        audio.pause();
+                                        audio.currentTime = 0;
+                                    }
+                                }
+
+                                    // Listen for the 'ended' event to play the next audio
+                                    audio.addEventListener('ended', playAudio);
+                            }
+                            
+                            playAudio();
                             return;
                         },
                         error: function(err) {
@@ -413,9 +463,34 @@
                         },
                         dataType: "json",
                         success: function(res) {
-                            // console.log(res);
-                            // audioFiles = `/audio/open/${action}.mp3`;
-                            // playAudio();
+                                let audioFiles = [];
+                            let currentAudioIndex = 0;
+
+                            audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                            audioFiles.push(``);
+
+                            function playAudio() {
+                                const audio = new Audio(audioFiles[currentAudioIndex]);
+                                // Move to the next audio file in the array
+                                currentAudioIndex = (currentAudioIndex + 1) % audioFiles.length;
+
+                                if (currentAudioIndex == 0) {
+                                    audio.pause();
+                                    audio.currentTime = 0;
+                                } else {
+                                    if (auto) {
+                                        audio.play();
+                                    } else {
+                                        audio.pause();
+                                        audio.currentTime = 0;
+                                    }
+                                }
+
+                                    // Listen for the 'ended' event to play the next audio
+                                    audio.addEventListener('ended', playAudio);
+                            }
+                            
+                            playAudio();
                             return;
                         },
                         error: function(err) {
@@ -439,9 +514,34 @@
                         },
                         dataType: "json",
                         success: function(res) {
-                            // console.log(res);
-                            // audioFiles = `/audio/close/${action}.mp3`;
-                            // playAudio();
+                            let audioFiles = [];
+                            let currentAudioIndex = 0;
+
+                            audioFiles.push(`/audio/close/wb${data.wb}-${data.open_gate}.mp3`);
+                            audioFiles.push(``);
+
+                            function playAudio() {
+                                const audio = new Audio(audioFiles[currentAudioIndex]);
+                                // Move to the next audio file in the array
+                                currentAudioIndex = (currentAudioIndex + 1) % audioFiles.length;
+
+                                if (currentAudioIndex == 0) {
+                                    audio.pause();
+                                    audio.currentTime = 0;
+                                } else {
+                                    if (auto) {
+                                        audio.play();
+                                    } else {
+                                        audio.pause();
+                                        audio.currentTime = 0;
+                                    }
+                                }
+
+                                    // Listen for the 'ended' event to play the next audio
+                                    audio.addEventListener('ended', playAudio);
+                            }
+                            
+                            playAudio();
                             return;
                         },
                         error: function(err) {
