@@ -415,7 +415,7 @@
                             let audioFiles = [];
                             let currentAudioIndex = 0;
 
-                            audioFiles.push(`/audio/close/wb${wb}-${open_gate}.mp3`);
+                            audioFiles.push(`/audio/close/wb${wb}-${close_gate}.mp3`);
                             audioFiles.push(``);
 
                             function playAudio() {
@@ -517,7 +517,7 @@
                             let audioFiles = [];
                             let currentAudioIndex = 0;
 
-                            audioFiles.push(`/audio/close/wb${wb}-${open_gate}.mp3`);
+                            audioFiles.push(`/audio/close/wb${wb}-${close_gate}.mp3`);
                             audioFiles.push(``);
 
                             function playAudio() {
