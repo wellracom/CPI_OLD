@@ -1042,6 +1042,45 @@
                                 audioFiles.push(`/audio/mundur.mp3`);
                                 audioFiles.push(``);
                             }
+                        } else if (direction == 'manuver') {
+                            audioFiles = [];
+                            if (truck_no.indexOf('/E') !== -1) {
+                                audioFiles.push(`/audio/plat-nomor.mp3`);
+                                for (let i = 0; i < truck_no.length; i++) {
+                                    let element = `/audio/${truck_no[i]}.mp3`;
+                                    // Skip elements containing "/E.mp3"
+                                    if (element.includes('/E.mp3')) {
+                                        continue;
+                                    }
+                                    audioFiles.push(element);
+                                }
+                                audioFiles.push(`/audio/ekor.mp3`);
+                                audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                audioFiles.push(`/audio/manuver.mp3`);
+                                audioFiles.push(``);
+                            } else if (truck_no.indexOf('/K') !== -1) {
+                                audioFiles.push(`/audio/plat-nomor.mp3`);
+                                for (let i = 0; i < truck_no.length; i++) {
+                                    let element = `/audio/${truck_no[i]}.mp3`;
+                                    // Skip elements containing "/K.mp3"
+                                    if (element.includes('/K.mp3')) {
+                                        continue;
+                                    }
+                                    audioFiles.push(element);
+                                }
+                                audioFiles.push(`/audio/kepala.mp3`);
+                                audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                audioFiles.push(`/audio/manuver.mp3`);
+                                audioFiles.push(``);
+                            } else {
+                                audioFiles.push(`/audio/plat-nomor.mp3`);
+                                for (let i = 0; i < truck_no.length; i++) {
+                                    audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                }
+                                audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                audioFiles.push(`/audio/manuver.mp3`);
+                                audioFiles.push(``);
+                            }
                         }
 
                         function playAudio() {
