@@ -1003,7 +1003,7 @@
                             }
                         }
 
-                        if (status == 'save') {
+                        if (status == 'mundur') {
                             audioFiles = [];
                             if (truck_no.indexOf('/E') !== -1) {
                                 audioFiles.push(`/audio/plat-nomor.mp3`);

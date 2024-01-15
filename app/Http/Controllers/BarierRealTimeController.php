@@ -370,7 +370,7 @@ class BarierRealTimeController extends Controller
 
             if (!empty($wb) || !empty($wb_condition) || !empty($open_gate) || !empty($close_gate)) {
                 if ($cek_rb) {
-                    if (!empty($next_status) && $next_status !== 'save') {
+                    if (!empty($next_status) && $next_status !== 'mundur') {
                         $cek_rb->plant = $plant;
                         $cek_rb->sequence = $sequence;
                         $cek_rb->arrival_date = $arrival_date;
@@ -544,7 +544,7 @@ class BarierRealTimeController extends Controller
                                 'message'   => "Token cannot be empty!",
                             ], 422);
                         }
-                    } else if ($next_status === 'save') {
+                    } else if ($next_status === 'mundur') {
                         $cek_rb->plant = $plant;
                         $cek_rb->sequence = $sequence;
                         $cek_rb->arrival_date = $arrival_date;
@@ -557,7 +557,7 @@ class BarierRealTimeController extends Controller
                         $cek_rb->vendor_do = !empty($vendor_do) ? $vendor_do : $cek_rb->vendor_do;
                         $cek_rb->jenis_kendaraan = !empty($jenis_kendaraan) ? $jenis_kendaraan : $cek_rb->jenis_kendaraan;
                         $cek_rb->status = $cek_rb->next_status;
-                        $cek_rb->next_status = $cek_rb->next_status;
+                        $cek_rb->next_status = "WB {$wb}, open gate {$open_gate}";
                         $cek_rb->scaling_date_1 = !empty($scaling_date_1) ? $scaling_date_1 : $cek_rb->scaling_date_1;
                         $cek_rb->scaling_time_1 = !empty($scaling_time_1) ? $scaling_time_1 : $cek_rb->scaling_time_1;
                         $cek_rb->qty_scaling_1 = !empty($qty_scaling_1) ? $qty_scaling_1 : $cek_rb->qty_scaling_1;
@@ -576,12 +576,7 @@ class BarierRealTimeController extends Controller
                         $cek_rb->status_timbang = !empty($status_timbang) ? $status_timbang : $cek_rb->status_timbang;
                         $cek_rb->update();
 
-                        $ts_old_save = TrackStatus::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->orderBy('id', 'desc')->first();
 
-                        if($ts_old_save->status == $cek_rb->next_status) {
-                            $ts_old_save->delete();
-                        }
-                        
                         $ts = new TrackStatus();
                         $ts_arr = [
                             [
@@ -589,14 +584,6 @@ class BarierRealTimeController extends Controller
                                 'sequence' => $sequence,
                                 'arrival_date' => $arrival_date,
                                 'status'    => "WB {$wb}, open gate {$open_gate}",
-                                'created_at' => now(),
-                                'updated_at' => now()
-                            ],
-                            [
-                                'plant' => $plant,
-                                'sequence' => $sequence,
-                                'arrival_date' => $arrival_date,
-                                'status' => $cek_rb->next_status,
                                 'created_at' => now(),
                                 'updated_at' => now()
                             ],
@@ -934,7 +921,7 @@ class BarierRealTimeController extends Controller
                         $cek_rb->vendor_do = !empty($vendor_do) ? $vendor_do : $cek_rb->vendor_do;
                         $cek_rb->jenis_kendaraan = !empty($jenis_kendaraan) ? $jenis_kendaraan : $cek_rb->jenis_kendaraan;
                         $cek_rb->status = $cek_rb->next_status;
-                        $cek_rb->next_status = $next_status == 'save' ? $next_status : $next_status;
+                        $cek_rb->next_status = $next_status == 'mundur' ? $next_status : $next_status;
                         $cek_rb->scaling_date_1 = !empty($scaling_date_1) ? $scaling_date_1 : $cek_rb->scaling_date_1;
                         $cek_rb->scaling_time_1 = !empty($scaling_time_1) ? $scaling_time_1 : $cek_rb->scaling_time_1;
                         $cek_rb->qty_scaling_1 = !empty($qty_scaling_1) ? $qty_scaling_1 : $cek_rb->qty_scaling_1;
