@@ -919,7 +919,6 @@
 
                 ws.onmessage = function(e) {
                     let data = JSON.parse(e.data);
-                    console.log(data);
                     let wb_condition = data.wb_condition;
                     let direction = data.direction;
                     let truck_no = data.truck_no != null ? data.truck_no.replace(/\s/g, '').split(/(\/[A-Z])?/).filter(Boolean) : null;
