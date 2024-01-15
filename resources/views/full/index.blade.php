@@ -920,7 +920,7 @@
                 ws.onmessage = function(e) {
                     let data = JSON.parse(e.data);
                     let wb_condition = data.wb_condition;
-                    let status = data.status;
+                    let direction = data.direction;
                     let truck_no = data.truck_no != null ? data.truck_no.replace(/\s/g, '').split(/(\/[A-Z])?/).filter(Boolean) : null;
                     let audioFiles = [];
                     let currentAudioIndex = 0;
@@ -1003,7 +1003,7 @@
                             }
                         }
 
-                        if (status == 'mundur') {
+                        if (direction == 'mundur') {
                             audioFiles = [];
                             if (truck_no.indexOf('/E') !== -1) {
                                 audioFiles.push(`/audio/plat-nomor.mp3`);
