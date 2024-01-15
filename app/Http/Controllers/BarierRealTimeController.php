@@ -370,7 +370,7 @@ class BarierRealTimeController extends Controller
 
             if (!empty($wb) || !empty($wb_condition) || !empty($open_gate) || !empty($close_gate)) {
                 if ($cek_rb) {
-                    if (!empty($next_status)) {
+                    if (!empty($next_status) && $next_status !== 'save') {
                         $cek_rb->plant = $plant;
                         $cek_rb->sequence = $sequence;
                         $cek_rb->arrival_date = $arrival_date;
@@ -504,7 +504,188 @@ class BarierRealTimeController extends Controller
                                         "open" => $open_gate,
                                         "close" => $close_gate,
                                         "gandeng" => ($wb_condition == "short") ? 1 : 0,
-                                        "manuver" => ($wb_condition == "long") ? 1 : 0
+                                        "manuver" => ($wb_condition == "long") ? 1 : 0,
+                                        "save" => false
+                                    ]);
+
+                                    try {
+                                        DB::commit();
+                                        return response()->json([
+                                            'status' => 'success',
+                                            'message'   => "Data has been successfully updated, wb {$wb} barrier gate {$open_gate} is open!",
+                                        ], 200);
+                                    } finally {
+                                        Http::post("{$api_url}/real-time", [
+                                            'status'  => $next_status,
+                                            'wb'  => $wb,
+                                            'open_gate'  => $open_gate,
+                                            'wb_condition'  => $wb_condition,
+                                            'truck_no' => !empty($truck_no) ? $truck_no : $cek_rb->truck_no
+                                        ]);
+                                    }
+                                } else {
+                                    DB::rollback();
+                                    return response()->json([
+                                        'status' => 'error',
+                                        'message'   => "Token is invalid!",
+                                    ], 422);
+                                }
+                            } else {
+                                DB::rollback();
+                                return response()->json([
+                                    'status' => 'error',
+                                    'message'   => "Token has not been registered, please register the token first",
+                                ], 422);
+                            }
+                        } else {
+                            DB::rollback();
+                            return response()->json([
+                                'status' => 'error',
+                                'message'   => "Token cannot be empty!",
+                            ], 422);
+                        }
+                    } else if ($next_status === 'save') {
+                        $cek_rb->plant = $plant;
+                        $cek_rb->sequence = $sequence;
+                        $cek_rb->arrival_date = $arrival_date;
+                        $cek_rb->po = !empty($po) ? $po : $cek_rb->po;
+                        $cek_rb->truck_no = !empty($truck_no) ? $truck_no : $cek_rb->truck_no;
+                        $cek_rb->sppb_no = !empty($sppb_no) ? $sppb_no : $cek_rb->sppb_no;
+                        $cek_rb->material = !empty($material) ? $material : $cek_rb->material;
+                        $cek_rb->arrival_time = !empty($arrival_time) ? $arrival_time : $cek_rb->arrival_time;
+                        $cek_rb->type_scenario = !empty($type_scenario) ? $type_scenario : $cek_rb->type_scenario;
+                        $cek_rb->vendor_do = !empty($vendor_do) ? $vendor_do : $cek_rb->vendor_do;
+                        $cek_rb->jenis_kendaraan = !empty($jenis_kendaraan) ? $jenis_kendaraan : $cek_rb->jenis_kendaraan;
+                        $cek_rb->status = $cek_rb->next_status;
+                        $cek_rb->next_status = $cek_rb->next_status;
+                        $cek_rb->scaling_date_1 = !empty($scaling_date_1) ? $scaling_date_1 : $cek_rb->scaling_date_1;
+                        $cek_rb->scaling_time_1 = !empty($scaling_time_1) ? $scaling_time_1 : $cek_rb->scaling_time_1;
+                        $cek_rb->qty_scaling_1 = !empty($qty_scaling_1) ? $qty_scaling_1 : $cek_rb->qty_scaling_1;
+                        $cek_rb->scaling_date_2 = !empty($scaling_date_2) ? $scaling_date_2 : $cek_rb->scaling_date_2;
+                        $cek_rb->scaling_time_2 = !empty($scaling_time_2) ? $scaling_time_2 : $cek_rb->scaling_time_2;
+                        $cek_rb->qty_scaling_2 = !empty($qty_scaling_2) ? $qty_scaling_2 : $cek_rb->qty_scaling_2;
+                        $cek_rb->ship_to_party = !empty($ship_to_party) ? $ship_to_party : $cek_rb->ship_to_party;
+                        $cek_rb->delivery_order_no = !empty($delivery_order_no) ? $delivery_order_no : $cek_rb->delivery_order_no;
+                        $cek_rb->from_storage_location = !empty($from_storage_location) ? $from_storage_location : $cek_rb->from_storage_location;
+                        $cek_rb->upto_storage_location = !empty($upto_storage_location) ? $upto_storage_location : $cek_rb->upto_storage_location;
+                        $cek_rb->truck_type = !empty($truck_type) ? $truck_type : $cek_rb->truck_type;
+                        $cek_rb->reservation_no = !empty($reservation_no) ? $reservation_no : $cek_rb->reservation_no;
+                        $cek_rb->sales_order_no = !empty($sales_order_no) ? $sales_order_no : $cek_rb->sales_order_no;
+                        $cek_rb->quotation_no = !empty($quotation_no) ? $quotation_no : $cek_rb->quotation_no;
+                        $cek_rb->upto_plant = !empty($upto_plant) ? $upto_plant : $cek_rb->upto_plant;
+                        $cek_rb->status_timbang = !empty($status_timbang) ? $status_timbang : $cek_rb->status_timbang;
+                        $cek_rb->update();
+
+                        $ts_old_save = TrackStatus::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->orderBy('id', 'desc')->first();
+
+                        if($ts_old_save->status == $cek_rb->next_status) {
+                            $ts_old_save->delete();
+                        }
+                        
+                        $ts = new TrackStatus();
+                        $ts_arr = [
+                            [
+                                'plant' => $plant,
+                                'sequence' => $sequence,
+                                'arrival_date' => $arrival_date,
+                                'status'    => "WB {$wb}, open gate {$open_gate}",
+                                'created_at' => now(),
+                                'updated_at' => now()
+                            ],
+                            [
+                                'plant' => $plant,
+                                'sequence' => $sequence,
+                                'arrival_date' => $arrival_date,
+                                'status' => $cek_rb->next_status,
+                                'created_at' => now(),
+                                'updated_at' => now()
+                            ],
+                        ];
+                        $ts->insert($ts_arr);
+
+                        $log = new LogBarierGate();
+                        $log_arr = [
+                            [
+                                'plant' => $plant,
+                                'sequence' => $sequence,
+                                'truck_no' => $truck_no,
+                                'arrival_date' => $arrival_date,
+                                'arrival_time' => $arrival_time,
+                                'type_scenario' => $type_scenario,
+                                'vendor_do' => $vendor_do,
+                                'jenis_kendaraan' => $jenis_kendaraan,
+                                'status' => "WB {$wb}, open gate {$open_gate} - by SAP",
+                                'next_status' => "WB {$wb}, open gate {$open_gate} - by SAP",
+                                'scaling_date_1' => $scaling_date_1,
+                                'scaling_time_1' => $scaling_time_1,
+                                'qty_scaling_1' => $qty_scaling_1,
+                                'scaling_date_2' => $scaling_date_2,
+                                'scaling_time_2' => $scaling_time_2,
+                                'qty_scaling_2' => $qty_scaling_2,
+                                'ship_to_party' => $ship_to_party,
+                                'delivery_order_no' => $delivery_order_no,
+                                'from_storage_location' => $from_storage_location,
+                                'upto_storage_location' => $upto_storage_location,
+                                'truck_type' => $truck_type,
+                                'reservation_no' => $reservation_no,
+                                'sales_order_no' => $sales_order_no,
+                                'quotation_no' => $quotation_no,
+                                'upto_plant' => $upto_plant,
+                                'body_sap' => $body_sap,
+                                'status_timbang' => $status_timbang,
+                                'code_bg' => $cek_rb->code_bg,
+                                'date_at' => date('Y-m-d'),
+                                'created_at' => now(),
+                                'updated_at' => now()
+                            ],
+                            [
+                                'plant' => $plant,
+                                'sequence' => $sequence,
+                                'truck_no' => $truck_no,
+                                'arrival_date' => $arrival_date,
+                                'arrival_time' => $arrival_time,
+                                'type_scenario' => $type_scenario,
+                                'vendor_do' => $vendor_do,
+                                'jenis_kendaraan' => $jenis_kendaraan,
+                                'status' => $next_status,
+                                'next_status' => $next_status,
+                                'scaling_date_1' => $scaling_date_1,
+                                'scaling_time_1' => $scaling_time_1,
+                                'qty_scaling_1' => $qty_scaling_1,
+                                'scaling_date_2' => $scaling_date_2,
+                                'scaling_time_2' => $scaling_time_2,
+                                'qty_scaling_2' => $qty_scaling_2,
+                                'ship_to_party' => $ship_to_party,
+                                'delivery_order_no' => $delivery_order_no,
+                                'from_storage_location' => $from_storage_location,
+                                'upto_storage_location' => $upto_storage_location,
+                                'truck_type' => $truck_type,
+                                'reservation_no' => $reservation_no,
+                                'sales_order_no' => $sales_order_no,
+                                'quotation_no' => $quotation_no,
+                                'upto_plant' => $upto_plant,
+                                'body_sap' => $body_sap,
+                                'status_timbang' => $status_timbang,
+                                'code_bg' => $cek_rb->code_bg,
+                                'date_at' => date('Y-m-d'),
+                                'created_at' => now(),
+                                'updated_at' => now()
+                            ]
+                        ];
+                        $log->insert($log_arr);
+
+                        // CEK TOKEN
+                        if ($token) {
+                            $get_token = TokenBarrierGate::first();
+                            if ($get_token) {
+                                $cek_token = Hash::check($token, $get_token->token);
+                                if ($cek_token) {
+                                    Http::post("{$api_url}?WB={$wb}", [
+                                        "open" => $open_gate,
+                                        "close" => $close_gate,
+                                        "gandeng" => ($wb_condition == "short") ? 1 : 0,
+                                        "manuver" => ($wb_condition == "long") ? 1 : 0,
+                                        "save" => true
                                     ]);
 
                                     try {
@@ -753,7 +934,7 @@ class BarierRealTimeController extends Controller
                         $cek_rb->vendor_do = !empty($vendor_do) ? $vendor_do : $cek_rb->vendor_do;
                         $cek_rb->jenis_kendaraan = !empty($jenis_kendaraan) ? $jenis_kendaraan : $cek_rb->jenis_kendaraan;
                         $cek_rb->status = $cek_rb->next_status;
-                        $cek_rb->next_status = $next_status;
+                        $cek_rb->next_status = $next_status == 'save' ? $next_status : $next_status;
                         $cek_rb->scaling_date_1 = !empty($scaling_date_1) ? $scaling_date_1 : $cek_rb->scaling_date_1;
                         $cek_rb->scaling_time_1 = !empty($scaling_time_1) ? $scaling_time_1 : $cek_rb->scaling_time_1;
                         $cek_rb->qty_scaling_1 = !empty($qty_scaling_1) ? $qty_scaling_1 : $cek_rb->qty_scaling_1;
@@ -823,7 +1004,7 @@ class BarierRealTimeController extends Controller
                                 'status'  => $next_status,
                                 'wb'  => null,
                                 'open_gate'  => null,
-                                'wb_condition'  => $wb_condition,
+                                'wb_condition'  => null,
                             ]);
                         }
                     } else {
