@@ -505,7 +505,7 @@ class BarierRealTimeController extends Controller
                                         "close" => $close_gate,
                                         "gandeng" => ($wb_condition == "short") ? 1 : 0,
                                         "manuver" => ($wb_condition == "long") ? 1 : 0,
-                                        "save" => false
+                                        "save" => $next_status === 'save' ? true : false
                                     ]);
 
                                     try {
