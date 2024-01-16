@@ -439,8 +439,6 @@
                             }
                         }
 
-                        console.log(audioFiles);
-
                         function playAudio() {
                             const audio = new Audio(audioFiles[currentAudioIndex]);
                             // Move to the next audio file in the array
@@ -1282,6 +1280,8 @@
                                 audioFiles.push(``);
                             }
                         }
+
+                        console.log(audioFiles);
 
                         function playAudio() {
                             const audio = new Audio(audioFiles[currentAudioIndex]);
