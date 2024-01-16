@@ -10,7 +10,9 @@
         @if (env('APP_NAME') == 'BARRIER_GATE_KRIAN_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_KRIAN_DEVELOPMENT')
             Barrier Gate - Krian
         @elseif (env('APP_NAME') == 'BARRIER_GATE_BALAJARA_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_BALAJARA_DEVELOPMENT')
-            Barrier Gate - Balaraja
+            Barrier Gate - Balaraja 
+        @elseif (env('APP_NAME') == 'BARRIER_GATE_PREMIX_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_PREMIX_DEVELOPMENT')
+            Barrier Gate - Premix 
         @else
             Barrier Gate    
         @endif

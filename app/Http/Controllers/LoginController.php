@@ -19,13 +19,7 @@ class LoginController extends Controller
      */
     public function show(Request $request)
     {
-        if (env('APP_NAME') == 'BARRIER_GATE_KRIAN_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_KRIAN_DEVELOPMENT') {
-            return view('auth.login_krian');
-        } else if (env('APP_NAME') == 'BARRIER_GATE_BALAJARA_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_BALAJARA_DEVELOPMENT') {
-            return view('auth.login_balaraja');
-        } else {
-            return view('auth.login');
-        }
+        return view('auth.login');
     }
 
     public function login(LoginRequest $request)
