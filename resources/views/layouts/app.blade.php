@@ -13,6 +13,8 @@
             Barrier Gate - Balaraja 
         @elseif (env('APP_NAME') == 'BARRIER_GATE_PREMIX_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_PREMIX_DEVELOPMENT')
             Barrier Gate - Premix 
+        @elseif (env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_DEVELOPMENT')
+            Barrier Gate - Sepanjang 
         @else
             Barrier Gate    
         @endif

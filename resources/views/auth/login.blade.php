@@ -21,6 +21,10 @@
                                     <h4 class="font-weight-bolder">Sign In</h4>
                                     <h6 class="mb-0">PT Charoen Pokphand Indonesia Tbk - Premix</h6>
                                     <p class="mb-0">Barrier Gate Application Monitoring</p> 
+                                @elseif (env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_DEVELOPMENT')
+                                    <h4 class="font-weight-bolder">Sign In</h4>
+                                    <h6 class="mb-0">PT Charoen Pokphand Indonesia Tbk - Sepanjang</h6>
+                                    <p class="mb-0">Barrier Gate Application Monitoring</p> 
                                 @else
                                     <h4 class="font-weight-bolder">Sign In</h4>
                                     <h6 class="mb-0">PT Charoen Pokphand Indonesia Tbk</h6>
