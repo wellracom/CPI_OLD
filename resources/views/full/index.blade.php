@@ -1173,7 +1173,7 @@
                                     audioFiles.push(element);
                                 }
                                 audioFiles.push(`/audio/ekor.mp3`);
-                                audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
                                 audioFiles.push(`/audio/manuver.mp3`);
                                 audioFiles.push(``);
                             } else if (truck_no.indexOf('/K') !== -1) {
@@ -1187,7 +1187,7 @@
                                     audioFiles.push(element);
                                 }
                                 audioFiles.push(`/audio/kepala.mp3`);
-                                audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
                                 audioFiles.push(`/audio/manuver.mp3`);
                                 audioFiles.push(``);
                             } else {
@@ -1195,7 +1195,7 @@
                                 for (let i = 0; i < truck_no.length; i++) {
                                     audioFiles.push(`/audio/${truck_no[i]}.mp3`);
                                 }
-                                audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
                                 audioFiles.push(`/audio/manuver.mp3`);
                                 audioFiles.push(``);
                             }
@@ -1253,7 +1253,7 @@
                                     audioFiles.push(element);
                                 }
                                 audioFiles.push(`/audio/ekor.mp3`);
-                                audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
                                 audioFiles.push(`/audio/manuver.mp3`);
                                 audioFiles.push(``);
                             } else if (truck_no.indexOf('/K') !== -1) {
@@ -1267,7 +1267,7 @@
                                     audioFiles.push(element);
                                 }
                                 audioFiles.push(`/audio/kepala.mp3`);
-                                audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
                                 audioFiles.push(`/audio/manuver.mp3`);
                                 audioFiles.push(``);
                             } else {
@@ -1275,7 +1275,7 @@
                                 for (let i = 0; i < truck_no.length; i++) {
                                     audioFiles.push(`/audio/${truck_no[i]}.mp3`);
                                 }
-                                audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
                                 audioFiles.push(`/audio/manuver.mp3`);
                                 audioFiles.push(``);
                             }
