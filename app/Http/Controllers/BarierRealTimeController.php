@@ -413,7 +413,7 @@ class BarierRealTimeController extends Controller
                                 'plant' => $plant,
                                 'sequence' => $sequence,
                                 'arrival_date' => $arrival_date,
-                                'status'    => "WB {$wb}, open gate {$open_gate}",
+                                'status' => ($wb_condition == 'long' && $direction == null) ? "WB {$wb}, open gate BG1 & BG2" : "WB {$wb}, open gate {$open_gate}",
                                 'created_at' => now(),
                                 'updated_at' => now()
                             ],
@@ -439,8 +439,8 @@ class BarierRealTimeController extends Controller
                                 'type_scenario' => $type_scenario,
                                 'vendor_do' => $vendor_do,
                                 'jenis_kendaraan' => $jenis_kendaraan,
-                                'status' => "WB {$wb}, open gate {$open_gate} - by SAP",
-                                'next_status' => "WB {$wb}, open gate {$open_gate} - by SAP",
+                                'status' => ($wb_condition == 'long' && $direction == null) ? "WB {$wb}, open gate BG1 & BG2 - by SAP" : "WB {$wb}, open gate {$open_gate} - by SAP",
+                                'next_status' => ($wb_condition == 'long' && $direction == null) ? "WB {$wb}, open gate BG1 & BG2 - by SAP" : "WB {$wb}, open gate {$open_gate} - by SAP",
                                 'scaling_date_1' => $scaling_date_1,
                                 'scaling_time_1' => $scaling_time_1,
                                 'qty_scaling_1' => $qty_scaling_1,
@@ -588,7 +588,7 @@ class BarierRealTimeController extends Controller
                         $ts_old = TrackStatus::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->orderBy('id', 'DESC')->first();
                         if (!empty($ts_old)) {
                             $status_ts_old = $ts_old->status;
-
+                            
                             $ts_limit_2 = TrackStatus::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->orderBy('id', 'DESC')->limit('2')->select('plant', 'sequence', 'arrival_date', 'status')->get();
 
                             $ts_data_old = [
@@ -602,10 +602,11 @@ class BarierRealTimeController extends Controller
                                     'plant' => $plant,
                                     'sequence' => $sequence,
                                     'arrival_date' => $arrival_date,
-                                    'status' => "WB {$wb}, open gate {$open_gate}",
+                                    'status' => ($wb_condition == 'long' && $direction == null) ? "WB {$wb}, open gate BG1 & BG2" : "WB {$wb}, open gate {$open_gate}",
                                 ],
                             ];
 
+                            
                             $ts_bool = $ts_limit_2->toArray() == $ts_data_old;
                             if (!$ts_bool) {
                                 $ts_old->delete();
@@ -614,7 +615,7 @@ class BarierRealTimeController extends Controller
                                         'plant' => $plant,
                                         'sequence' => $sequence,
                                         'arrival_date' => $arrival_date,
-                                        'status' => "WB {$wb}, open gate {$open_gate}",
+                                        'status' => ($wb_condition == 'long' && $direction == null) ? "WB {$wb}, open gate BG1 & BG2" : "WB {$wb}, open gate {$open_gate}",
                                         'created_at' => now(),
                                         'updated_at' => now()
                                     ],
@@ -630,17 +631,16 @@ class BarierRealTimeController extends Controller
                                 TrackStatus::insert($ts_data);
                             } else {
                                 // CEK KONDISI BOLEH MENAMPILKAN DATA OPEN GATE TRACK STATUS 2X, JIKA TYPE SCENARIONYA SCALLING OTHERS
-                                $count_get = TrackStatus::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->where('status', "WB {$wb}, open gate {$open_gate}")->limit('3')->orderBy('id', 'DESC')->get();
+                                $count_get = TrackStatus::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->where('status',  ($wb_condition == 'long' && $direction == null) ? "WB {$wb}, open gate BG1 & BG2" : "WB {$wb}, open gate {$open_gate}")->limit('3')->orderBy('id', 'DESC')->get();
                                 // if ($cek_rb->type_scenario == 'scaling others') {
                                 if (count($count_get) == 1) {
                                     $ts_old->delete();
                                     $ts_data = [
-
                                         [
                                             'plant' => $plant,
                                             'sequence' => $sequence,
                                             'arrival_date' => $arrival_date,
-                                            'status' => "WB {$wb}, open gate {$open_gate}",
+                                            'status' => ($wb_condition == 'long' && $direction == null) ? "WB {$wb}, open gate BG1 & BG2" : "WB {$wb}, open gate {$open_gate}",
                                             'created_at' => now(),
                                             'updated_at' => now()
                                         ],
@@ -667,8 +667,8 @@ class BarierRealTimeController extends Controller
                         $log->type_scenario = $type_scenario;
                         $log->vendor_do = $vendor_do;
                         $log->jenis_kendaraan = $jenis_kendaraan;
-                        $log->status = "WB {$wb}, open gate {$open_gate} - by SAP";
-                        $log->next_status = "WB {$wb}, open gate {$open_gate} - by SAP";
+                        $log->status = ($wb_condition == 'long' && $direction == null) ? "WB {$wb}, open gate BG1 & BG2 - by SAP" : "WB {$wb}, open gate {$open_gate} - by SAP";
+                        $log->next_status = ($wb_condition == 'long' && $direction == null) ? "WB {$wb}, open gate BG1 & BG2 - by SAP" : "WB {$wb}, open gate {$open_gate} - by SAP";
                         $log->scaling_date_1 = $scaling_date_1;
                         $log->scaling_time_1 = $scaling_time_1;
                         $log->qty_scaling_1 = $qty_scaling_1;
