@@ -460,7 +460,9 @@
                             audio.addEventListener('ended', playAudio);
                         }
 
-                        playAudio();
+                        if (val_bg === `WB${data.wb}`) {
+                            playAudio();
+                        }
                     }
                 
                     $('.my-table').DataTable().ajax.reload();
@@ -1302,7 +1304,9 @@
                             audio.addEventListener('ended', playAudio);
                         }
 
-                        playAudio();
+                        if (val_bg === `WB${data.wb}`) {
+                            playAudio();
+                        }
                     }
                 
                     $('.my-table').DataTable().ajax.reload();
