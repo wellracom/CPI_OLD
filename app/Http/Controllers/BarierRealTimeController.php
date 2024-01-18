@@ -176,7 +176,11 @@ class BarierRealTimeController extends Controller
             $rb->sales_order_no = $sales_order_no;
             $rb->quotation_no = $quotation_no;
             $rb->upto_plant = $upto_plant;
-            $rb->status_timbang = $status_timbang;
+            if(!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)){
+                $rb->status_timbang = $status_timbang;
+            } else {
+                $rb->status_timbang_2 = $status_timbang;
+            }
             $rb->direction = $direction;
             $rb->save();
 
@@ -211,7 +215,11 @@ class BarierRealTimeController extends Controller
             $log->upto_plant = $upto_plant;
             $log->truck_type = $truck_type;
             $log->body_sap = $body_sap;
-            $log->status_timbang = $status_timbang;
+            if(!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)){
+                $log->status_timbang = $status_timbang;
+            } else {
+                $log->status_timbang_2 = $status_timbang;
+            }
             $log->direction = $direction;
             $log->date_at = date('Y-m-d');
             $log->save();
@@ -403,7 +411,13 @@ class BarierRealTimeController extends Controller
                         $cek_rb->sales_order_no = !empty($sales_order_no) ? $sales_order_no : $cek_rb->sales_order_no;
                         $cek_rb->quotation_no = !empty($quotation_no) ? $quotation_no : $cek_rb->quotation_no;
                         $cek_rb->upto_plant = !empty($upto_plant) ? $upto_plant : $cek_rb->upto_plant;
-                        $cek_rb->status_timbang = !empty($status_timbang) ? $status_timbang : $cek_rb->status_timbang;
+
+                        if(!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)){
+                            $cek_rb->status_timbang = $status_timbang;
+                        } else {
+                            $cek_rb->status_timbang_2 = $status_timbang;
+                        }
+                        
                         $cek_rb->direction = !empty($direction) ? $direction : $cek_rb->direction;
                         $cek_rb->update();
 
@@ -457,7 +471,8 @@ class BarierRealTimeController extends Controller
                                 'quotation_no' => $quotation_no,
                                 'upto_plant' => $upto_plant,
                                 'body_sap' => $body_sap,
-                                'status_timbang' => $status_timbang,
+                                'status_timbang' => (!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)) ? $status_timbang : null,
+                                'status_timbang_2' => (!empty($scaling_date_2) && !empty($scaling_time_2) && !empty($qty_scaling_2)) ? $status_timbang : null,
                                 'direction' => $direction,
                                 'code_bg' => $cek_rb->code_bg,
                                 'date_at' => date('Y-m-d'),
@@ -491,7 +506,8 @@ class BarierRealTimeController extends Controller
                                 'quotation_no' => $quotation_no,
                                 'upto_plant' => $upto_plant,
                                 'body_sap' => $body_sap,
-                                'status_timbang' => $status_timbang,
+                                'status_timbang' => (!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)) ? $status_timbang : null,
+                                'status_timbang_2' => (!empty($scaling_date_2) && !empty($scaling_time_2) && !empty($qty_scaling_2)) ? $status_timbang : null,
                                 'direction' => $direction,
                                 'code_bg' => $cek_rb->code_bg,
                                 'date_at' => date('Y-m-d'),
@@ -581,7 +597,13 @@ class BarierRealTimeController extends Controller
                         $cek_rb->sales_order_no = !empty($sales_order_no) ? $sales_order_no : $cek_rb->sales_order_no;
                         $cek_rb->quotation_no = !empty($quotation_no) ? $quotation_no : $cek_rb->quotation_no;
                         $cek_rb->upto_plant = !empty($upto_plant) ? $upto_plant : $cek_rb->upto_plant;
-                        $cek_rb->status_timbang = !empty($status_timbang) ? $status_timbang : $cek_rb->status_timbang;
+
+                        if(!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)){
+                            $cek_rb->status_timbang = $status_timbang;
+                        } else {
+                            $cek_rb->status_timbang_2 = $status_timbang;
+                        }
+
                         $cek_rb->direction = !empty($direction) ? $direction : $cek_rb->direction;
                         $cek_rb->update();
 
@@ -685,7 +707,11 @@ class BarierRealTimeController extends Controller
                         $log->quotation_no = $quotation_no;
                         $log->upto_plant = $upto_plant;
                         $log->body_sap = $body_sap;
-                        $log->status_timbang = $status_timbang;
+                        if(!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)){
+                            $log->status_timbang = $status_timbang;
+                        } else {
+                            $log->status_timbang_2 = $status_timbang;
+                        }
                         $log->direction = $direction;
                         $log->code_bg = $cek_rb->code_bg;
                         $log->date_at = date('Y-m-d');
@@ -782,7 +808,11 @@ class BarierRealTimeController extends Controller
                         $cek_rb->sales_order_no = !empty($sales_order_no) ? $sales_order_no : $cek_rb->sales_order_no;
                         $cek_rb->quotation_no = !empty($quotation_no) ? $quotation_no : $cek_rb->quotation_no;
                         $cek_rb->upto_plant = !empty($upto_plant) ? $upto_plant : $cek_rb->upto_plant;
-                        $cek_rb->status_timbang = !empty($status_timbang) ? $status_timbang : $cek_rb->status_timbang;
+                        if(!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)){
+                            $cek_rb->status_timbang = $status_timbang;
+                        } else {
+                            $cek_rb->status_timbang_2 = $status_timbang;
+                        }                      
                         $cek_rb->direction = !empty($direction) ? $direction : $cek_rb->direction;
                         $cek_rb->update();
 
@@ -820,7 +850,11 @@ class BarierRealTimeController extends Controller
                         $log->quotation_no = $quotation_no;
                         $log->upto_plant = $upto_plant;
                         $log->body_sap = $body_sap;
-                        $log->status_timbang = $status_timbang;
+                        if(!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)){
+                            $log->status_timbang = $status_timbang;
+                        } else {
+                            $log->status_timbang_2 = $status_timbang;
+                        }
                         $log->direction = $direction;
                         $log->code_bg = $cek_rb->code_bg;
                         $log->date_at = date('Y-m-d');
@@ -873,7 +907,11 @@ class BarierRealTimeController extends Controller
                         $log->quotation_no = $quotation_no;
                         $log->upto_plant = $upto_plant;
                         $log->body_sap = $body_sap;
-                        $log->status_timbang = $status_timbang;
+                        if(!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)){
+                            $log->status_timbang = $status_timbang;
+                        } else {
+                            $log->status_timbang_2 = $status_timbang;
+                        }
                         $log->direction = $direction;
                         $log->code_bg = $cek_rb->code_bg;
                         $log->date_at = date('Y-m-d');
