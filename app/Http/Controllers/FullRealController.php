@@ -220,7 +220,7 @@ class FullRealController extends Controller
                         <span class='badge bg-dark'>$qty KG</span> 
                         ";
 
-                        if($bg->status_timbang) 
+                        if($bg->status_timbang == 'manual') 
                             $scale_1 .= "
                             <br> <span class='badge bg-danger'>$bg->status_timbang</span>
                             ";
@@ -242,7 +242,7 @@ class FullRealController extends Controller
                         $qty KG</span>
                         ";
 
-                        if($bg->status_timbang) 
+                        if($bg->status_timbang == 'manual') 
                             $scale_2 .= "
                             <br> <span class='badge bg-danger'>$bg->status_timbang</span>
                         ";
