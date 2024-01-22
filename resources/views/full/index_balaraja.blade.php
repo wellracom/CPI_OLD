@@ -65,7 +65,8 @@
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
                                         data-close_gate="BG2" data-wb="1">Close Gate 2</a>
                                 </div>
-                                <div class="col-lg-6 col-sm-12 d-flex justify-content-center p-0 m-0" id="bg-svg"></div>
+                                <div class="col-lg-6 col-sm-12 d-flex justify-content-center p-0 m-0" id="bg-svg">
+                                </div>
                                 <div class="col-lg-3 col-sm-12 row-btn-left">
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
@@ -235,74 +236,520 @@
 
                 ws.onmessage = function(e) {
                     let data = JSON.parse(e.data);
-                    let truck_no = data.truck_no != null ? data.truck_no.replace(/\s/g, '').split(/(\/[A-Z])?/).filter(Boolean) : null;
+                    let status = data.status;
+                    let wb_condition = data.wb_condition;
+                    let direction = data.direction;
+                    let truck_no = data.truck_no != null ? data.truck_no.replace(/\s/g, '').split(/(\/[A-Z])?/).filter(
+                        Boolean) : null;
                     let audioFiles = [];
                     let currentAudioIndex = 0;
                     if (data.wb && data.open_gate) {
-                        if (data.truck_no) {
-                            if (truck_no.indexOf('/E') !== -1) {
-                                audioFiles.push(`/audio/plat-nomor.mp3`);
-                                for (let i = 0; i < truck_no.length; i++) {
-                                    let element = `/audio/${truck_no[i]}.mp3`;
-                                    // Skip elements containing "/E.mp3"
-                                    if (element.includes('/E.mp3')) {
-                                        continue;
+                        if (status !== 'completed') {
+                            if (wb_condition == 'short' && direction == null) {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
                                     }
-                                    audioFiles.push(element);
-                                }
-                                audioFiles.push(`/audio/ekor.mp3`);
-                                audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
-                                audioFiles.push(``);
-                            } else if (truck_no.indexOf('/K') !== -1) {
-                                audioFiles.push(`/audio/plat-nomor.mp3`);
-                                for (let i = 0; i < truck_no.length; i++) {
-                                    let element = `/audio/${truck_no[i]}.mp3`;
-                                    // Skip elements containing "/K.mp3"
-                                    if (element.includes('/K.mp3')) {
-                                        continue;
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
                                     }
-                                    audioFiles.push(element);
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(``);
                                 }
-                                audioFiles.push(`/audio/kepala.mp3`);
-                                audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
-                                audioFiles.push(``);
+                            } else if (wb_condition == 'long' && direction == null) {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(``);
+                                }
+                            } else if (wb_condition == 'long' && direction == 'manuver') {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(``);
+                                }
+                            } else if (wb_condition == null && direction == 'manuver') {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(``);
+                                }
+                            } else if (wb_condition == null && direction == 'mundur') {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/mundur.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/mundur.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/mundur.mp3`);
+                                    audioFiles.push(``);
+                                }
                             } else {
-                                audioFiles.push(`/audio/plat-nomor.mp3`);
-                                for (let i = 0; i < truck_no.length; i++) {
-                                    audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(``);
                                 }
-                                audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
-                                audioFiles.push(``);
                             }
-                        } else {
-                            audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
-                            audioFiles.push(``);
+                        } else if (status === 'completed') {
+                            if (wb_condition == 'short' && direction == null) {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                }
+                            } else if (wb_condition == 'long' && direction == null) {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                }
+                            } else if (wb_condition == 'long' && direction == 'manuver') {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                }
+                            } else if (wb_condition == null && direction == 'manuver') {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                }
+                            } else if (wb_condition == null && direction == 'mundur') {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/mundur.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/mundur.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/mundur.mp3`);
+                                    audioFiles.push(``);
+                                }
+                            } else {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                }
+                            }
                         }
 
-                        function playAudio() {
-                            const audio = new Audio(audioFiles[currentAudioIndex]);
-                            // Move to the next audio file in the array
-                            currentAudioIndex = (currentAudioIndex + 1) % audioFiles.length;
+                        if (val_bg === `WB${data.wb}`) {
+                            playAudio();
+                        }
 
-                            if (currentAudioIndex == 0) {
+                    }
+
+                    function playAudio() {
+                        const audio = new Audio(audioFiles[currentAudioIndex]);
+                        // Move to the next audio file in the array
+                        currentAudioIndex = (currentAudioIndex + 1) % audioFiles.length;
+
+                        if (currentAudioIndex == 0) {
+                            audio.pause();
+                            audio.currentTime = 0;
+                        } else {
+                            if (auto) {
+                                audio.play();
+                            } else {
                                 audio.pause();
                                 audio.currentTime = 0;
-                            } else {
-                                if (auto) {
-                                    audio.play();
-                                } else {
-                                    audio.pause();
-                                    audio.currentTime = 0;
-                                }
                             }
-
-                            // Listen for the 'ended' event to play the next audio
-                            audio.addEventListener('ended', playAudio);
                         }
 
-                        playAudio();
+                        // Listen for the 'ended' event to play the next audio
+                        audio.addEventListener('ended', playAudio);
                     }
-                
+
                     $('.my-table').DataTable().ajax.reload();
                 }
 
@@ -383,8 +830,8 @@
                                     }
                                 }
 
-                                    // Listen for the 'ended' event to play the next audio
-                                    audio.addEventListener('ended', playAudio);
+                                // Listen for the 'ended' event to play the next audio
+                                audio.addEventListener('ended', playAudio);
                             }
 
                             playAudio();
@@ -434,10 +881,10 @@
                                     }
                                 }
 
-                                    // Listen for the 'ended' event to play the next audio
-                                    audio.addEventListener('ended', playAudio);
+                                // Listen for the 'ended' event to play the next audio
+                                audio.addEventListener('ended', playAudio);
                             }
-                            
+
                             playAudio();
                             return;
                         },
@@ -462,7 +909,7 @@
                         },
                         dataType: "json",
                         success: function(res) {
-                                let audioFiles = [];
+                            let audioFiles = [];
                             let currentAudioIndex = 0;
 
                             audioFiles.push(`/audio/open/wb${wb}-${open_gate}.mp3`);
@@ -485,10 +932,10 @@
                                     }
                                 }
 
-                                    // Listen for the 'ended' event to play the next audio
-                                    audio.addEventListener('ended', playAudio);
+                                // Listen for the 'ended' event to play the next audio
+                                audio.addEventListener('ended', playAudio);
                             }
-                            
+
                             playAudio();
                             return;
                         },
@@ -536,10 +983,10 @@
                                     }
                                 }
 
-                                    // Listen for the 'ended' event to play the next audio
-                                    audio.addEventListener('ended', playAudio);
+                                // Listen for the 'ended' event to play the next audio
+                                audio.addEventListener('ended', playAudio);
                             }
-                            
+
                             playAudio();
                             return;
                         },
@@ -554,9 +1001,10 @@
                     e.preventDefault();
                     let val = $(this).val();
                     val_bg = val;
+
                     $(".row-btn-left").html("");
                     $(".row-btn-right").html("");
-                    // BARRIER_GATE_BALARAJA_PRODUCTION, BARRIER_GATE_BALARAJA_DEVELOPMENT
+
                     if (val == "WB1") {
                         $(".bg_val").val("Jembatan Timbang 1");
                         $("#bg-svg").html("");
@@ -588,7 +1036,6 @@
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
                                         data-close_gate="BG2" data-wb="2">Close Gate 2</a>`);
-
                         wsBarrierGate("WB2");
                     } else if (val == "WB3") {
                         $(".bg_val").val("Jembatan Timbang 3");
@@ -637,13 +1084,13 @@
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
                                         data-close_gate="BG2" data-wb="5">Close Gate 2</a>`);
-
                         wsBarrierGate("WB5");
                     } else {
                         $(".bg_val").val("Barrier Gate Not Found!");
                         $("#bg-svg").html("");
                         wsBarrierGate(null);
                     }
+
 
                 });
 
@@ -664,6 +1111,72 @@
                 let interval = null;
                 let type_scenario = "";
                 let next_status = "";
+
+                $(document).on("click", ".btn-plat", function(e) {
+                    e.preventDefault();
+                    let plat = $(this).data('plat');
+                    let truck_no = plat != null ? plat.replace(/\s/g, '').split(/(\/[A-Z])?/).filter(Boolean) :
+                        null;
+                    let audioFiles = [];
+                    let currentAudioIndex = 0;
+
+                    if (plat) {
+                        if (truck_no.indexOf('/E') !== -1) {
+                            audioFiles.push(`/audio/plat-nomor.mp3`);
+                            for (let i = 0; i < truck_no.length; i++) {
+                                let element = `/audio/${truck_no[i]}.mp3`;
+                                // Skip elements containing "/E.mp3"
+                                if (element.includes('/E.mp3')) {
+                                    continue;
+                                }
+                                audioFiles.push(element);
+                            }
+                            audioFiles.push(`/audio/ekor.mp3`);
+                            audioFiles.push(``);
+                        } else if (truck_no.indexOf('/K') !== -1) {
+                            audioFiles.push(`/audio/plat-nomor.mp3`);
+                            for (let i = 0; i < truck_no.length; i++) {
+                                let element = `/audio/${truck_no[i]}.mp3`;
+                                // Skip elements containing "/K.mp3"
+                                if (element.includes('/K.mp3')) {
+                                    continue;
+                                }
+                                audioFiles.push(element);
+                            }
+                            audioFiles.push(`/audio/kepala.mp3`);
+                            audioFiles.push(``);
+                        } else {
+                            audioFiles.push(`/audio/plat-nomor.mp3`);
+                            for (let i = 0; i < truck_no.length; i++) {
+                                audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                            }
+                            audioFiles.push(``);
+                        }
+
+                        function playAudio() {
+                            const audio = new Audio(audioFiles[currentAudioIndex]);
+                            // Move to the next audio file in the array
+                            currentAudioIndex = (currentAudioIndex + 1) % audioFiles.length;
+
+                            if (currentAudioIndex == 0) {
+                                audio.pause();
+                                audio.currentTime = 0;
+                            } else {
+                                if (auto) {
+                                    audio.play();
+                                } else {
+                                    audio.pause();
+                                    audio.currentTime = 0;
+                                }
+                            }
+
+                            // Listen for the 'ended' event to play the next audio
+                            audio.addEventListener('ended', playAudio);
+                        }
+
+                        playAudio();
+                    }
+                });
 
                 $(document).on("click", ".btn-delete-bg", function(e) {
                     e.preventDefault();
@@ -722,71 +1235,6 @@
                             close: function() {}
                         }
                     });
-                });
-
-                $(document).on("click", ".btn-plat", function(e) {
-                    e.preventDefault();
-                    let plat = $(this).data('plat');
-                    let truck_no = plat != null ? plat.replace(/\s/g, '').split(/(\/[A-Z])?/).filter(Boolean) : null;
-                    let audioFiles = [];
-                    let currentAudioIndex = 0;
-
-                    if (plat) {
-                        if (truck_no.indexOf('/E') !== -1) {
-                            audioFiles.push(`/audio/plat-nomor.mp3`);
-                            for (let i = 0; i < truck_no.length; i++) {
-                                let element = `/audio/${truck_no[i]}.mp3`;
-                                // Skip elements containing "/E.mp3"
-                                if (element.includes('/E.mp3')) {
-                                    continue;
-                                }
-                                audioFiles.push(element);
-                            }
-                            audioFiles.push(`/audio/ekor.mp3`);
-                            audioFiles.push(``);
-                        } else if (truck_no.indexOf('/K') !== -1) {
-                            audioFiles.push(`/audio/plat-nomor.mp3`);
-                            for (let i = 0; i < truck_no.length; i++) {
-                                let element = `/audio/${truck_no[i]}.mp3`;
-                                // Skip elements containing "/K.mp3"
-                                if (element.includes('/K.mp3')) {
-                                    continue;
-                                }
-                                audioFiles.push(element);
-                            }
-                            audioFiles.push(`/audio/kepala.mp3`);
-                            audioFiles.push(``);
-                        } else {
-                            audioFiles.push(`/audio/plat-nomor.mp3`);
-                            for (let i = 0; i < truck_no.length; i++) {
-                                audioFiles.push(`/audio/${truck_no[i]}.mp3`);
-                            }
-                            audioFiles.push(``);
-                        }
-                     
-                        function playAudio() {
-                            const audio = new Audio(audioFiles[currentAudioIndex]);
-                            // Move to the next audio file in the array
-                            currentAudioIndex = (currentAudioIndex + 1) % audioFiles.length;
-
-                            if (currentAudioIndex == 0) {
-                                audio.pause();
-                                audio.currentTime = 0;
-                            } else {
-                                if (auto) {
-                                    audio.play();
-                                } else {
-                                    audio.pause();
-                                    audio.currentTime = 0;
-                                }
-                            }
-
-                            // Listen for the 'ended' event to play the next audio
-                            audio.addEventListener('ended', playAudio);
-                        }
-
-                        playAudio();
-                    }
                 });
 
                 $('.ts-bg').change(function(e) {
@@ -918,74 +1366,520 @@
 
                 ws.onmessage = function(e) {
                     let data = JSON.parse(e.data);
-                    let truck_no = data.truck_no != null ? data.truck_no.replace(/\s/g, '').split(/(\/[A-Z])?/).filter(Boolean) : null;
+                    let status = data.status;
+                    let wb_condition = data.wb_condition;
+                    let direction = data.direction;
+                    let truck_no = data.truck_no != null ? data.truck_no.replace(/\s/g, '').split(/(\/[A-Z])?/).filter(
+                        Boolean) : null;
                     let audioFiles = [];
                     let currentAudioIndex = 0;
                     if (data.wb && data.open_gate) {
-                        if (data.truck_no) {
-                            if (truck_no.indexOf('/E') !== -1) {
-                                audioFiles.push(`/audio/plat-nomor.mp3`);
-                                for (let i = 0; i < truck_no.length; i++) {
-                                    let element = `/audio/${truck_no[i]}.mp3`;
-                                    // Skip elements containing "/E.mp3"
-                                    if (element.includes('/E.mp3')) {
-                                        continue;
+                        if (status !== 'completed') {
+                            if (wb_condition == 'short' && direction == null) {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
                                     }
-                                    audioFiles.push(element);
-                                }
-                                audioFiles.push(`/audio/ekor.mp3`);
-                                audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
-                                audioFiles.push(``);
-                            } else if (truck_no.indexOf('/K') !== -1) {
-                                audioFiles.push(`/audio/plat-nomor.mp3`);
-                                for (let i = 0; i < truck_no.length; i++) {
-                                    let element = `/audio/${truck_no[i]}.mp3`;
-                                    // Skip elements containing "/K.mp3"
-                                    if (element.includes('/K.mp3')) {
-                                        continue;
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
                                     }
-                                    audioFiles.push(element);
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(``);
                                 }
-                                audioFiles.push(`/audio/kepala.mp3`);
-                                audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
-                                audioFiles.push(``);
+                            } else if (wb_condition == 'long' && direction == null) {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(``);
+                                }
+                            } else if (wb_condition == 'long' && direction == 'manuver') {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(``);
+                                }
+                            } else if (wb_condition == null && direction == 'manuver') {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(``);
+                                }
+                            } else if (wb_condition == null && direction == 'mundur') {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/mundur.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/mundur.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/mundur.mp3`);
+                                    audioFiles.push(``);
+                                }
                             } else {
-                                audioFiles.push(`/audio/plat-nomor.mp3`);
-                                for (let i = 0; i < truck_no.length; i++) {
-                                    audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(``);
                                 }
-                                audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
-                                audioFiles.push(``);
                             }
-                        } else {
-                            audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
-                            audioFiles.push(``);
+                        } else if (status === 'completed') {
+                            if (wb_condition == 'short' && direction == null) {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                }
+                            } else if (wb_condition == 'long' && direction == null) {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/short/wb${data.wb}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                }
+                            } else if (wb_condition == 'long' && direction == 'manuver') {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                }
+                            } else if (wb_condition == null && direction == 'manuver') {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/manuver.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                }
+                            } else if (wb_condition == null && direction == 'mundur') {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/mundur.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/mundur.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/mundur.mp3`);
+                                    audioFiles.push(``);
+                                }
+                            } else {
+                                audioFiles = [];
+                                if (truck_no.indexOf('/E') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/E.mp3"
+                                        if (element.includes('/E.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/ekor.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else if (truck_no.indexOf('/K') !== -1) {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        let element = `/audio/${truck_no[i]}.mp3`;
+                                        // Skip elements containing "/K.mp3"
+                                        if (element.includes('/K.mp3')) {
+                                            continue;
+                                        }
+                                        audioFiles.push(element);
+                                    }
+                                    audioFiles.push(`/audio/kepala.mp3`);
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                } else {
+                                    audioFiles.push(`/audio/plat-nomor.mp3`);
+                                    for (let i = 0; i < truck_no.length; i++) {
+                                        audioFiles.push(`/audio/${truck_no[i]}.mp3`);
+                                    }
+                                    audioFiles.push(`/audio/open/wb${data.wb}-${data.open_gate}.mp3`);
+                                    audioFiles.push(`/audio/complete.mp3`);
+                                    audioFiles.push(``);
+                                }
+                            }
                         }
 
-                        function playAudio() {
-                            const audio = new Audio(audioFiles[currentAudioIndex]);
-                            // Move to the next audio file in the array
-                            currentAudioIndex = (currentAudioIndex + 1) % audioFiles.length;
+                        if (val_bg === `WB${data.wb}`) {
+                            playAudio();
+                        }
 
-                            if (currentAudioIndex == 0) {
+                    }
+
+                    function playAudio() {
+                        const audio = new Audio(audioFiles[currentAudioIndex]);
+                        // Move to the next audio file in the array
+                        currentAudioIndex = (currentAudioIndex + 1) % audioFiles.length;
+
+                        if (currentAudioIndex == 0) {
+                            audio.pause();
+                            audio.currentTime = 0;
+                        } else {
+                            if (auto) {
+                                audio.play();
+                            } else {
                                 audio.pause();
                                 audio.currentTime = 0;
-                            } else {
-                                if (auto) {
-                                    audio.play();
-                                } else {
-                                    audio.pause();
-                                    audio.currentTime = 0;
-                                }
                             }
-
-                            // Listen for the 'ended' event to play the next audio
-                            audio.addEventListener('ended', playAudio);
                         }
 
-                        playAudio();
+                        // Listen for the 'ended' event to play the next audio
+                        audio.addEventListener('ended', playAudio);
                     }
-                
+
                     $('.my-table').DataTable().ajax.reload();
                 }
 
@@ -1005,20 +1899,19 @@
                 }
             }
 
-            
             function wsBarrierGate(WB = null) {
                 if (WB == null) {
                     return alert('Connection websocket failed!');
                 }
-                let ws_url = $("input[name=ws_url]").val();
 
                 let ws = new WebSocket(`${ws_url}/${WB}`);
 
                 ws.onopen = function(event) {
-                    console.log('Connection Established');
+                    console.log('Connection Barrier Gate Established');
                 };
 
-                let svgExample = "{{ asset('img/svg/barrier-gate.svg') }}";
+
+                let svgExample = "{{ asset('img/svg/barrier-gate-reverse.svg') }}";
                 scadavisInit({
                     container: 'bg-svg',
                     iframeparams: 'frameborder="0" height="360" width="650"',

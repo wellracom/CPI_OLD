@@ -239,7 +239,8 @@
                     let status = data.status;
                     let wb_condition = data.wb_condition;
                     let direction = data.direction;
-                    let truck_no = data.truck_no != null ? data.truck_no.replace(/\s/g, '').split(/(\/[A-Z])?/).filter(Boolean) : null;
+                    let truck_no = data.truck_no != null ? data.truck_no.replace(/\s/g, '').split(/(\/[A-Z])?/).filter(
+                        Boolean) : null;
                     let audioFiles = [];
                     let currentAudioIndex = 0;
                     if (data.wb && data.open_gate) {
@@ -720,11 +721,11 @@
                                     audioFiles.push(``);
                                 }
                             }
-                        } 
+                        }
 
                         if (val_bg === `WB${data.wb}`) {
                             playAudio();
-                        } 
+                        }
 
                     }
 
@@ -748,7 +749,7 @@
                         // Listen for the 'ended' event to play the next audio
                         audio.addEventListener('ended', playAudio);
                     }
-                
+
                     $('.my-table').DataTable().ajax.reload();
                 }
 
@@ -829,8 +830,8 @@
                                     }
                                 }
 
-                                    // Listen for the 'ended' event to play the next audio
-                                    audio.addEventListener('ended', playAudio);
+                                // Listen for the 'ended' event to play the next audio
+                                audio.addEventListener('ended', playAudio);
                             }
 
                             playAudio();
@@ -880,10 +881,10 @@
                                     }
                                 }
 
-                                    // Listen for the 'ended' event to play the next audio
-                                    audio.addEventListener('ended', playAudio);
+                                // Listen for the 'ended' event to play the next audio
+                                audio.addEventListener('ended', playAudio);
                             }
-                            
+
                             playAudio();
                             return;
                         },
@@ -908,7 +909,7 @@
                         },
                         dataType: "json",
                         success: function(res) {
-                                let audioFiles = [];
+                            let audioFiles = [];
                             let currentAudioIndex = 0;
 
                             audioFiles.push(`/audio/open/wb${wb}-${open_gate}.mp3`);
@@ -931,10 +932,10 @@
                                     }
                                 }
 
-                                    // Listen for the 'ended' event to play the next audio
-                                    audio.addEventListener('ended', playAudio);
+                                // Listen for the 'ended' event to play the next audio
+                                audio.addEventListener('ended', playAudio);
                             }
-                            
+
                             playAudio();
                             return;
                         },
@@ -982,10 +983,10 @@
                                     }
                                 }
 
-                                    // Listen for the 'ended' event to play the next audio
-                                    audio.addEventListener('ended', playAudio);
+                                // Listen for the 'ended' event to play the next audio
+                                audio.addEventListener('ended', playAudio);
                             }
-                            
+
                             playAudio();
                             return;
                         },
@@ -1023,13 +1024,13 @@
                     } else if (val == "WB2") {
                         $(".bg_val").val("Jembatan Timbang 2");
                         $("#bg-svg").html("");
-                        $(".row-btn-left").html(` <a href="javascript:void(0)"
+                        $(".row-btn-right").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
                                         data-open_gate="BG1" data-wb="2">Open Gate 1</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
                                         data-close_gate="BG1" data-wb="2">Close Gate 1</a>`);
-                        $(".row-btn-right").html(` <a href="javascript:void(0)"
+                        $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
                                         data-open_gate="BG2" data-wb="2">Open Gate 2</a>
                                     <a href="javascript:void(0)"
@@ -1039,13 +1040,13 @@
                     } else if (val == "WB3") {
                         $(".bg_val").val("Jembatan Timbang 3");
                         $("#bg-svg").html("");
-                        $(".row-btn-left").html(` <a href="javascript:void(0)"
+                        $(".row-btn-right").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
                                         data-open_gate="BG1" data-wb="3">Open Gate 1</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
                                         data-close_gate="BG1" data-wb="3">Close Gate 1</a>`);
-                        $(".row-btn-right").html(` <a href="javascript:void(0)"
+                        $(".row-btn-left").html(` <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
                                         data-open_gate="BG2" data-wb="3">Open Gate 2</a>
                                     <a href="javascript:void(0)"
@@ -1114,7 +1115,8 @@
                 $(document).on("click", ".btn-plat", function(e) {
                     e.preventDefault();
                     let plat = $(this).data('plat');
-                    let truck_no = plat != null ? plat.replace(/\s/g, '').split(/(\/[A-Z])?/).filter(Boolean) : null;
+                    let truck_no = plat != null ? plat.replace(/\s/g, '').split(/(\/[A-Z])?/).filter(Boolean) :
+                        null;
                     let audioFiles = [];
                     let currentAudioIndex = 0;
 
@@ -1150,7 +1152,7 @@
                             }
                             audioFiles.push(``);
                         }
-                     
+
                         function playAudio() {
                             const audio = new Audio(audioFiles[currentAudioIndex]);
                             // Move to the next audio file in the array
@@ -1367,7 +1369,8 @@
                     let status = data.status;
                     let wb_condition = data.wb_condition;
                     let direction = data.direction;
-                    let truck_no = data.truck_no != null ? data.truck_no.replace(/\s/g, '').split(/(\/[A-Z])?/).filter(Boolean) : null;
+                    let truck_no = data.truck_no != null ? data.truck_no.replace(/\s/g, '').split(/(\/[A-Z])?/).filter(
+                        Boolean) : null;
                     let audioFiles = [];
                     let currentAudioIndex = 0;
                     if (data.wb && data.open_gate) {
@@ -1848,11 +1851,11 @@
                                     audioFiles.push(``);
                                 }
                             }
-                        } 
+                        }
 
                         if (val_bg === `WB${data.wb}`) {
                             playAudio();
-                        } 
+                        }
 
                     }
 
@@ -1876,7 +1879,7 @@
                         // Listen for the 'ended' event to play the next audio
                         audio.addEventListener('ended', playAudio);
                     }
-                
+
                     $('.my-table').DataTable().ajax.reload();
                 }
 
@@ -1907,7 +1910,11 @@
                     console.log('Connection Barrier Gate Established');
                 };
 
-                let svgExample = "{{ asset('img/svg/barrier-gate.svg') }}";
+                if (WB == 'WB2' || WB == 'WB3') { 
+                    let svgExample = "{{ asset('img/svg/barrier-gate-reverse.svg') }}";
+                } else {
+                    let svgExample = "{{ asset('img/svg/barrier-gate.svg') }}";
+                }
                 scadavisInit({
                     container: 'bg-svg',
                     iframeparams: 'frameborder="0" height="360" width="650"',

@@ -220,7 +220,7 @@ class FullRealController extends Controller
                         <span class='badge bg-dark'>$qty KG</span> 
                         ";
 
-                        if($bg->status_timbang == 'manual') 
+                        if ($bg->status_timbang == 'manual')
                             $scale_1 .= "
                             <br> <span class='badge bg-danger'>$bg->status_timbang</span>
                             ";
@@ -242,7 +242,7 @@ class FullRealController extends Controller
                         $qty KG</span>
                         ";
 
-                        if($bg->status_timbang_2 == 'manual') 
+                        if ($bg->status_timbang_2 == 'manual')
                             $scale_2 .= "
                             <br> <span class='badge bg-danger'>$bg->status_timbang</span>
                         ";
@@ -450,11 +450,12 @@ class FullRealController extends Controller
         }
         // if (env('APP_NAME') == 'BARRIER_GATE_KRIAN_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_KRIAN_DEVELOPMENT') {
         //     return view('full.index_krian');
-        // } else if (env('APP_NAME') == 'BARRIER_GATE_BALAJARA_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_BALAJARA_DEVELOPMENT') {
-        //     return view('full.index_balaraja');
-        // } else {
+        // } else 
+        if (env('APP_NAME') == 'BARRIER_GATE_BALAJARA_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_BALAJARA_DEVELOPMENT') {
+            return view('full.index_balaraja');
+        } else {
             return view('full.index');
-        // }
+        }
     }
 
     private function time_elapsed_string($from, $to)
