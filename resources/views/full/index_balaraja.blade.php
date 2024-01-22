@@ -1904,16 +1904,16 @@
                     return alert('Connection websocket failed!');
                 }
 
-                let ws = new WebSocket(`${ws_url}/${WB}`);
+                let svgExample,  ws = new WebSocket(`${ws_url}/${WB}`);
 
                 ws.onopen = function(event) {
                     console.log('Connection Barrier Gate Established');
                 };
 
                 if (WB == 'WB2' || WB == 'WB3') { 
-                    let svgExample = "{{ asset('img/svg/barrier-gate-reverse.svg') }}";
+                     svgExample = "{{ asset('img/svg/barrier-gate-reverse.svg') }}";
                 } else {
-                    let svgExample = "{{ asset('img/svg/barrier-gate.svg') }}";
+                     svgExample = "{{ asset('img/svg/barrier-gate.svg') }}";
                 }
                 scadavisInit({
                     container: 'bg-svg',
