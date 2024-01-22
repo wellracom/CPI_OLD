@@ -1926,7 +1926,6 @@
                     // console.log(data);
                     ws.onmessage = function(e) {
                         var data = JSON.parse(e.data);
-                        console.log(data);
                         sv.storeValue("@controller", parseFloat(data.controller));
                         sv.storeValue("@BG1Stat", parseFloat(data.bg1stat));
                         sv.storeValue("@Weight", parseFloat(data.weight));
