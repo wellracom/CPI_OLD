@@ -452,6 +452,8 @@ class FullRealController extends Controller
             return view('full.index_krian');
         } else if (env('APP_NAME') == 'BARRIER_GATE_BALAJARA_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_BALAJARA_DEVELOPMENT') {
             return view('full.index_balaraja');
+        } else if (env('APP_NAME') == 'BARRIER_GATE_PREMIX_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_PREMIX_DEVELOPMENT') {
+            return view('full.index_premix');
         } else {
             return view('full.index');
         }
