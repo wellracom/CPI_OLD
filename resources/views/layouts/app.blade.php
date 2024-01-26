@@ -10,15 +10,17 @@
         @if (env('APP_NAME') == 'BARRIER_GATE_KRIAN_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_KRIAN_DEVELOPMENT')
             Barrier Gate - Krian
         @elseif (env('APP_NAME') == 'BARRIER_GATE_BALAJARA_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_BALAJARA_DEVELOPMENT')
-            Barrier Gate - Balaraja 
+            Barrier Gate - Balaraja
         @elseif (env('APP_NAME') == 'BARRIER_GATE_PREMIX_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_PREMIX_DEVELOPMENT')
-            Barrier Gate - Premix 
+            Barrier Gate - Premix
         @elseif (env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_DEVELOPMENT')
-            Barrier Gate - Sepanjang 
+            Barrier Gate - Sepanjang
+        @elseif (env('APP_NAME') == 'BARRIER_GATE_CIREBON_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_CIREBON_DEVELOPMENT')
+            Barrier Gate - Cirebon
         @else
-            Barrier Gate    
+            Barrier Gate
         @endif
-       
+
     </title>
     <!--  Fonts and icons  -->
     <link href="{{ asset('assets/css/font-google.css?v=1.0.0') }}" rel="stylesheet" />

@@ -9,28 +9,32 @@
                         <div class="col-xl-4 col-lg-5 col-md-7 d-flex flex-column mx-lg-0 mx-auto">
                             <div class="card card-plain">
                                 <div class="card-header pb-0 text-start">
-                                @if (env('APP_NAME') == 'BARRIER_GATE_KRIAN_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_KRIAN_DEVELOPMENT')
-                                    <h4 class="font-weight-bolder">Sign In</h4>
-                                    <h6 class="mb-0">PT Charoen Pokphand Indonesia Tbk - Krian</h6>
-                                    <p class="mb-0">Barrier Gate Application Monitoring</p>
-                                @elseif (env('APP_NAME') == 'BARRIER_GATE_BALAJARA_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_BALAJARA_DEVELOPMENT')
-                                    <h4 class="font-weight-bolder">Sign In</h4>
-                                    <h6 class="mb-0">PT Charoen Pokphand Indonesia Tbk - Balaraja</h6>
-                                    <p class="mb-0">Barrier Gate Application Monitoring</p>
-                                @elseif (env('APP_NAME') == 'BARRIER_GATE_PREMIX_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_PREMIX_DEVELOPMENT')
-                                    <h4 class="font-weight-bolder">Sign In</h4>
-                                    <h6 class="mb-0">PT Charoen Pokphand Indonesia Tbk - Premix</h6>
-                                    <p class="mb-0">Barrier Gate Application Monitoring</p> 
-                                @elseif (env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_DEVELOPMENT')
-                                    <h4 class="font-weight-bolder">Sign In</h4>
-                                    <h6 class="mb-0">PT Charoen Pokphand Indonesia Tbk - Sepanjang</h6>
-                                    <p class="mb-0">Barrier Gate Application Monitoring</p> 
-                                @else
-                                    <h4 class="font-weight-bolder">Sign In</h4>
-                                    <h6 class="mb-0">PT Charoen Pokphand Indonesia Tbk</h6>
-                                    <p class="mb-0">Barrier Gate Application Monitoring</p> 
-                                @endif
-                                    
+                                    @if (env('APP_NAME') == 'BARRIER_GATE_KRIAN_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_KRIAN_DEVELOPMENT')
+                                        <h4 class="font-weight-bolder">Sign In</h4>
+                                        <h6 class="mb-0">PT Charoen Pokphand Indonesia Tbk - Krian</h6>
+                                        <p class="mb-0">Barrier Gate Application Monitoring</p>
+                                    @elseif (env('APP_NAME') == 'BARRIER_GATE_BALAJARA_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_BALAJARA_DEVELOPMENT')
+                                        <h4 class="font-weight-bolder">Sign In</h4>
+                                        <h6 class="mb-0">PT Charoen Pokphand Indonesia Tbk - Balaraja</h6>
+                                        <p class="mb-0">Barrier Gate Application Monitoring</p>
+                                    @elseif (env('APP_NAME') == 'BARRIER_GATE_PREMIX_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_PREMIX_DEVELOPMENT')
+                                        <h4 class="font-weight-bolder">Sign In</h4>
+                                        <h6 class="mb-0">PT Charoen Pokphand Indonesia Tbk - Premix</h6>
+                                        <p class="mb-0">Barrier Gate Application Monitoring</p>
+                                    @elseif (env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_DEVELOPMENT')
+                                        <h4 class="font-weight-bolder">Sign In</h4>
+                                        <h6 class="mb-0">PT Charoen Pokphand Indonesia Tbk - Sepanjang</h6>
+                                        <p class="mb-0">Barrier Gate Application Monitoring</p>
+                                    @elseif (env('APP_NAME') == 'BARRIER_GATE_CIREBON_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_CIREBON_DEVELOPMENT')
+                                        <h4 class="font-weight-bolder">Sign In</h4>
+                                        <h6 class="mb-0">PT Charoen Pokphand Indonesia Tbk - Cirebon</h6>
+                                        <p class="mb-0">Barrier Gate Application Monitoring</p>
+                                    @else
+                                        <h4 class="font-weight-bolder">Sign In</h4>
+                                        <h6 class="mb-0">PT Charoen Pokphand Indonesia Tbk</h6>
+                                        <p class="mb-0">Barrier Gate Application Monitoring</p>
+                                    @endif
+
                                 </div>
                                 <div class="card-body">
                                     @if (session()->has('error'))
