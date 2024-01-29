@@ -19,6 +19,8 @@
             Barrier Gate - Cirebon
         @elseif (env('APP_NAME') == 'BARRIER_GATE_SEMARANG_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_SEMARANG_DEVELOPMENT')
             Barrier Gate - Semarang
+        @elseif (env('APP_NAME') == 'BARRIER_GATE_MEDAN_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_MEDAN_DEVELOPMENT')
+            Barrier Gate - Medan
         @else
             Barrier Gate
         @endif
