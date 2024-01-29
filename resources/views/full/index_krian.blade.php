@@ -109,8 +109,8 @@
                                     <tr>
                                         <th>Orders</th>
                                         <th>Type Scenario</th>
-                                        <th>Scales One</th>
-                                        <th>Scales Two</th>
+                                        <th>Scales 1 | 3</th>
+                                        <th>Scales 2 | 4</th>
                                         <th>Status</th>
                                         <th>Tracking Status</th>
                                     </tr>
@@ -122,8 +122,8 @@
                                     <tr>
                                         <th>Orders</th>
                                         <th>Type Scenario</th>
-                                        <th>Scales One</th>
-                                        <th>Scales Two</th>
+                                        <th>Scales 1 | 3</th>
+                                        <th>Scales 2 | 4</th>
                                         <th>Status</th>
                                         <th>Tracking Status</th>
                                         <th>Action</th>

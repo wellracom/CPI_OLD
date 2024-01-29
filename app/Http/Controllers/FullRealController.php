@@ -209,15 +209,17 @@ class FullRealController extends Controller
                 ->addColumn('scale_1', function ($bg) {
                     $scale_1 = null;
                     $qty_scaling_1 = (float)  preg_replace("/[^0-9]/", "", $bg->qty_scaling_1);
-                    $qty = number_format($qty_scaling_1, 0, ",", ".");
-                    // $qty = $bg->qty_scaling_1;
+                    $qty_1 = number_format($qty_scaling_1, 0, ",", ".");
+                    $scale_3 = null;
+                    $qty_scaling_3 = (float)  preg_replace("/[^0-9]/", "", $bg->qty_scaling_3);
+                    $qty_3 = number_format($qty_scaling_3, 0, ",", ".");
                     if ($bg->scaling_date_1 || $bg->scaling_time_1 || $bg->qty_scaling_1) {
                         $scale_1 .= "
                         <span class='badge bg-dark'>
                         $bg->scaling_date_1</span> <br>
                         <span class='badge bg-dark'>
                         $bg->scaling_time_1</span> <br>
-                        <span class='badge bg-dark'>$qty KG</span> 
+                        <span class='badge bg-dark'>$qty_1 KG</span> 
                         ";
 
                         if ($bg->status_timbang == 'manual')
@@ -226,12 +228,30 @@ class FullRealController extends Controller
                             ";
                     }
 
-                    return $scale_1;
+                    if ($bg->scaling_date_3 || $bg->scaling_time_3 || $bg->qty_scaling_3) {
+                        $scale_3 .= "
+                        <hr class='m-2'> <span class='badge bg-dark'>
+                        $bg->scaling_date_3</span> <br>
+                        <span class='badge bg-dark'>
+                        $bg->scaling_time_3</span> <br>
+                        <span class='badge bg-dark'>$qty_3 KG</span> 
+                        ";
+
+                        if ($bg->status_timbang_3 == 'manual')
+                            $scale_3 .= "
+                            <br> <span class='badge bg-danger'>$bg->status_timbang_3</span>
+                            ";
+                    }
+
+                    return $scale_1 . $scale_3;
                 })
                 ->addColumn('scale_2', function ($bg) {
                     $scale_2 = null;
                     $qty_scaling_2 = (float)  preg_replace("/[^0-9]/", "", $bg->qty_scaling_2);
-                    $qty = number_format($qty_scaling_2, 0, ",", ".");
+                    $qty_2 = number_format($qty_scaling_2, 0, ",", ".");
+                    $scale_4 = null;
+                    $qty_scaling_4 = (float)  preg_replace("/[^0-9]/", "", $bg->qty_scaling_4);
+                    $qty_4 = number_format($qty_scaling_4, 0, ",", ".");
                     if ($bg->scaling_date_2 || $bg->scaling_time_2 || $bg->qty_scaling_2) {
                         $scale_2 .= "
                         <span class='badge bg-dark'>
@@ -239,16 +259,31 @@ class FullRealController extends Controller
                         <span class='badge bg-dark'>
                         $bg->scaling_time_2</span> <br>
                         <span class='badge bg-dark'>
-                        $qty KG</span>
+                        $qty_2 KG</span>
                         ";
 
                         if ($bg->status_timbang_2 == 'manual')
                             $scale_2 .= "
-                            <br> <span class='badge bg-danger'>$bg->status_timbang</span>
+                            <br> <span class='badge bg-danger'>$bg->status_timbang_2</span>
                         ";
                     }
 
-                    return $scale_2;
+                    if ($bg->scaling_date_4 || $bg->scaling_time_4 || $bg->qty_scaling_4) {
+                        $scale_4 .= "
+                        <hr class='m-2'> <span class='badge bg-dark'>
+                        $bg->scaling_date_4</span> <br>
+                        <span class='badge bg-dark'>
+                        $bg->scaling_time_4</span> <br>
+                        <span class='badge bg-dark'>$qty_4 KG</span> 
+                        ";
+
+                        if ($bg->status_timbang_4 == 'manual')
+                            $scale_4 .= "
+                            <br> <span class='badge bg-danger'>$bg->status_timbang_4</span>
+                            ";
+                    }
+
+                    return $scale_2 . $scale_4;
                 })
                 ->addColumn('scenario', function ($bg) {
                     $scenario = "";

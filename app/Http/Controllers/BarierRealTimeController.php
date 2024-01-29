@@ -126,6 +126,12 @@ class BarierRealTimeController extends Controller
         $api_url = env('API_URL');
         $status_timbang = $request->status_timbang;
         $direction = $request->direction;
+        $scaling_date_3 = $request->scaling_date_3;
+        $scaling_time_3 = $request->scaling_time_3;
+        $qty_scaling_3 = preg_replace("/[^0-9]/", "", $request->qty_scaling_3);
+        $scaling_date_4 = $request->scaling_date_4;
+        $scaling_time_4 = $request->scaling_time_4;
+        $qty_scaling_4 = preg_replace("/[^0-9]/", "", $request->qty_scaling_4);
 
         DB::beginTransaction();
         try {
@@ -176,12 +182,22 @@ class BarierRealTimeController extends Controller
             $rb->sales_order_no = $sales_order_no;
             $rb->quotation_no = $quotation_no;
             $rb->upto_plant = $upto_plant;
-            if(!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)){
+            if (!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)) {
                 $rb->status_timbang = $status_timbang;
-            } else {
+            } else if (!empty($scaling_date_2) && !empty($scaling_time_2) && !empty($qty_scaling_2)) {
                 $rb->status_timbang_2 = $status_timbang;
+            } else if (!empty($scaling_date_3) && !empty($scaling_time_3) && !empty($qty_scaling_3)) {
+                $rb->status_timbang_3 = $status_timbang;
+            } else {
+                $rb->status_timbang_4 = $status_timbang;
             }
             $rb->direction = $direction;
+            $rb->scaling_date_3 = $scaling_date_3;
+            $rb->scaling_time_3 = $scaling_time_3;
+            $rb->qty_scaling_3 = $qty_scaling_3;
+            $rb->scaling_date_4 = $scaling_date_4;
+            $rb->scaling_time_4 = $scaling_time_4;
+            $rb->qty_scaling_4 = $qty_scaling_4;
             $rb->save();
 
             $log = new LogBarierGate();
@@ -215,12 +231,22 @@ class BarierRealTimeController extends Controller
             $log->upto_plant = $upto_plant;
             $log->truck_type = $truck_type;
             $log->body_sap = $body_sap;
-            if(!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)){
+            if (!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)) {
                 $log->status_timbang = $status_timbang;
-            } else {
+            } else if (!empty($scaling_date_2) && !empty($scaling_time_2) && !empty($qty_scaling_2)) {
                 $log->status_timbang_2 = $status_timbang;
+            } else if (!empty($scaling_date_3) && !empty($scaling_time_3) && !empty($qty_scaling_3)) {
+                $log->status_timbang_3 = $status_timbang;
+            } else {
+                $log->status_timbang_4 = $status_timbang;
             }
             $log->direction = $direction;
+            $log->scaling_date_3 = $scaling_date_3;
+            $log->scaling_time_3 = $scaling_time_3;
+            $log->qty_scaling_3 = $qty_scaling_3;
+            $log->scaling_date_4 = $scaling_date_4;
+            $log->scaling_time_4 = $scaling_time_4;
+            $log->qty_scaling_4 = $qty_scaling_4;
             $log->date_at = date('Y-m-d');
             $log->save();
 
@@ -360,6 +386,12 @@ class BarierRealTimeController extends Controller
         $body_sap = json_encode($request->all());
         $status_timbang = $request->status_timbang;
         $direction = $request->direction;
+        $scaling_date_3 = $request->scaling_date_3;
+        $scaling_time_3 = $request->scaling_time_3;
+        $qty_scaling_3 = preg_replace("/[^0-9]/", "", $request->qty_scaling_3);
+        $scaling_date_4 = $request->scaling_date_4;
+        $scaling_time_4 = $request->scaling_time_4;
+        $qty_scaling_4 = preg_replace("/[^0-9]/", "", $request->qty_scaling_4);
 
         $api_url = env('API_URL');
 
@@ -412,13 +444,23 @@ class BarierRealTimeController extends Controller
                         $cek_rb->quotation_no = !empty($quotation_no) ? $quotation_no : $cek_rb->quotation_no;
                         $cek_rb->upto_plant = !empty($upto_plant) ? $upto_plant : $cek_rb->upto_plant;
 
-                        if(!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)){
+                        if (!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)) {
                             $cek_rb->status_timbang = $status_timbang;
-                        } else {
+                        } else if (!empty($scaling_date_2) && !empty($scaling_time_2) && !empty($qty_scaling_2)) {
                             $cek_rb->status_timbang_2 = $status_timbang;
+                        } else if (!empty($scaling_date_3) && !empty($scaling_time_3) && !empty($qty_scaling_3)) {
+                            $cek_rb->status_timbang_3 = $status_timbang;
+                        } else {
+                            $cek_rb->status_timbang_4 = $status_timbang;
                         }
-                        
+
                         $cek_rb->direction = !empty($direction) ? $direction : $cek_rb->direction;
+                        $cek_rb->scaling_date_3 = !empty($scaling_date_3) ? $scaling_date_3 : $cek_rb->scaling_date_3;
+                        $cek_rb->scaling_time_3 = !empty($scaling_time_3) ? $scaling_time_3 : $cek_rb->scaling_time_3;
+                        $cek_rb->qty_scaling_3 = !empty($qty_scaling_3) ? $qty_scaling_3 : $cek_rb->qty_scaling_3;
+                        $cek_rb->scaling_date_4 = !empty($scaling_date_4) ? $scaling_date_4 : $cek_rb->scaling_date_4;
+                        $cek_rb->scaling_time_4 = !empty($scaling_time_4) ? $scaling_time_4 : $cek_rb->scaling_time_4;
+                        $cek_rb->qty_scaling_4 = !empty($qty_scaling_4) ? $qty_scaling_4 : $cek_rb->qty_scaling_4;
                         $cek_rb->update();
 
                         $ts = new TrackStatus();
@@ -473,7 +515,15 @@ class BarierRealTimeController extends Controller
                                 'body_sap' => $body_sap,
                                 'status_timbang' => (!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)) ? $status_timbang : null,
                                 'status_timbang_2' => (!empty($scaling_date_2) && !empty($scaling_time_2) && !empty($qty_scaling_2)) ? $status_timbang : null,
+                                'status_timbang_3' => (!empty($scaling_date_3) && !empty($scaling_time_3) && !empty($qty_scaling_3)) ? $status_timbang : null,
+                                'status_timbang_4' => (!empty($scaling_date_4) && !empty($scaling_time_4) && !empty($qty_scaling_4)) ? $status_timbang : null,
                                 'direction' => $direction,
+                                'scaling_date_3' => $scaling_date_3,
+                                'scaling_time_3' => $scaling_time_3,
+                                'qty_scaling_3' => $qty_scaling_3,
+                                'scaling_date_4' => $scaling_date_4,
+                                'scaling_time_4' => $scaling_time_4,
+                                'qty_scaling_4' => $qty_scaling_4,
                                 'code_bg' => $cek_rb->code_bg,
                                 'date_at' => date('Y-m-d'),
                                 'created_at' => now(),
@@ -508,7 +558,15 @@ class BarierRealTimeController extends Controller
                                 'body_sap' => $body_sap,
                                 'status_timbang' => (!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)) ? $status_timbang : null,
                                 'status_timbang_2' => (!empty($scaling_date_2) && !empty($scaling_time_2) && !empty($qty_scaling_2)) ? $status_timbang : null,
+                                'status_timbang_3' => (!empty($scaling_date_3) && !empty($scaling_time_3) && !empty($qty_scaling_3)) ? $status_timbang : null,
+                                'status_timbang_4' => (!empty($scaling_date_4) && !empty($scaling_time_4) && !empty($qty_scaling_4)) ? $status_timbang : null,
                                 'direction' => $direction,
+                                'scaling_date_3' => $scaling_date_3,
+                                'scaling_time_3' => $scaling_time_3,
+                                'qty_scaling_3' => $qty_scaling_3,
+                                'scaling_date_4' => $scaling_date_4,
+                                'scaling_time_4' => $scaling_time_4,
+                                'qty_scaling_4' => $qty_scaling_4,
                                 'code_bg' => $cek_rb->code_bg,
                                 'date_at' => date('Y-m-d'),
                                 'created_at' => now(),
@@ -598,19 +656,29 @@ class BarierRealTimeController extends Controller
                         $cek_rb->quotation_no = !empty($quotation_no) ? $quotation_no : $cek_rb->quotation_no;
                         $cek_rb->upto_plant = !empty($upto_plant) ? $upto_plant : $cek_rb->upto_plant;
 
-                        if(!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)){
+                        if (!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)) {
                             $cek_rb->status_timbang = $status_timbang;
-                        } else {
+                        } else if (!empty($scaling_date_2) && !empty($scaling_time_2) && !empty($qty_scaling_2)) {
                             $cek_rb->status_timbang_2 = $status_timbang;
+                        } else if (!empty($scaling_date_3) && !empty($scaling_time_3) && !empty($qty_scaling_3)) {
+                            $cek_rb->status_timbang_3 = $status_timbang;
+                        } else {
+                            $cek_rb->status_timbang_4 = $status_timbang;
                         }
 
                         $cek_rb->direction = !empty($direction) ? $direction : $cek_rb->direction;
+                        $cek_rb->scaling_date_3 = !empty($scaling_date_3) ? $scaling_date_3 : $cek_rb->scaling_date_3;
+                        $cek_rb->scaling_time_3 = !empty($scaling_time_3) ? $scaling_time_3 : $cek_rb->scaling_time_3;
+                        $cek_rb->qty_scaling_3 = !empty($qty_scaling_3) ? $qty_scaling_3 : $cek_rb->qty_scaling_3;
+                        $cek_rb->scaling_date_4 = !empty($scaling_date_4) ? $scaling_date_4 : $cek_rb->scaling_date_4;
+                        $cek_rb->scaling_time_4 = !empty($scaling_time_4) ? $scaling_time_4 : $cek_rb->scaling_time_4;
+                        $cek_rb->qty_scaling_4 = !empty($qty_scaling_4) ? $qty_scaling_4 : $cek_rb->qty_scaling_4;
                         $cek_rb->update();
 
                         $ts_old = TrackStatus::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->orderBy('id', 'DESC')->first();
                         if (!empty($ts_old)) {
                             $status_ts_old = $ts_old->status;
-                            
+
                             $ts_limit_2 = TrackStatus::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->orderBy('id', 'DESC')->limit('2')->select('plant', 'sequence', 'arrival_date', 'status')->get();
 
                             $ts_data_old = [
@@ -628,7 +696,7 @@ class BarierRealTimeController extends Controller
                                 ],
                             ];
 
-                            
+
                             $ts_bool = $ts_limit_2->toArray() == $ts_data_old;
                             if (!$ts_bool) {
                                 $ts_old->delete();
@@ -653,7 +721,7 @@ class BarierRealTimeController extends Controller
                                 TrackStatus::insert($ts_data);
                             } else {
                                 // CEK KONDISI BOLEH MENAMPILKAN DATA OPEN GATE TRACK STATUS 2X, JIKA TYPE SCENARIONYA SCALLING OTHERS
-                                $count_get = TrackStatus::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->where('status',  (($wb_condition == 'long' && $direction == null) || ($wb_condition == 'short' && $direction == null)) ? "WB {$wb}, open gate BG1 & BG2" : "WB {$wb}, open gate {$open_gate}")->limit('3')->orderBy('id', 'DESC')->get();
+                                $count_get = TrackStatus::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->where('status', (($wb_condition == 'long' && $direction == null) || ($wb_condition == 'short' && $direction == null)) ? "WB {$wb}, open gate BG1 & BG2" : "WB {$wb}, open gate {$open_gate}")->limit('3')->orderBy('id', 'DESC')->get();
                                 // if ($cek_rb->type_scenario == 'scaling others') {
                                 if (count($count_get) == 1) {
                                     $ts_old->delete();
@@ -707,12 +775,22 @@ class BarierRealTimeController extends Controller
                         $log->quotation_no = $quotation_no;
                         $log->upto_plant = $upto_plant;
                         $log->body_sap = $body_sap;
-                        if(!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)){
+                        if (!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)) {
                             $log->status_timbang = $status_timbang;
-                        } else {
+                        } else if (!empty($scaling_date_2) && !empty($scaling_time_2) && !empty($qty_scaling_2)) {
                             $log->status_timbang_2 = $status_timbang;
+                        } else if (!empty($scaling_date_3) && !empty($scaling_time_3) && !empty($qty_scaling_3)) {
+                            $log->status_timbang_3 = $status_timbang;
+                        } else {
+                            $log->status_timbang_4 = $status_timbang;
                         }
                         $log->direction = $direction;
+                        $log->scaling_date_3 = $scaling_date_3;
+                        $log->scaling_time_3 = $scaling_time_3;
+                        $log->qty_scaling_3 = $qty_scaling_3;
+                        $log->scaling_date_4 = $scaling_date_4;
+                        $log->scaling_time_4 = $scaling_time_4;
+                        $log->qty_scaling_4 = $qty_scaling_4;
                         $log->code_bg = $cek_rb->code_bg;
                         $log->date_at = date('Y-m-d');
                         $log->save();
@@ -808,12 +886,23 @@ class BarierRealTimeController extends Controller
                         $cek_rb->sales_order_no = !empty($sales_order_no) ? $sales_order_no : $cek_rb->sales_order_no;
                         $cek_rb->quotation_no = !empty($quotation_no) ? $quotation_no : $cek_rb->quotation_no;
                         $cek_rb->upto_plant = !empty($upto_plant) ? $upto_plant : $cek_rb->upto_plant;
-                        if(!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)){
+                        if (!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)) {
                             $cek_rb->status_timbang = $status_timbang;
-                        } else {
+                        } else if (!empty($scaling_date_2) && !empty($scaling_time_2) && !empty($qty_scaling_2)) {
                             $cek_rb->status_timbang_2 = $status_timbang;
-                        }                      
+                        } else if (!empty($scaling_date_3) && !empty($scaling_time_3) && !empty($qty_scaling_3)) {
+                            $cek_rb->status_timbang_3 = $status_timbang;
+                        } else {
+                            $cek_rb->status_timbang_4 = $status_timbang;
+                        }
+
                         $cek_rb->direction = !empty($direction) ? $direction : $cek_rb->direction;
+                        $cek_rb->scaling_date_3 = !empty($scaling_date_3) ? $scaling_date_3 : $cek_rb->scaling_date_3;
+                        $cek_rb->scaling_time_3 = !empty($scaling_time_3) ? $scaling_time_3 : $cek_rb->scaling_time_3;
+                        $cek_rb->qty_scaling_3 = !empty($qty_scaling_3) ? $qty_scaling_3 : $cek_rb->qty_scaling_3;
+                        $cek_rb->scaling_date_4 = !empty($scaling_date_4) ? $scaling_date_4 : $cek_rb->scaling_date_4;
+                        $cek_rb->scaling_time_4 = !empty($scaling_time_4) ? $scaling_time_4 : $cek_rb->scaling_time_4;
+                        $cek_rb->qty_scaling_4 = !empty($qty_scaling_4) ? $qty_scaling_4 : $cek_rb->qty_scaling_4;
                         $cek_rb->update();
 
                         $ts = new TrackStatus();
@@ -850,12 +939,22 @@ class BarierRealTimeController extends Controller
                         $log->quotation_no = $quotation_no;
                         $log->upto_plant = $upto_plant;
                         $log->body_sap = $body_sap;
-                        if(!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)){
+                        if (!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)) {
                             $log->status_timbang = $status_timbang;
-                        } else {
+                        } else if (!empty($scaling_date_2) && !empty($scaling_time_2) && !empty($qty_scaling_2)) {
                             $log->status_timbang_2 = $status_timbang;
+                        } else if (!empty($scaling_date_3) && !empty($scaling_time_3) && !empty($qty_scaling_3)) {
+                            $log->status_timbang_3 = $status_timbang;
+                        } else {
+                            $log->status_timbang_4 = $status_timbang;
                         }
                         $log->direction = $direction;
+                        $log->scaling_date_3 = $scaling_date_3;
+                        $log->scaling_time_3 = $scaling_time_3;
+                        $log->qty_scaling_3 = $qty_scaling_3;
+                        $log->scaling_date_4 = $scaling_date_4;
+                        $log->scaling_time_4 = $scaling_time_4;
+                        $log->qty_scaling_4 = $qty_scaling_4;
                         $log->code_bg = $cek_rb->code_bg;
                         $log->date_at = date('Y-m-d');
                         $log->save();
@@ -907,12 +1006,22 @@ class BarierRealTimeController extends Controller
                         $log->quotation_no = $quotation_no;
                         $log->upto_plant = $upto_plant;
                         $log->body_sap = $body_sap;
-                        if(!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)){
+                        if (!empty($scaling_date_1) && !empty($scaling_time_1) && !empty($qty_scaling_1)) {
                             $log->status_timbang = $status_timbang;
-                        } else {
+                        } else if (!empty($scaling_date_2) && !empty($scaling_time_2) && !empty($qty_scaling_2)) {
                             $log->status_timbang_2 = $status_timbang;
+                        } else if (!empty($scaling_date_3) && !empty($scaling_time_3) && !empty($qty_scaling_3)) {
+                            $log->status_timbang_3 = $status_timbang;
+                        } else {
+                            $log->status_timbang_4 = $status_timbang;
                         }
                         $log->direction = $direction;
+                        $log->scaling_date_3 = $scaling_date_3;
+                        $log->scaling_time_3 = $scaling_time_3;
+                        $log->qty_scaling_3 = $qty_scaling_3;
+                        $log->scaling_date_4 = $scaling_date_4;
+                        $log->scaling_time_4 = $scaling_time_4;
+                        $log->qty_scaling_4 = $qty_scaling_4;
                         $log->code_bg = $cek_rb->code_bg;
                         $log->date_at = date('Y-m-d');
                         $log->save();
