@@ -322,12 +322,14 @@ class FullRealController extends Controller
                     if ($bg->next_status == 'completed') {
                         $qty_scaling_1 = (float)  preg_replace("/[^0-9]/", "", $bg->qty_scaling_1);
                         $qty_scaling_2 = (float)  preg_replace("/[^0-9]/", "", $bg->qty_scaling_2);
+                        $qty_scaling_3 = (float)  preg_replace("/[^0-9]/", "", $bg->qty_scaling_3);
+                        $qty_scaling_4 = (float)  preg_replace("/[^0-9]/", "", $bg->qty_scaling_4);
 
                         if ($qty_scaling_1 >= $qty_scaling_2) {
-                            $result = $qty_scaling_1 - $qty_scaling_2;
+                            $result = ($qty_scaling_1 - $qty_scaling_2) + ($qty_scaling_3 - $qty_scaling_4);
                             $result = number_format($result, 0, ",", ".");
                         } else {
-                            $result = $qty_scaling_2 - $qty_scaling_1;
+                            $result = ($qty_scaling_2 - $qty_scaling_1) + ($qty_scaling_4 - $qty_scaling_3);
                             $result = number_format($result, 0, ",", ".");
                         }
 
