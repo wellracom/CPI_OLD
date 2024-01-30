@@ -73,8 +73,14 @@
                 <th>Inbound</th>
                 <th>Outbound</th>
                 <th>Other</th>
-                <th>Open Gate 1</th>
-                <th>Open Gate 2</th>
+                <th>WB1, Open Gate 1</th>
+                <th>WB1, Open Gate 2</th>
+                <th>WB2, Open Gate 1</th>
+                <th>WB2, Open Gate 2</th>
+                <th>WB3, Open Gate 1</th>
+                <th>WB3, Open Gate 2</th>
+                <th>WB4, Open Gate 1</th>
+                <th>WB4, Open Gate 2</th>
             </tr>
         </thead>
         <tbody>
@@ -83,38 +89,68 @@
                     $sum_in = 0;
                     $sum_out = 0;
                     $sum_oth = 0;
-                    $sum_gate_1 = 0;
-                    $sum_gate_2 = 0;
+                    $sum_gate_11 = 0;
+                    $sum_gate_12 = 0;
+                    $sum_gate_21 = 0;
+                    $sum_gate_22 = 0;
+                    $sum_gate_31 = 0;
+                    $sum_gate_32 = 0;
+                    $sum_gate_41 = 0;
+                    $sum_gate_42 = 0;
                 @endphp
                 @foreach ($report as $key => $val)
                     @php
                         $sum_in += $val['count_inbounds'];
                         $sum_out += $val['count_outbounds'];
                         $sum_oth += $val['count_others'];
-                        $sum_gate_1 += $val['count_gate_1'];
-                        $sum_gate_2 += $val['count_gate_2'];
+                        $sum_gate_11 += $val['count_gate_1_1'];
+                        $sum_gate_12 += $val['count_gate_1_2'];
+                        $sum_gate_21 += $val['count_gate_2_1'];
+                        $sum_gate_22 += $val['count_gate_2_2'];
+                        $sum_gate_31 += $val['count_gate_3_1'];
+                        $sum_gate_32 += $val['count_gate_3_2'];
+                        $sum_gate_41 += $val['count_gate_4_1'];
+                        $sum_gate_42 += $val['count_gate_4_2'];
                     @endphp
                     <tr>
                         <td>{{ $key + 1 }}</td>
                         <td>{{ $val['arrival_date'] }}</td>
-                        <td class="text-right">{{ number_format($val['count_inbounds'], 0, ',', '.') }}
+                        <td class="text-end">{{ number_format($val['count_inbounds'], 0, ',', '.') }}
                         </td>
-                        <td class="text-right">{{ number_format($val['count_outbounds'], 0, ',', '.') }}
+                        <td class="text-end">{{ number_format($val['count_outbounds'], 0, ',', '.') }}
                         </td>
-                        <td class="text-right">{{ number_format($val['count_others'], 0, ',', '.') }}</td>
-                        <td class="text-right">{{ number_format($val['count_gate_1'], 0, ',', '.') }}
+                        <td class="text-end">{{ number_format($val['count_others'], 0, ',', '.') }}</td>
+                        <td class="text-end">{{ number_format($val['count_gate_1_1'], 0, ',', '.') }}
                         </td>
-                        <td class="text-right">{{ number_format($val['count_gate_2'], 0, ',', '.') }}
+                        <td class="text-end">{{ number_format($val['count_gate_1_2'], 0, ',', '.') }}
+                        </td>
+                        <td class="text-end">{{ number_format($val['count_gate_2_1'], 0, ',', '.') }}
+                        </td>
+                        <td class="text-end">{{ number_format($val['count_gate_2_2'], 0, ',', '.') }}
+                        </td>
+                        <td class="text-end">{{ number_format($val['count_gate_3_1'], 0, ',', '.') }}
+                        </td>
+                        <td class="text-end">{{ number_format($val['count_gate_3_2'], 0, ',', '.') }}
+                        </td>
+                        <td class="text-end">{{ number_format($val['count_gate_4_1'], 0, ',', '.') }}
+                        </td>
+                        <td class="text-end">{{ number_format($val['count_gate_4_2'], 0, ',', '.') }}
                         </td>
                     </tr>
                 @endforeach
                 <tr>
                     <td colspan="2" class="text-center"><strong>Total</strong></td>
-                    <td class="text-right">{{ number_format($sum_in, 0, ',', '.') }}</td>
-                    <td class="text-right">{{ number_format($sum_out, 0, ',', '.') }}</td>
-                    <td class="text-right">{{ number_format($sum_oth, 0, ',', '.') }}</td>
-                    <td class="text-right">{{ number_format($sum_gate_1, 0, ',', '.') }}</td>
-                    <td class="text-right">{{ number_format($sum_gate_2, 0, ',', '.') }}</td>
+                    <td class="text-end">{{ number_format($sum_in, 0, ',', '.') }}</td>
+                    <td class="text-end">{{ number_format($sum_out, 0, ',', '.') }}</td>
+                    <td class="text-end">{{ number_format($sum_oth, 0, ',', '.') }}</td>
+                    <td class="text-end">{{ number_format($sum_gate_11, 0, ',', '.') }}</td>
+                    <td class="text-end">{{ number_format($sum_gate_12, 0, ',', '.') }}</td>
+                    <td class="text-end">{{ number_format($sum_gate_21, 0, ',', '.') }}</td>
+                    <td class="text-end">{{ number_format($sum_gate_22, 0, ',', '.') }}</td>
+                    <td class="text-end">{{ number_format($sum_gate_31, 0, ',', '.') }}</td>
+                    <td class="text-end">{{ number_format($sum_gate_32, 0, ',', '.') }}</td>
+                    <td class="text-end">{{ number_format($sum_gate_41, 0, ',', '.') }}</td>
+                    <td class="text-end">{{ number_format($sum_gate_42, 0, ',', '.') }}</td>
                 </tr>
             @else
                 <tr>
