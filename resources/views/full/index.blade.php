@@ -39,7 +39,7 @@
                                     <div class="form-group">
                                         <label>Title</label>
                                         <input type="text" readonly class="form-control text-center text-cc bg_val"
-                                            value="Jembatan Timbang 1">
+                                            value="Jembatan Timbang {{ auth()->user()->default_wb === 'WB1' ? 1 : (auth()->user()->default_wb === 'WB2' ? 2 : (auth()->user()->default_wb === 'WB3' ? 3 : 4)) }}">
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -47,10 +47,14 @@
                                         <label for="">Search Jembatan Timbang</label>
                                         <div class="col-md-12">
                                             <select name="select_bg" class="form-select select-bg">
-                                                <option value="WB1">Jembatan Timbang 1</option>
-                                                <option value="WB2">Jembatan Timbang 2</option>
-                                                <option value="WB3">Jembatan Timbang 3</option>
-                                                <option value="WB4">Jembatan Timbang 4</option>
+                                                <option value="WB1" @selected(auth()->user()->default_wb === 'WB1' ? true : false)>Jembatan Timbang 1
+                                                </option>
+                                                <option value="WB2" @selected(auth()->user()->default_wb === 'WB2' ? true : false)>Jembatan Timbang 2
+                                                </option>
+                                                <option value="WB3" @selected(auth()->user()->default_wb === 'WB3' ? true : false)>Jembatan Timbang 3
+                                                </option>
+                                                <option value="WB4" @selected(auth()->user()->default_wb === 'WB4' ? true : false)>Jembatan Timbang 4
+                                                </option>
                                             </select>
                                         </div>
                                     </div>
@@ -60,20 +64,28 @@
                                 <div class="col-lg-3 col-sm-12 row-btn-right">
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                        data-open_gate="BG2" data-wb="1">Open Gate 2</a>
+                                        data-open_gate="BG2"
+                                        data-wb="{{ ((auth()->user()->default_wb === 'WB1' ? 1 : auth()->user()->default_wb === 'WB2') ? 2 : auth()->user()->default_wb === 'WB3') ? 3 : 4 }}">Open
+                                        Gate 2</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                        data-close_gate="BG2" data-wb="1">Close Gate 2</a>
+                                        data-close_gate="BG2"
+                                        data-wb="{{ ((auth()->user()->default_wb === 'WB1' ? 1 : auth()->user()->default_wb === 'WB2') ? 2 : auth()->user()->default_wb === 'WB3') ? 3 : 4 }}">Close
+                                        Gate 2</a>
                                 </div>
                                 <div class="col-lg-6 col-sm-12 d-flex justify-content-center p-0 m-0" id="bg-svg">
                                 </div>
                                 <div class="col-lg-3 col-sm-12 row-btn-left">
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                        data-open_gate="BG1" data-wb="1">Open Gate 1</a>
+                                        data-open_gate="BG1"
+                                        data-wb="{{ ((auth()->user()->default_wb === 'WB1' ? 1 : auth()->user()->default_wb === 'WB2') ? 2 : auth()->user()->default_wb === 'WB3') ? 3 : 4 }}">Open
+                                        Gate 1</a>
                                     <a href="javascript:void(0)"
                                         class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                        data-close_gate="BG1" data-wb="1">Close Gate 1</a>
+                                        data-close_gate="BG1"
+                                        data-wb="{{ ((auth()->user()->default_wb === 'WB1' ? 1 : auth()->user()->default_wb === 'WB2') ? 2 : auth()->user()->default_wb === 'WB3') ? 3 : 4 }}">Close
+                                        Gate 1</a>
                                 </div>
                             </div>
 
@@ -785,7 +797,17 @@
                     }
                 });
 
-                wsBarrierGate("WB1");
+                let userDefaultWb = "{{ auth()->user()->default_wb }}";
+
+                if (userDefaultWb === 'WB1') {
+                    wsBarrierGate("WB1");
+                } else if (userDefaultWb === 'WB2') {
+                    wsBarrierGate("WB2");
+                } else if (userDefaultWb === 'WB3') {
+                    wsBarrierGate("WB3");
+                } else {
+                    wsBarrierGate("WB4");
+                }
 
                 wsRealTime();
 

@@ -39,7 +39,7 @@
                                     <div class="form-group">
                                         <label>Title</label>
                                         <input type="text" readonly class="form-control text-center text-cc bg_val"
-                                            value="Jembatan Timbang 1">
+                                            value="Jembatan Timbang {{ auth()->user()->default_wb === 'WB1' ? 1 : (auth()->user()->default_wb === 'WB2' ? 2 : (auth()->user()->default_wb === 'WB3' ? 3 : 4)) }}">
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -47,10 +47,14 @@
                                         <label for="">Search Jembatan Timbang</label>
                                         <div class="col-md-12">
                                             <select name="select_bg" class="form-select select-bg">
-                                                <option value="WB1">Jembatan Timbang 1</option>
-                                                <option value="WB2">Jembatan Timbang 2</option>
-                                                <option value="WB3">Jembatan Timbang 3</option>
-                                                <option value="WB4">Jembatan Timbang 4</option>
+                                                <option value="WB1" @selected(auth()->user()->default_wb === 'WB1' ? true : false)>Jembatan Timbang 1
+                                                </option>
+                                                <option value="WB2" @selected(auth()->user()->default_wb === 'WB2' ? true : false)>Jembatan Timbang 2
+                                                </option>
+                                                <option value="WB3" @selected(auth()->user()->default_wb === 'WB3' ? true : false)>Jembatan Timbang 3
+                                                </option>
+                                                <option value="WB4" @selected(auth()->user()->default_wb === 'WB4' ? true : false)>Jembatan Timbang 4
+                                                </option>
                                             </select>
                                         </div>
                                     </div>
@@ -785,7 +789,17 @@
                     }
                 });
 
-                wsBarrierGate("WB1");
+                let userDefaultWb = "{{ auth()->user()->default_wb }}";
+
+                if (userDefaultWb === 'WB1') {
+                    wsBarrierGate("WB1");
+                } else if (userDefaultWb === 'WB2') {
+                    wsBarrierGate("WB2");
+                } else if (userDefaultWb === 'WB3') {
+                    wsBarrierGate("WB3");
+                } else {
+                    wsBarrierGate("WB4");
+                }
 
                 wsRealTime();
 
@@ -1001,6 +1015,22 @@
                     e.preventDefault();
                     let val = $(this).val();
                     val_bg = val;
+
+                    let id_user = "{{ auth()->user()->id }}";
+                    let url_user_wb = '{{ route('users.update', ':id') }}';
+                    url_user_wb = url_user_wb.replace(':id', `${id_user}`);
+
+                    $.ajax({
+                        type: "put",
+                        url: url_user_wb,
+                        data: {
+                            default_wb: val
+                        },
+                        dataType: "json",
+                        success: function(res) {
+                            console.log(res.message);
+                        }
+                    });
 
                     $(".row-btn-left").html("");
                     $(".row-btn-right").html("");
