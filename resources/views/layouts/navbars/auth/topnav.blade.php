@@ -5,7 +5,28 @@
     <div class="container-fluid py-1 px-1">
         <div class="d-flex justify-content-start">
             <img src="{{ asset('img/icon-cp.png') }}" width="50" alt="Logo" class="img img-thumbnail">
-            <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk</span>
+            @if (env('APP_NAME') == 'BARRIER_GATE_KRIAN_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_KRIAN_DEVELOPMENT')
+                <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk - Krian</span>
+            @elseif (env('APP_NAME') == 'BARRIER_GATE_BALAJARA_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_BALAJARA_DEVELOPMENT')
+                <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk -
+                    Balaraja</span>
+            @elseif (env('APP_NAME') == 'BARRIER_GATE_PREMIX_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_PREMIX_DEVELOPMENT')
+                <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk - Premix</span>
+            @elseif (env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_DEVELOPMENT')
+                <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk -
+                    Sepanjang</span>
+            @elseif (env('APP_NAME') == 'BARRIER_GATE_CIREBON_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_CIREBON_DEVELOPMENT')
+                <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk - Cirebon</span>
+            @elseif (env('APP_NAME') == 'BARRIER_GATE_SEMARANG_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_SEMARANG_DEVELOPMENT')
+                <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk -
+                    Semarang</span>
+            @elseif (env('APP_NAME') == 'BARRIER_GATE_MEDAN_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_MEDAN_DEVELOPMENT')
+                <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk - Medan</span>
+            @elseif (env('APP_NAME') == 'BARRIER_GATE_PADANG_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_PADANG_DEVELOPMENT')
+                <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk - Padang</span>
+            @else
+                <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk</span>
+            @endif
         </div>
         <nav aria-label="breadcrumb">
             <h5 class="font-weight-bolder text-white position-absolute start-50 translate-middle">
