@@ -60,26 +60,92 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row align-items-center">
-                                <div class="col-lg-3 col-sm-12 row-btn-right">
-                                    <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                        data-open_gate="BG2" data-wb="1">Open Gate 2</a>
-                                    <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                        data-close_gate="BG2" data-wb="1">Close Gate 2</a>
+                            @if (auth()->user()->default_wb === 'WB1')
+                                <div class="row align-items-center">
+                                    <div class="col-lg-3 col-sm-12 row-btn-right">
+                                        <a href="javascript:void(0)"
+                                            class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
+                                            data-open_gate="BG2" data-wb="1">Open Gate 2</a>
+                                        <a href="javascript:void(0)"
+                                            class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
+                                            data-close_gate="BG2" data-wb="1">Close Gate 2</a>
+                                    </div>
+                                    <div class="col-lg-6 col-sm-12 d-flex justify-content-center p-0 m-0" id="bg-svg">
+                                    </div>
+                                    <div class="col-lg-3 col-sm-12 row-btn-left">
+                                        <a href="javascript:void(0)"
+                                            class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
+                                            data-open_gate="BG1" data-wb="1">Open Gate 1</a>
+                                        <a href="javascript:void(0)"
+                                            class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
+                                            data-close_gate="BG1" data-wb="1">Close Gate 1</a>
+                                    </div>
                                 </div>
-                                <div class="col-lg-6 col-sm-12 d-flex justify-content-center p-0 m-0" id="bg-svg">
+                            @elseif (auth()->user()->default_wb === 'WB2')
+                                <div class="row align-items-center">
+                                    <div class="col-lg-3 col-sm-12 row-btn-right">
+                                        <a href="javascript:void(0)"
+                                            class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
+                                            data-open_gate="BG1" data-wb="2">Open Gate 1</a>
+                                        <a href="javascript:void(0)"
+                                            class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
+                                            data-close_gate="BG1" data-wb="2">Close Gate 1</a>
+                                    </div>
+                                    <div class="col-lg-6 col-sm-12 d-flex justify-content-center p-0 m-0" id="bg-svg">
+                                    </div>
+                                    <div class="col-lg-3 col-sm-12 row-btn-left">
+                                        <a href="javascript:void(0)"
+                                            class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
+                                            data-open_gate="BG2" data-wb="2">Open Gate 2</a>
+                                        <a href="javascript:void(0)"
+                                            class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
+                                            data-close_gate="BG2" data-wb="2">Close Gate 2</a>
+                                    </div>
                                 </div>
-                                <div class="col-lg-3 col-sm-12 row-btn-left">
-                                    <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                        data-open_gate="BG1" data-wb="1">Open Gate 1</a>
-                                    <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                        data-close_gate="BG1" data-wb="1">Close Gate 1</a>
+                            @elseif (auth()->user()->default_wb === 'WB3')
+                                <div class="row align-items-center">
+                                    <div class="col-lg-3 col-sm-12 row-btn-right">
+                                        <a href="javascript:void(0)"
+                                            class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
+                                            data-open_gate="BG1" data-wb="3">Open Gate 1</a>
+                                        <a href="javascript:void(0)"
+                                            class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
+                                            data-close_gate="BG1" data-wb="3">Close Gate 1</a>
+                                    </div>
+                                    <div class="col-lg-6 col-sm-12 d-flex justify-content-center p-0 m-0" id="bg-svg">
+                                    </div>
+                                    <div class="col-lg-3 col-sm-12 row-btn-left">
+                                        <a href="javascript:void(0)"
+                                            class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
+                                            data-open_gate="BG2" data-wb="3">Open Gate 2</a>
+                                        <a href="javascript:void(0)"
+                                            class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
+                                            data-close_gate="BG2" data-wb="3">Close Gate 2</a>
+                                    </div>
                                 </div>
-                            </div>
+                            @elseif (auth()->user()->default_wb === 'WB4')
+                                <div class="row align-items-center">
+                                    <div class="col-lg-3 col-sm-12 row-btn-right">
+                                        <a href="javascript:void(0)"
+                                            class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
+                                            data-open_gate="BG2" data-wb="4">Open Gate 2</a>
+                                        <a href="javascript:void(0)"
+                                            class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
+                                            data-close_gate="BG2" data-wb="4">Close Gate 2</a>
+                                    </div>
+                                    <div class="col-lg-6 col-sm-12 d-flex justify-content-center p-0 m-0" id="bg-svg">
+                                    </div>
+                                    <div class="col-lg-3 col-sm-12 row-btn-left">
+                                        <a href="javascript:void(0)"
+                                            class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
+                                            data-open_gate="BG1" data-wb="4">Open Gate 1</a>
+                                        <a href="javascript:void(0)"
+                                            class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
+                                            data-close_gate="BG1" data-wb="4">Close Gate 1</a>
+                                    </div>
+                                </div>
+                            @endif
+
 
                             <div class="row">
                                 <div class="col-md-3">
