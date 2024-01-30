@@ -76,17 +76,15 @@ class UserController extends Controller
         try {
             if ($request->password) {
                 $validate = [
-                    'fullname'     => 'required',
-                    'username'       => 'required|min:3|unique:users,username,' . $id,
-                    'email'     => 'required|email|unique:users,email,' . $id,
-                    'password'     => 'required|min:5',
-                    'confirm_password'     => 'required|same:password',
+                    'username'       => 'min:3|unique:users,username,' . $id,
+                    'email'     => 'email|unique:users,email,' . $id,
+                    'password'     => 'min:5',
+                    'confirm_password'     => 'same:password',
                 ];
             } else {
                 $validate = [
-                    'fullname'     => 'required',
-                    'username'       => 'required|min:3|unique:users,username,' . $id,
-                    'email'     => 'required|email|unique:users,email,' . $id,
+                    'username'       => 'min:3|unique:users,username,' . $id,
+                    'email'     => 'email|unique:users,email,' . $id,
                 ];
             }
 
@@ -100,11 +98,12 @@ class UserController extends Controller
             }
 
             $us = User::find($id);
-            $us->fullname = $request->fullname;
-            $us->username = $request->username;
-            $us->email = $request->email;
-            $us->password = $request->password;
-            $us->role = $request->role;
+            $us->fullname = !empty($request->fullname) ? $request->fullname : $us->fullname;
+            $us->username = !empty($request->username) ? $request->username : $us->username;
+            $us->email = !empty($request->email) ? $request->email : $us->email;
+            $us->password = !empty($request->password) ? $request->password : $us->password;
+            $us->role = !empty($request->role) ? $request->role : $us->role;
+            $us->default_wb = !empty($request->default_wb) ? $request->default_wb : $us->default_wb;
             $us->update();
 
             return response()->json([

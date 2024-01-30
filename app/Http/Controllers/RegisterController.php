@@ -40,6 +40,7 @@ class RegisterController extends Controller
             $us->email = $request->email;
             $us->password = $request->password;
             $us->role = $request->role;
+            $us->default_wb = $request->default_wb;
             $us->save();
 
             return response()->json([

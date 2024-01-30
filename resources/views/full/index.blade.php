@@ -16,7 +16,7 @@
                             <div class="row">
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label>Date & Time</label>
+                                        <label>Date & Time </label>
                                         <!--digital clock start-->
                                         <div class="datetime">
                                             <div class="date">
@@ -1001,6 +1001,22 @@
                     e.preventDefault();
                     let val = $(this).val();
                     val_bg = val;
+
+                    let id_user = "{{ auth()->user()->id }}";
+                    let url_user_wb = '{{ route('users.update', ':id') }}';
+                    url_user_wb = url_user_wb.replace(':id', `${id_user}`);
+
+                    $.ajax({
+                        type: "put",
+                        url: url_user_wb,
+                        data: {
+                            default_wb: val
+                        },
+                        dataType: "json",
+                        success: function(res) {
+                            console.log(res.message);
+                        }
+                    });
 
                     $(".row-btn-left").html("");
                     $(".row-btn-right").html("");

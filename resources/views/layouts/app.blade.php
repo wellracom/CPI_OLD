@@ -124,10 +124,21 @@
                                             id="email">
                                     </div>
                                 </div>
+                                <div class="row mb-3">
+                                    <label for="default_wb" class="col-sm-3 ">Default Jembatan Timbang</label>
+                                    <div class="col-sm-8">
+                                        <select name="default_wb" id="default_wb" class="form-control">
+                                            <option value="WB1">Jembatan Timbang 1</option>
+                                            <option value="WB2">Jembatan Timbang 2</option>
+                                            <option value="WB3">Jembatan Timbang 3</option>
+                                            <option value="WB4">Jembatan Timbang 4</option>
+                                        </select>
+                                    </div>
+                                </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="row mb-3">
-                                    <label for="password" class="col-sm-3 ">Role <span
+                                    <label for="role" class="col-sm-3 ">Role <span
                                             style="color: red;">*</span></label>
                                     <div class="col-sm-8">
                                         <select name="role" id="role" class="form-control">
@@ -217,7 +228,6 @@
                 window.location.reload(true);
             }, timeout);
         }
-
 
         $(function() {
             $.ajaxSetup({

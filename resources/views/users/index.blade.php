@@ -26,6 +26,7 @@
                                         <th class="select-filter">Username</th>
                                         <th class="select-filter">Email</th>
                                         <th class="select-filter">Role</th>
+                                        <th class="select-filter">Default Jembatan Timbang</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -72,6 +73,7 @@
                         $("#modal-form input[name=username]").val(res.username);
                         $("#modal-form input[name=email]").val(res.email);
                         $("#modal-form select[name=role]").val(res.role).change();
+                        $("#modal-form select[name=default_wb]").val(res.default_wb).change();
                     }
                 });
 
@@ -163,6 +165,9 @@
                     },
                     {
                         data: 'role',
+                    },
+                    {
+                        data: 'default_wb',
                     },
 
                 ],
