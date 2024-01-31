@@ -26,6 +26,9 @@
         @elseif (env('APP_NAME') == 'BARRIER_GATE_LAMPUNGSILO_PRODUCTION' ||
                 env('APP_NAME') == 'BARRIER_GATE_LAMPUNGSILO_DEVELOPMENT')
             Barrier Gate - Lampung Silo
+        @elseif (env('APP_NAME') == 'BARRIER_GATE_LAMPUNGFEDMIL_PRODUCTION' ||
+                env('APP_NAME') == 'BARRIER_GATE_LAMPUNGFEDMIL_DEVELOPMENT')
+            Barrier Gate - Lampung Fedmil
         @else
             Barrier Gate
         @endif

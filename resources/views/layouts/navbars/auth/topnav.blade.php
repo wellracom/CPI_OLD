@@ -28,6 +28,10 @@
                     env('APP_NAME') == 'BARRIER_GATE_LAMPUNGSILO_DEVELOPMENT')
                 <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk - Lampung
                     Silo</span>
+            @elseif (env('APP_NAME') == 'BARRIER_GATE_LAMPUNGFEDMIL_PRODUCTION' ||
+                    env('APP_NAME') == 'BARRIER_GATE_LAMPUNGFEDMIL_DEVELOPMENT')
+                <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk - Lampung
+                    Fedmil</span>
             @else
                 <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk</span>
             @endif
