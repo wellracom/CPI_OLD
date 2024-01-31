@@ -101,7 +101,9 @@ class UserController extends Controller
             $us->fullname = !empty($request->fullname) ? $request->fullname : $us->fullname;
             $us->username = !empty($request->username) ? $request->username : $us->username;
             $us->email = !empty($request->email) ? $request->email : $us->email;
-            $us->password = !empty($request->password) ? $request->password : $us->password;
+            if ($request->password) {
+                $us->password = $request->password;
+            }
             $us->role = !empty($request->role) ? $request->role : $us->role;
             $us->default_wb = !empty($request->default_wb) ? $request->default_wb : $us->default_wb;
             $us->update();
