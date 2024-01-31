@@ -24,6 +24,10 @@
                 <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk - Medan</span>
             @elseif (env('APP_NAME') == 'BARRIER_GATE_PADANG_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_PADANG_DEVELOPMENT')
                 <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk - Padang</span>
+            @elseif (env('APP_NAME') == 'BARRIER_GATE_LAMPUNGSILO_PRODUCTION' ||
+                    env('APP_NAME') == 'BARRIER_GATE_LAMPUNGSILO_DEVELOPMENT')
+                <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk - Lampung
+                    Silo</span>
             @else
                 <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk</span>
             @endif
