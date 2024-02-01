@@ -121,7 +121,7 @@
                                     </tr>
                                 @else
                                     <tr>
-                                        <td colspan="7" class="text-center">Data Not Found</td>
+                                        <td colspan="13" class="text-center">Data Not Found</td>
                                     </tr>
                                 @endif
                             </tbody>
