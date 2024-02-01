@@ -1132,12 +1132,12 @@
                                         `);
                         $(".row-btn-right").html(`
                         @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
-                        <a href="javascript:void(0)"
-                            class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                            data-open_gate="BG2" data-wb="1">Open Gate 2</a>
-                        <a href="javascript:void(0)"
-                            class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                            data-close_gate="BG2" data-wb="1">Close Gate 2</a>
+                                <a href="javascript:void(0)"
+                                    class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
+                                    data-open_gate="BG2" data-wb="1">Open Gate 2</a>
+                                <a href="javascript:void(0)"
+                                    class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
+                                    data-close_gate="BG2" data-wb="1">Close Gate 2</a>
                                       
                         @endif 
                                         `);
@@ -1146,25 +1146,23 @@
                         $(".bg_val").val("Jembatan Timbang 2");
                         $("#bg-svg").html("");
                         $(".row-btn-right").html(`
-                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
-                                      
-                        <a href="javascript:void(0)"
-                            class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                            data-open_gate="BG1" data-wb="2">Open Gate 1</a>
-                        <a href="javascript:void(0)"
-                            class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                            data-close_gate="BG1" data-wb="2">Close Gate 1</a>
+                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')        
+                            <a href="javascript:void(0)"
+                                class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
+                                data-open_gate="BG1" data-wb="2">Open Gate 1</a>
+                            <a href="javascript:void(0)"
+                                class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
+                                data-close_gate="BG1" data-wb="2">Close Gate 1</a>
                         @endif 
                                         `);
                         $(".row-btn-left").html(` 
-                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
-                                      
-                        <a href="javascript:void(0)"
-                            class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                            data-open_gate="BG2" data-wb="2">Open Gate 2</a>
-                        <a href="javascript:void(0)"
-                            class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                            data-close_gate="BG2" data-wb="2">Close Gate 2</a>
+                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')            
+                            <a href="javascript:void(0)"
+                                class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
+                                data-open_gate="BG2" data-wb="2">Open Gate 2</a>
+                            <a href="javascript:void(0)"
+                                class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
+                                data-close_gate="BG2" data-wb="2">Close Gate 2</a>
                         @endif
                                         `);
                         wsBarrierGate("WB2");
@@ -1172,46 +1170,47 @@
                         $(".bg_val").val("Jembatan Timbang 3");
                         $("#bg-svg").html("");
                         $(".row-btn-right").html(`
-                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
-                                      
-                        <a href="javascript:void(0)"
-                            class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                            data-open_gate="BG1" data-wb="3">Open Gate 1</a>
-                        <a href="javascript:void(0)"
-                            class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                            data-close_gate="BG1" data-wb="3">Close Gate 1</a>
+                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')                                    
+                            <a href="javascript:void(0)"
+                                class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
+                                data-open_gate="BG1" data-wb="3">Open Gate 1</a>
+                            <a href="javascript:void(0)"
+                                class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
+                                data-close_gate="BG1" data-wb="3">Close Gate 1</a>
                         @endif 
                                         `);
-                        $(".row-btn-left").html(` <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                        data-open_gate="BG2" data-wb="3">Open Gate 2</a>
-                                    <a href="javascript:void(0)"
-                                        class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                        data-close_gate="BG2" data-wb="3">Close Gate 2</a>`);
+                        $(".row-btn-left").html(` 
+                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')  
+                            <a href="javascript:void(0)"
+                                class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
+                                data-open_gate="BG2" data-wb="3">Open Gate 2</a>
+                            <a href="javascript:void(0)"
+                                class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
+                                data-close_gate="BG2" data-wb="3">Close Gate 2</a>
+                        @endif 
+                                         `);
                         wsBarrierGate("WB3");
                     } else if (val == "WB4") {
                         $(".bg_val").val("Jembatan Timbang 4");
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` 
-                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
-                                      
-                        <a href="javascript:void(0)"
-                            class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                            data-open_gate="BG1" data-wb="4">Open Gate 1</a>
-                        <a href="javascript:void(0)"
-                            class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                            data-close_gate="BG1" data-wb="4">Close Gate 1</a>
+                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')        
+                            <a href="javascript:void(0)"
+                                class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
+                                data-open_gate="BG1" data-wb="4">Open Gate 1</a>
+                            <a href="javascript:void(0)"
+                                class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
+                                data-close_gate="BG1" data-wb="4">Close Gate 1</a>
                         @endif
                                         `);
                         $(".row-btn-right").html(` 
-                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
-                                      
-                        <a href="javascript:void(0)"
-                            class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                            data-open_gate="BG2" data-wb="4">Open Gate 2</a>
-                        <a href="javascript:void(0)"
-                            class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                            data-close_gate="BG2" data-wb="4">Close Gate 2</a>
+                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')                                     
+                            <a href="javascript:void(0)"
+                                class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
+                                data-open_gate="BG2" data-wb="4">Open Gate 2</a>
+                            <a href="javascript:void(0)"
+                                class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
+                                data-close_gate="BG2" data-wb="4">Close Gate 2</a>
                         @endif
                                         `);
                         wsBarrierGate("WB4");
@@ -1219,25 +1218,23 @@
                         $(".bg_val").val("Jembatan Timbang 5");
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` 
-                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
-                                      
-                        <a href="javascript:void(0)"
-                            class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                            data-open_gate="BG1" data-wb="5">Open Gate 1</a>
-                        <a href="javascript:void(0)"
-                            class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                            data-close_gate="BG1" data-wb="5">Close Gate 1</a>
+                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')                                
+                            <a href="javascript:void(0)"
+                                class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
+                                data-open_gate="BG1" data-wb="5">Open Gate 1</a>
+                            <a href="javascript:void(0)"
+                                class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
+                                data-close_gate="BG1" data-wb="5">Close Gate 1</a>
                         @endif
                                         `);
                         $(".row-btn-right").html(` 
-                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
-                                      
-                        <a href="javascript:void(0)"
-                            class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                            data-open_gate="BG2" data-wb="5">Open Gate 2</a>
-                        <a href="javascript:void(0)"
-                            class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                            data-close_gate="BG2" data-wb="5">Close Gate 2</a>
+                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')                              
+                            <a href="javascript:void(0)"
+                                class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
+                                data-open_gate="BG2" data-wb="5">Open Gate 2</a>
+                            <a href="javascript:void(0)"
+                                class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
+                                data-close_gate="BG2" data-wb="5">Close Gate 2</a>
                         @endif
                                         `);
                         wsBarrierGate("WB5");
