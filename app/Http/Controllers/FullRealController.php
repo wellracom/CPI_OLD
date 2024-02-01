@@ -16,8 +16,9 @@ class FullRealController extends Controller
         if ($request->ajax()) {
             $type_scenario = $request->type_scenario;
             $next_status = $request->next_status;
+            $plat_nomor = $request->plat_nomor;
 
-            if (!empty($type_scenario) && !empty($next_status)) {
+            if (!empty($type_scenario) && !empty($next_status) && !empty($plat_nomor)) {
                 $bg = RealBarier::with('track')
                     ->where('type_scenario', $type_scenario)
                     ->where('next_status', $next_status)
@@ -57,6 +58,24 @@ class FullRealController extends Controller
             } else if (!empty($next_status)) {
                 $bg = RealBarier::with('track')
                     ->where('next_status', $next_status)
+                    ->where(function ($query) {
+                        $query->whereBetween('created_at', [now()->subDays(7)->startOfDay(), now()->endOfDay()]);
+                        $query->whereNot(function ($query) {
+                            $query->where('next_status', 'completed')
+                                ->orWhere('next_status', 'reject all by qc');
+                        });
+                    })->orWhere(function ($query) {
+                        $query->whereBetween('created_at', [now()->startOfDay(), now()->endOfDay()]);
+                        $query->where(function ($query) {
+                            $query->where('next_status', 'completed')
+                                ->orWhere('next_status', 'reject all by qc');
+                        });
+                    })
+                    ->orderByRaw("CASE WHEN next_status = 'completed' THEN 1  END ASC")
+                    ->select('*');
+            } else if (!empty($plat_nomor)) {
+                $bg = RealBarier::with('track')
+                    ->where('truck_no', 'like', "%$plat_nomor%")
                     ->where(function ($query) {
                         $query->whereBetween('created_at', [now()->subDays(7)->startOfDay(), now()->endOfDay()]);
                         $query->whereNot(function ($query) {

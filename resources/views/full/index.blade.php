@@ -179,6 +179,13 @@
                                         </select>
                                     </div>
                                 </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for=""></label>
+                                        <input type="text" placeholder="Search By Plat Nomor" class="form-nopol"
+                                            name="plat_nomor">
+                                    </div>
+                                </div>
 
                             </div>
                         </div>
@@ -1263,6 +1270,7 @@
                 let interval = null;
                 let type_scenario = "";
                 let next_status = "";
+                let plat_nomor = "";
 
                 $(document).on("click", ".btn-plat", function(e) {
                     e.preventDefault();
@@ -1389,13 +1397,24 @@
                     });
                 });
 
+                $(document).on("keyup", "input[name=plat_nomor]", function(e) {
+                    let val = $(this).val();
+                    plat_nomor = val;
+                    let url_ts = '{{ route('full_page', ':id') }}';
+                    url_ts = url_ts.replace(':id',
+                        `?type_scenario=${type_scenario}&next_status=${next_status}&plat_nomor=${plat_nomor}`
+                        );
+                    $('.my-table').DataTable().ajax.url(url_ts).load();
+                });
+
                 $('.ts-bg').change(function(e) {
                     e.preventDefault();
                     let val = $(this).val();
                     type_scenario = val;
                     let url_ts = '{{ route('full_page', ':id') }}';
                     url_ts = url_ts.replace(':id',
-                        `?type_scenario=${type_scenario}&next_status=${next_status}`);
+                        `?type_scenario=${type_scenario}&next_status=${next_status}&plat_nomor=${plat_nomor}`
+                        );
                     $('.my-table').DataTable().ajax.url(url_ts).load();
                 });
 
@@ -1428,7 +1447,8 @@
                     next_status = val;
                     let url_ts = '{{ route('full_page', ':id') }}';
                     url_ts = url_ts.replace(':id',
-                        `?type_scenario=${type_scenario}&next_status=${next_status}`);
+                        `?type_scenario=${type_scenario}&next_status=${next_status}&plat_nomor=${plat_nomor}`
+                        );
                     $('.my-table').DataTable().ajax.url(url_ts).load();
                 });
 
