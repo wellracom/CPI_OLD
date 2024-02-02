@@ -53,8 +53,6 @@
                                                 </option>
                                                 <option value="WB3" @selected(auth()->user()->default_wb === 'WB3' ? true : false)>Jembatan Timbang 3
                                                 </option>
-                                                <option value="WB4" @selected(auth()->user()->default_wb === 'WB4' ? true : false)>Jembatan Timbang 4
-                                                </option>
                                             </select>
                                         </div>
                                     </div>
