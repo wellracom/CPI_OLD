@@ -29,6 +29,8 @@
         @elseif (env('APP_NAME') == 'BARRIER_GATE_LAMPUNGFEDMIL_PRODUCTION' ||
                 env('APP_NAME') == 'BARRIER_GATE_LAMPUNGFEDMIL_DEVELOPMENT')
             Barrier Gate - Lampung Fedmil
+        @elseif (env('APP_NAME') == 'BARRIER_GATE_DEMAK_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_DEMAK_DEVELOPMENT')
+            Barrier Gate - Demak
         @else
             Barrier Gate
         @endif
@@ -197,6 +199,7 @@
     <script src="{{ asset('assets/js/knockout-min.js') }}"></script>
     <script src="{{ asset('assets/date-range/daterangepicker.js') }}"></script>
     {{-- E-charts --}}
+    <script src="{{ asset('assets/echarts/dist/echarts-en.min.js') }}"></script>
     <script src="{{ asset('assets/js/select2.min.js') }}"></script>
     <script src="{{ asset('assets/scadavis/synopticapi.js') }}"></script>
 
@@ -306,6 +309,33 @@
                 placeholder: 'Search...',
                 width: "100%",
                 allowClear: true,
+            });
+
+            $("input[name=date_start]").daterangepicker({
+                forceUpdate: false,
+                single: true,
+                timeZone: 'Asia/Jakarta',
+                startDate: moment().subtract(1, 'days'),
+                periods: ['day', 'week', 'month', 'year'],
+                // standalone: true,
+                callback: function(start, period) {
+
+                    var title = start.format('YYYY-MM-DD');
+                    $(this).val(title)
+                }
+            });
+            $("input[name=date_end]").daterangepicker({
+                forceUpdate: false,
+                single: true,
+                timeZone: 'Asia/Jakarta',
+                startDate: moment().subtract(0, 'days'),
+                periods: ['day', 'week', 'month', 'year'],
+                // standalone: true,
+                callback: function(start, period) {
+
+                    var title = start.format('YYYY-MM-DD');
+                    $(this).val(title)
+                }
             });
         });
     </script>
