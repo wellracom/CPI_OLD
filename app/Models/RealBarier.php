@@ -2,8 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Awobaz\Compoships\Compoships;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\Model;
 
 class RealBarier extends Model
 {
@@ -12,5 +13,33 @@ class RealBarier extends Model
     public function track()
     {
         return $this->hasMany(TrackStatus::class, ['plant', 'sequence', 'arrival_date'], ['plant', 'sequence', 'arrival_date']);
+    }
+
+    public static function generateReport($date_start, $date_end)
+    {
+        return self::select('arrival_date')
+            ->selectRaw("COUNT(case when type_scenario like '%inbound%' then 1 end) as count_inbounds")
+            ->selectRaw("COUNT(case when type_scenario like '%outbound%' then 1 end) as count_outbounds")
+            ->selectRaw("COUNT(case when type_scenario like '%others%' then 1 end) as count_others")
+            ->selectRaw("(SELECT COUNT(case when status like '%WB 1, open gate BG1%' then 1 end) FROM `log_barier_gates` where  real_bariers.arrival_date = log_barier_gates.arrival_date) as count_gate_1_1")
+            ->selectRaw("(SELECT COUNT(case when status like '%WB 1, open gate BG2%' then 1 end) FROM `log_barier_gates` where  real_bariers.arrival_date = log_barier_gates.arrival_date) as count_gate_1_2")
+            ->selectRaw("(SELECT COUNT(case when status like '%WB 2, open gate BG1%' then 1 end) FROM `log_barier_gates` where  real_bariers.arrival_date = log_barier_gates.arrival_date) as count_gate_2_1")
+            ->selectRaw("(SELECT COUNT(case when status like '%WB 2, open gate BG2%' then 1 end) FROM `log_barier_gates` where  real_bariers.arrival_date = log_barier_gates.arrival_date) as count_gate_2_2")
+            ->selectRaw("(SELECT COUNT(case when status like '%WB 3, open gate BG1%' then 1 end) FROM `log_barier_gates` where  real_bariers.arrival_date = log_barier_gates.arrival_date) as count_gate_3_1")
+            ->selectRaw("(SELECT COUNT(case when status like '%WB 3, open gate BG2%' then 1 end) FROM `log_barier_gates` where  real_bariers.arrival_date = log_barier_gates.arrival_date) as count_gate_3_2")
+            ->selectRaw("(SELECT COUNT(case when status like '%WB 4, open gate BG1%' then 1 end) FROM `log_barier_gates` where  real_bariers.arrival_date = log_barier_gates.arrival_date) as count_gate_4_1")
+            ->selectRaw("(SELECT COUNT(case when status like '%WB 4, open gate BG2%' then 1 end) FROM `log_barier_gates` where  real_bariers.arrival_date = log_barier_gates.arrival_date) as count_gate_4_2")
+            ->groupBy('arrival_date')
+            ->whereBetween('arrival_date', ["{$date_start}", "{$date_end}"])
+            ->get();
+    }
+
+    public static function generateVehicleReport()
+    {
+        return self::select('jenis_kendaraan as name', DB::raw('COUNT(*) as value'))
+            ->whereNotNull('jenis_kendaraan')
+            ->where('jenis_kendaraan', '!=', '')
+            ->groupBy('jenis_kendaraan')
+            ->get();
     }
 }

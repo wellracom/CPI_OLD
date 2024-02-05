@@ -51,6 +51,9 @@ Route::group(['middleware' => ['auth', 'prevent-back-history']], function () {
 	Route::post('/register', [RegisterController::class, 'store'])->name('register.perform');
 	Route::post('/ajax_get_ts', [FullRealController::class, 'ajax_get_ts'])->name('get.ts');
 	Route::post('/ajax_get_sts', [FullRealController::class, 'ajax_get_sts'])->name('get.sts');
+	Route::post('/ajax_report', [ReportController::class, 'ajax_report'])->name('get.report');
+	Route::post('/ajax_detail_barrier', [ReportController::class, 'ajax_detail_barrier'])->name('get.detail.barrier');
+	Route::post('/ajax_detail_tracking', [ReportController::class, 'ajax_detail_tracking'])->name('get.detail.tracking');
 	Route::resource('users', UserController::class);
 	Route::get('/log_user/{parameter?}', [UserController::class, 'log'])->name('users.log');
 });

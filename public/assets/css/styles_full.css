@@ -181,7 +181,7 @@ table.my-tablelog {
 .my-tablelog thead tr th,
 .my-tablelog tfoot tr th {
     padding: 6px 10px 6px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: bold;
     white-space: nowrap;
 }
@@ -213,7 +213,7 @@ table.my-tablelog tr td {
     padding-bottom: 2px !important;
     padding-left: 6px !important;
     padding-right: 0px !important;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     white-space: nowrap;
     vertical-align: middle;

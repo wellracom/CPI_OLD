@@ -4,33 +4,103 @@ namespace App\Http\Controllers;
 
 use App\Models\LogBarierGate;
 use App\Models\RealBarier;
+use App\Models\TrackStatus;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Barryvdh\DomPDF\Facade\Pdf as FacadePdf;
 
 class ReportController extends Controller
 {
+
+    public function ajax_report(Request $request)
+    {
+        $date_start = $request->date_start;
+        $date_end = $request->date_end;
+        $report = [];
+
+        DB::statement("SET sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''));");
+        if ($request->ajax() && !empty($date_start) && !empty($date_end)) {
+            $rp1 = RealBarier::generateReport($date_start, $date_end);
+            $rp2 = RealBarier::generateVehicleReport();
+
+            $report = [$rp1, $rp2];
+        }
+
+        return response()->json($report);
+    }
+
+    public function ajax_detail_barrier(Request $request)
+    {
+        $type_scenario = $request->type_scenario;
+        $arrival_date = $request->arrival_date;
+        $data = [];
+
+        if ($request->ajax() && !empty($type_scenario) && !empty($arrival_date)) {
+            $data = RealBarier::where('type_scenario', 'like', "%$type_scenario%")->where('arrival_date', $arrival_date)->get();
+        }
+
+        return response()->json($data);
+    }
+
+    public function ajax_detail_tracking(Request $request)
+    {
+        $plant = $request->plant;
+        $sequence = $request->sequence;
+        $arrival_date = $request->arrival_date;
+        $data = [];
+
+        if ($request->ajax() && !empty($sequence) && !empty($arrival_date) && !empty($plant)) {
+            $data = TrackStatus::where('arrival_date', $arrival_date)->where('plant', $plant)->where('sequence', $sequence)->get();
+        }
+
+        return response()->json($data);
+    }
+
     public function index(Request $request)
     {
         $date_start = $request->date_start;
         $date_end = $request->date_end;
 
         DB::statement("SET sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''));");
+
         if (!empty($date_start)  && !empty($date_end)) {
-            $report = RealBarier::select('arrival_date')
-                ->selectRaw("COUNT(case when type_scenario like '%inbound%' then 1 end) as count_inbounds")
-                ->selectRaw("COUNT(case when type_scenario like '%outbound%' then 1 end) as count_outbounds")
-                ->selectRaw("COUNT(case when type_scenario like '%others%' then 1 end) as count_others")
-                ->selectRaw("(SELECT COUNT(case when status like '%WB 1, open gate BG1%' then 1 end) FROM `log_barier_gates` where  real_bariers.arrival_date = log_barier_gates.arrival_date) as count_gate_1_1")
-                ->selectRaw("(SELECT COUNT(case when status like '%WB 1, open gate BG2%' then 1 end) FROM `log_barier_gates` where  real_bariers.arrival_date = log_barier_gates.arrival_date) as count_gate_1_2")
-                ->selectRaw("(SELECT COUNT(case when status like '%WB 2, open gate BG1%' then 1 end) FROM `log_barier_gates` where  real_bariers.arrival_date = log_barier_gates.arrival_date) as count_gate_2_1")
-                ->selectRaw("(SELECT COUNT(case when status like '%WB 2, open gate BG2%' then 1 end) FROM `log_barier_gates` where  real_bariers.arrival_date = log_barier_gates.arrival_date) as count_gate_2_2")
-                ->selectRaw("(SELECT COUNT(case when status like '%WB 3, open gate BG1%' then 1 end) FROM `log_barier_gates` where  real_bariers.arrival_date = log_barier_gates.arrival_date) as count_gate_3_1")
-                ->selectRaw("(SELECT COUNT(case when status like '%WB 3, open gate BG2%' then 1 end) FROM `log_barier_gates` where  real_bariers.arrival_date = log_barier_gates.arrival_date) as count_gate_3_2")
-                ->selectRaw("(SELECT COUNT(case when status like '%WB 4, open gate BG1%' then 1 end) FROM `log_barier_gates` where  real_bariers.arrival_date = log_barier_gates.arrival_date) as count_gate_4_1")
-                ->selectRaw("(SELECT COUNT(case when status like '%WB 4, open gate BG2%' then 1 end) FROM `log_barier_gates` where  real_bariers.arrival_date = log_barier_gates.arrival_date) as count_gate_4_2")
-                ->groupBy('arrival_date')
-                ->whereBetween('arrival_date', ["{$date_start}", "{$date_end}"])
+            $report = RealBarier::select(
+                DB::raw('jenis_kendaraan as category'),
+                DB::raw('count(*) as count'),
+                DB::raw('null as count_inbounds'),
+                DB::raw('null as count_outbounds'),
+                DB::raw('null as count_others'),
+                DB::raw('null as count_gate_1_1'),
+                DB::raw('null as count_gate_1_2'),
+                DB::raw('null as count_gate_2_1'),
+                DB::raw('null as count_gate_2_2'),
+                DB::raw('null as count_gate_3_1'),
+                DB::raw('null as count_gate_3_2'),
+                DB::raw('null as count_gate_4_1'),
+                DB::raw('null as count_gate_4_2')
+            )
+                ->whereNotNull('jenis_kendaraan')
+                ->where('jenis_kendaraan', '!=', '')
+                ->groupBy('jenis_kendaraan')
+                ->union(
+                    RealBarier::select(
+                        'arrival_date',
+                        DB::raw('count(CASE WHEN type_scenario LIKE "%inbound%" THEN 1 END) as count_inbounds'),
+                        DB::raw('count(CASE WHEN type_scenario LIKE "%outbound%" THEN 1 END) as count_outbounds'),
+                        DB::raw('count(CASE WHEN type_scenario LIKE "%others%" THEN 1 END) as count_others'),
+                        DB::raw('count(CASE WHEN status LIKE "%WB 1, open gate BG1%" THEN 1 END) as count_gate_1_1'),
+                        DB::raw('count(CASE WHEN status LIKE "%WB 1, open gate BG2%" THEN 1 END) as count_gate_1_2'),
+                        DB::raw('count(CASE WHEN status LIKE "%WB 2, open gate BG1%" THEN 1 END) as count_gate_2_1'),
+                        DB::raw('count(CASE WHEN status LIKE "%WB 2, open gate BG2%" THEN 1 END) as count_gate_2_2'),
+                        DB::raw('count(CASE WHEN status LIKE "%WB 3, open gate BG1%" THEN 1 END) as count_gate_3_1'),
+                        DB::raw('count(CASE WHEN status LIKE "%WB 3, open gate BG2%" THEN 1 END) as count_gate_3_2'),
+                        DB::raw('count(CASE WHEN status LIKE "%WB 4, open gate BG1%" THEN 1 END) as count_gate_4_1'),
+                        DB::raw('count(CASE WHEN status LIKE "%WB 4, open gate BG2%" THEN 1 END) as count_gate_4_2'),
+                        DB::raw('null as category') // Adding null for the missing category column
+                    )
+                        ->whereBetween('arrival_date', ['2024-01-21', '2024-02-02'])
+                        ->groupBy('arrival_date')
+                )
                 ->get();
         } else {
             $report = [];
