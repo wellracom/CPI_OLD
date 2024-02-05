@@ -9,11 +9,11 @@
                     <div class="row">
                         <div class="col-md-6 mt-2 overflow-auto">
                             <div class="input-group mb-3">
-                                <input type="text" name="date_start" value="2024-01-21" placeholder="Start Date"
-                                    autocomplete="off" class="daterangepicker-field form-control text-center">
+                                <input type="text" name="date_start" placeholder="Start Date" autocomplete="off"
+                                    class="daterangepicker-field form-control text-center">
                                 <span class="input-group-text"><i class="fa fa-calendar-days"></i></span>
-                                <input type="text" name="date_end" value="2024-02-05" placeholder="End Date"
-                                    autocomplete="off" class="daterangepicker-field form-control text-center">
+                                <input type="text" name="date_end" placeholder="End Date" autocomplete="off"
+                                    class="daterangepicker-field form-control text-center">
                             </div>
                         </div>
 
@@ -228,23 +228,23 @@
                                         <td>
                                             ${(val['scaling_date_1'] && val['scaling_time_1'] && val['qty_scaling_1']) ? 
                                             ` Date & Time = ${val['scaling_date_1']} ${val['scaling_time_1']} <br>
-                                                                                                                                                                                Qty = ${val['qty_scaling_1']}` : ''}    
+                                                                                                                                                                                    Qty = ${val['qty_scaling_1']}` : ''}    
                                         </td>
                                         <td>
                                             ${(val['scaling_date_2'] && val['scaling_time_2'] && val['qty_scaling_2']) ? 
                                             ` Date & Time = ${val['scaling_date_2']} ${val['scaling_time_2']} <br>
-                                                                                                                                                                                Qty = ${val['qty_scaling_2']}` : ''}    
+                                                                                                                                                                                    Qty = ${val['qty_scaling_2']}` : ''}    
                                         </td>
                                         <td>
                                             ${(val['scaling_date_3'] && val['scaling_time_3'] && val['qty_scaling_3']) ? 
                                             ` Date & Time = ${val['scaling_date_3']} ${val['scaling_time_3']} <br>
-                                                                                                                                                                                Qty = ${val['qty_scaling_3']}` : ''}
+                                                                                                                                                                                    Qty = ${val['qty_scaling_3']}` : ''}
                                                
                                         </td>
                                         <td>
                                             ${(val['scaling_date_4'] && val['scaling_time_4'] && val['qty_scaling_4']) ? 
                                             ` Date & Time = ${val['scaling_date_4']} ${val['scaling_time_4']} <br>
-                                                                                                                                                                                Qty = ${val['qty_scaling_4']}` : ''}    
+                                                                                                                                                                                    Qty = ${val['qty_scaling_4']}` : ''}    
                                         </td>
                                         <td>${createdAt}</td>
                                         <td>
@@ -329,23 +329,23 @@
                                         <td>
                                             ${(val['scaling_date_1'] && val['scaling_time_1'] && val['qty_scaling_1']) ? 
                                             ` Date & Time = ${val['scaling_date_1']} ${val['scaling_time_1']} <br>
-                                                                                                                                                                                Qty = ${val['qty_scaling_1']}` : ''}    
+                                                                                                                                                                                    Qty = ${val['qty_scaling_1']}` : ''}    
                                         </td>
                                         <td>
                                             ${(val['scaling_date_2'] && val['scaling_time_2'] && val['qty_scaling_2']) ? 
                                             ` Date & Time = ${val['scaling_date_2']} ${val['scaling_time_2']} <br>
-                                                                                                                                                                                Qty = ${val['qty_scaling_2']}` : ''}    
+                                                                                                                                                                                    Qty = ${val['qty_scaling_2']}` : ''}    
                                         </td>
                                         <td>
                                             ${(val['scaling_date_3'] && val['scaling_time_3'] && val['qty_scaling_3']) ? 
                                             ` Date & Time = ${val['scaling_date_3']} ${val['scaling_time_3']} <br>
-                                                                                                                                                                                Qty = ${val['qty_scaling_3']}` : ''}
+                                                                                                                                                                                    Qty = ${val['qty_scaling_3']}` : ''}
                                                
                                         </td>
                                         <td>
                                             ${(val['scaling_date_4'] && val['scaling_time_4'] && val['qty_scaling_4']) ? 
                                             ` Date & Time = ${val['scaling_date_4']} ${val['scaling_time_4']} <br>
-                                                                                                                                                                                Qty = ${val['qty_scaling_4']}` : ''}    
+                                                                                                                                                                                    Qty = ${val['qty_scaling_4']}` : ''}    
                                         </td>
                                         <td>${createdAt}</td>
                                         <td>
@@ -429,23 +429,23 @@
                                         <td>
                                             ${(val['scaling_date_1'] && val['scaling_time_1'] && val['qty_scaling_1']) ? 
                                             ` Date & Time = ${val['scaling_date_1']} ${val['scaling_time_1']} <br>
-                                                                                                                                                                            Qty = ${val['qty_scaling_1']}` : ''}    
+                                                                                                                                                                                Qty = ${val['qty_scaling_1']}` : ''}    
                                         </td>
                                         <td>
                                             ${(val['scaling_date_2'] && val['scaling_time_2'] && val['qty_scaling_2']) ? 
                                             ` Date & Time = ${val['scaling_date_2']} ${val['scaling_time_2']} <br>
-                                                                                                                                                                            Qty = ${val['qty_scaling_2']}` : ''}    
+                                                                                                                                                                                Qty = ${val['qty_scaling_2']}` : ''}    
                                         </td>
                                         <td>
                                             ${(val['scaling_date_3'] && val['scaling_time_3'] && val['qty_scaling_3']) ? 
                                             ` Date & Time = ${val['scaling_date_3']} ${val['scaling_time_3']} <br>
-                                                                                                                                                                            Qty = ${val['qty_scaling_3']}` : ''}
+                                                                                                                                                                                Qty = ${val['qty_scaling_3']}` : ''}
                                                
                                         </td>
                                         <td>
                                             ${(val['scaling_date_4'] && val['scaling_time_4'] && val['qty_scaling_4']) ? 
                                             ` Date & Time = ${val['scaling_date_4']} ${val['scaling_time_4']} <br>
-                                                                                                                                                                            Qty = ${val['qty_scaling_4']}` : ''}    
+                                                                                                                                                                                Qty = ${val['qty_scaling_4']}` : ''}    
                                         </td>
                                         <td>${createdAt}</td>
                                         <td>
