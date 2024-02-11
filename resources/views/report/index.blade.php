@@ -29,6 +29,11 @@
                 <div class="row" id="row-content">
                     <div class="col-lg-12">
                         <div class="row">
+                            <div class="col-lg-12">
+                                <div id="bc-scale" style="height: 370px; width: 100%;"></div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
                             <div class="col-lg-6 col-sm-12">
                                 <div id="pc-scenario" style="height: 370px; width: 100%;"></div>
                             </div>
@@ -190,14 +195,13 @@
                                             <th>No</th>
                                             <th>Plant</th>
                                             <th>Sequence</th>
-                                            <th>Arrival Date</th>
                                             <th>Type Scenario</th>
                                             <th>Scale 1</th>
                                             <th>Scale 2</th>
                                             <th>Scale 3</th>
                                             <th>Scale 4</th>
-                                            <th>Created At</th>
-                                            <th>Tracking Status</th>
+                                            <th style="width: 5%;">Created At</th>
+                                            <th style="width: 2%;">Status</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -223,32 +227,27 @@
                                         <td>${key + 1}</td>
                                         <td>${val['plant']}</td>
                                         <td>${val['sequence']}</td>
-                                        <td>${val['arrival_date']}</td>
                                         <td>${val['type_scenario']}</td>
                                         <td>
                                             ${(val['scaling_date_1'] && val['scaling_time_1'] && val['qty_scaling_1']) ? 
-                                            ` Date & Time = ${val['scaling_date_1']} ${val['scaling_time_1']} <br>
-                                                                                                                                                                                    Qty = ${val['qty_scaling_1']}` : ''}    
+                                            `${val['scaling_date_1']} <br> ${val['scaling_time_1']} <br> ${val['qty_scaling_1']} KG` : ''}    
                                         </td>
                                         <td>
                                             ${(val['scaling_date_2'] && val['scaling_time_2'] && val['qty_scaling_2']) ? 
-                                            ` Date & Time = ${val['scaling_date_2']} ${val['scaling_time_2']} <br>
-                                                                                                                                                                                    Qty = ${val['qty_scaling_2']}` : ''}    
+                                            `${val['scaling_date_2']} <br> ${val['scaling_time_2']} <br>  ${val['qty_scaling_2']} KG` : ''}    
                                         </td>
                                         <td>
                                             ${(val['scaling_date_3'] && val['scaling_time_3'] && val['qty_scaling_3']) ? 
-                                            ` Date & Time = ${val['scaling_date_3']} ${val['scaling_time_3']} <br>
-                                                                                                                                                                                    Qty = ${val['qty_scaling_3']}` : ''}
+                                            `${val['scaling_date_3']} <br> ${val['scaling_time_3']} <br> ${val['qty_scaling_3']} KG` : ''}
                                                
                                         </td>
                                         <td>
                                             ${(val['scaling_date_4'] && val['scaling_time_4'] && val['qty_scaling_4']) ? 
-                                            ` Date & Time = ${val['scaling_date_4']} ${val['scaling_time_4']} <br>
-                                                                                                                                                                                    Qty = ${val['qty_scaling_4']}` : ''}    
+                                            `${val['scaling_date_4']} <br> ${val['scaling_time_4']} <br> ${val['qty_scaling_4']} KG` : ''}    
                                         </td>
                                         <td>${createdAt}</td>
                                         <td>
-                                            <a href="javascript:void(0)" class="btn btn-md btn-primary btn-tracking" data-plant="${val['plant']}" data-sequence="${val['sequence']}" data-arrival_date="${val['arrival_date']}"><i class="fa fa-eye"></i></a>
+                                            <a href="javascript:void(0)" class="btn btn-xs btn-primary btn-tracking" data-plant="${val['plant']}" data-sequence="${val['sequence']}" data-arrival_date="${val['arrival_date']}"><i class="fa fa-eye"></i></a>
                                         </td>
                                     </tr>
                                 `);
@@ -291,14 +290,13 @@
                                             <th>No</th>
                                             <th>Plant</th>
                                             <th>Sequence</th>
-                                            <th>Arrival Date</th>
                                             <th>Type Scenario</th>
                                             <th>Scale 1</th>
                                             <th>Scale 2</th>
                                             <th>Scale 3</th>
                                             <th>Scale 4</th>
-                                            <th>Created At</th>
-                                            <th>Tracking Status</th>
+                                            <th style="width: 5%;">Created At</th>
+                                            <th style="width: 2%;">Status</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -324,32 +322,27 @@
                                         <td>${key + 1}</td>
                                         <td>${val['plant']}</td>
                                         <td>${val['sequence']}</td>
-                                        <td>${val['arrival_date']}</td>
                                         <td>${val['type_scenario']}</td>
                                         <td>
                                             ${(val['scaling_date_1'] && val['scaling_time_1'] && val['qty_scaling_1']) ? 
-                                            ` Date & Time = ${val['scaling_date_1']} ${val['scaling_time_1']} <br>
-                                                                                                                                                                                    Qty = ${val['qty_scaling_1']}` : ''}    
+                                            `${val['scaling_date_1']} <br> ${val['scaling_time_1']} <br> ${val['qty_scaling_1']} KG` : ''}    
                                         </td>
                                         <td>
                                             ${(val['scaling_date_2'] && val['scaling_time_2'] && val['qty_scaling_2']) ? 
-                                            ` Date & Time = ${val['scaling_date_2']} ${val['scaling_time_2']} <br>
-                                                                                                                                                                                    Qty = ${val['qty_scaling_2']}` : ''}    
+                                            `${val['scaling_date_2']} <br> ${val['scaling_time_2']} <br>  ${val['qty_scaling_2']} KG` : ''}    
                                         </td>
                                         <td>
                                             ${(val['scaling_date_3'] && val['scaling_time_3'] && val['qty_scaling_3']) ? 
-                                            ` Date & Time = ${val['scaling_date_3']} ${val['scaling_time_3']} <br>
-                                                                                                                                                                                    Qty = ${val['qty_scaling_3']}` : ''}
+                                            `${val['scaling_date_3']} <br> ${val['scaling_time_3']} <br> ${val['qty_scaling_3']} KG` : ''}
                                                
                                         </td>
                                         <td>
                                             ${(val['scaling_date_4'] && val['scaling_time_4'] && val['qty_scaling_4']) ? 
-                                            ` Date & Time = ${val['scaling_date_4']} ${val['scaling_time_4']} <br>
-                                                                                                                                                                                    Qty = ${val['qty_scaling_4']}` : ''}    
+                                            `${val['scaling_date_4']} <br> ${val['scaling_time_4']} <br> ${val['qty_scaling_4']} KG` : ''}    
                                         </td>
                                         <td>${createdAt}</td>
                                         <td>
-                                            <a href="javascript:void(0)" class="btn btn-md btn-primary btn-tracking" data-plant="${val['plant']}" data-sequence="${val['sequence']}" data-arrival_date="${val['arrival_date']}"><i class="fa fa-eye"></i></a>
+                                            <a href="javascript:void(0)" class="btn btn-xs btn-primary btn-tracking" data-plant="${val['plant']}" data-sequence="${val['sequence']}" data-arrival_date="${val['arrival_date']}"><i class="fa fa-eye"></i></a>
                                         </td>
                                     </tr>
                                 `);
@@ -391,14 +384,13 @@
                                             <th>No</th>
                                             <th>Plant</th>
                                             <th>Sequence</th>
-                                            <th>Arrival Date</th>
                                             <th>Type Scenario</th>
                                             <th>Scale 1</th>
                                             <th>Scale 2</th>
                                             <th>Scale 3</th>
                                             <th>Scale 4</th>
-                                            <th>Created At</th>
-                                            <th>Tracking Status</th>
+                                            <th style="width: 5%;">Created At</th>
+                                            <th style="width: 2%;">Status</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -424,37 +416,31 @@
                                         <td>${key + 1}</td>
                                         <td>${val['plant']}</td>
                                         <td>${val['sequence']}</td>
-                                        <td>${val['arrival_date']}</td>
                                         <td>${val['type_scenario']}</td>
                                         <td>
                                             ${(val['scaling_date_1'] && val['scaling_time_1'] && val['qty_scaling_1']) ? 
-                                            ` Date & Time = ${val['scaling_date_1']} ${val['scaling_time_1']} <br>
-                                                                                                                                                                                Qty = ${val['qty_scaling_1']}` : ''}    
+                                            `${val['scaling_date_1']} <br> ${val['scaling_time_1']} <br> ${val['qty_scaling_1']} KG` : ''}    
                                         </td>
                                         <td>
                                             ${(val['scaling_date_2'] && val['scaling_time_2'] && val['qty_scaling_2']) ? 
-                                            ` Date & Time = ${val['scaling_date_2']} ${val['scaling_time_2']} <br>
-                                                                                                                                                                                Qty = ${val['qty_scaling_2']}` : ''}    
+                                            `${val['scaling_date_2']} <br> ${val['scaling_time_2']} <br>  ${val['qty_scaling_2']} KG` : ''}    
                                         </td>
                                         <td>
                                             ${(val['scaling_date_3'] && val['scaling_time_3'] && val['qty_scaling_3']) ? 
-                                            ` Date & Time = ${val['scaling_date_3']} ${val['scaling_time_3']} <br>
-                                                                                                                                                                                Qty = ${val['qty_scaling_3']}` : ''}
+                                            `${val['scaling_date_3']} <br> ${val['scaling_time_3']} <br> ${val['qty_scaling_3']} KG` : ''}
                                                
                                         </td>
                                         <td>
                                             ${(val['scaling_date_4'] && val['scaling_time_4'] && val['qty_scaling_4']) ? 
-                                            ` Date & Time = ${val['scaling_date_4']} ${val['scaling_time_4']} <br>
-                                                                                                                                                                                Qty = ${val['qty_scaling_4']}` : ''}    
+                                            `${val['scaling_date_4']} <br> ${val['scaling_time_4']} <br> ${val['qty_scaling_4']} KG` : ''}    
                                         </td>
                                         <td>${createdAt}</td>
                                         <td>
-                                            <a href="javascript:void(0)" class="btn btn-md btn-primary btn-tracking" data-plant="${val['plant']}" data-sequence="${val['sequence']}" data-arrival_date="${val['arrival_date']}"><i class="fa fa-eye"></i></a>
+                                            <a href="javascript:void(0)" class="btn btn-xs btn-primary btn-tracking" data-plant="${val['plant']}" data-sequence="${val['sequence']}" data-arrival_date="${val['arrival_date']}"><i class="fa fa-eye"></i></a>
                                         </td>
                                     </tr>
                                 `);
                             });
-
                             tableDb.empty().append(
                                 `<h5 class="float-start">Detail Others. Arrival Date ${arrival_date}</h5>
                                 <a href="javascript:void(0)" class="btn btn-md btn-danger float-end btn-hide-db"><i class="fa fa-close"></i></a>
@@ -480,7 +466,54 @@
                 dataType: "json",
                 success: function(res) {
                     const tableLog = $('.tablelog'),
-                        pieData = [];
+                        pieData = [],
+                        barData = [],
+                        arivalDateCharts = [],
+                        wb1O1SAP = [],
+                        wb1O1Web = [],
+                        wb1O2SAP = [],
+                        wb1O2Web = [],
+                        wb1O12 = [],
+                        wb2O1SAP = [],
+                        wb2O1Web = [],
+                        wb2O2SAP = [],
+                        wb2O2Web = [],
+                        wb2O12 = [],
+                        wb3O1SAP = [],
+                        wb3O1Web = [],
+                        wb3O2SAP = [],
+                        wb3O2Web = [],
+                        wb3O12 = [],
+                        wb4O1SAP = [],
+                        wb4O1Web = [],
+                        wb4O2SAP = [],
+                        wb4O2Web = [],
+                        wb4O12 = [];
+
+
+                    let app = {};
+
+                    app.config = {
+                        rotate: 90,
+                        align: 'left',
+                        verticalAlign: 'middle',
+                        position: 'insideBottom',
+                        distance: 15,
+                    };
+
+                    const labelOption = {
+                        show: true,
+                        position: app.config.position,
+                        distance: app.config.distance,
+                        align: app.config.align,
+                        verticalAlign: app.config.verticalAlign,
+                        rotate: app.config.rotate,
+                        formatter: '{c}  {name|{a}}',
+                        fontSize: 16,
+                        rich: {
+                            name: {}
+                        }
+                    };
 
                     if (res[0].length > 0) {
                         // Create the entire result table with the specified class and append it to the tableLog div
@@ -488,42 +521,103 @@
                             '<table class="table my-table my-tablelog my-table-striped w-100"></table>'
                         );
                         resultTable.append(`
-                                    <thead>
-                                        <tr>
-                                            <th>No</th>
-                                            <th>Arrival Date</th>
-                                            <th>Inbound</th>
-                                            <th>Outbound</th>
-                                            <th>Other</th>
-                                            <th>WB1, Open Gate 1</th>
-                                            <th>WB1, Open Gate 2</th>
-                                            <th>WB2, Open Gate 1</th>
-                                            <th>WB2, Open Gate 2</th>
-                                            <th>WB3, Open Gate 1</th>
-                                            <th>WB3, Open Gate 2</th>
-                                            <th>WB4, Open Gate 1</th>
-                                            <th>WB4, Open Gate 2</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                    </tbody>
+                                <thead>
+                                    <tr>
+                                        <th rowspan="2">No</th>
+                                        <th rowspan="2">Arrival Date</th>
+                                        <th rowspan="2">Inbound</th>
+                                        <th rowspan="2">Outbound</th>
+                                        <th rowspan="2">Other</th>
+                                        <th colspan="3">WB1 (Open Gate)</th>
+                                        <th colspan="3">WB2 (Open Gate)</th>
+                                        <th colspan="3">WB3 (Open Gate)</th>
+                                        <th colspan="3">WB4 (Open Gate)</th>
+                                    </tr>
+                                    <tr>
+                                        <th>1</th>
+                                        <th>2</th>
+                                        <th>1 & 2</th>
+                                        <th>1</th>
+                                        <th>2</th>
+                                        <th>1 & 2</th>
+                                        <th>1</th>
+                                        <th>2</th>
+                                        <th>1 & 2</th>
+                                        <th>1</th>
+                                        <th>2</th>
+                                        <th>1 & 2</th>
+                                    </tr>
+                                </thead>
+                            <tbody>
+                            </tbody>
                         `);
 
                         const tableBody = resultTable.find('tbody');
                         let sumIn = 0,
                             sumOut = 0,
                             sumOth = 0,
-                            sumGate11 = 0,
-                            sumGate12 = 0,
-                            sumGate21 = 0,
-                            sumGate22 = 0,
-                            sumGate31 = 0,
-                            sumGate32 = 0,
-                            sumGate41 = 0,
-                            sumGate42 = 0;
+                            sumGate1_1 = 0,
+                            sumGate1_2 = 0,
+                            sumGate1_12 = 0,
+                            sumGate2_1 = 0,
+                            sumGate2_2 = 0,
+                            sumGate2_12 = 0,
+                            sumGate3_1 = 0,
+                            sumGate3_2 = 0,
+                            sumGate3_12 = 0,
+                            sumGate4_1 = 0,
+                            sumGate4_2 = 0,
+                            sumGate4_12 = 0,
+                            count_gate_1_1 = 0,
+                            count_gate_1_2 = 0,
+                            count_gate_1_12 = 0,
+                            count_gate_2_1 = 0,
+                            count_gate_2_2 = 0,
+                            count_gate_2_12 = 0,
+                            count_gate_3_1 = 0,
+                            count_gate_3_2 = 0,
+                            count_gate_3_12 = 0,
+                            count_gate_4_1 = 0,
+                            count_gate_4_2 = 0,
+                            count_gate_4_12 = 0;
 
                         // Iterate through the result and append rows to the table body
                         $.each(res[0], function(key, val) {
+                            count_gate_1_1 = val['count_gate_1_1_sap'] + val['count_gate_1_1_web'];
+                            count_gate_1_2 = val['count_gate_1_2_sap'] + val['count_gate_1_2_web'];
+                            count_gate_1_12 = val['count_gate_1_12'];
+                            count_gate_2_1 = val['count_gate_2_1_sap'] + val['count_gate_2_1_web'];
+                            count_gate_2_2 = val['count_gate_2_2_sap'] + val['count_gate_2_2_web'];
+                            count_gate_2_12 = val['count_gate_2_12'];
+                            count_gate_3_1 = val['count_gate_3_1_sap'] + val['count_gate_3_1_web'];
+                            count_gate_3_2 = val['count_gate_3_2_sap'] + val['count_gate_3_2_web'];
+                            count_gate_3_12 = val['count_gate_3_12'];
+                            count_gate_4_1 = val['count_gate_4_1_sap'] + val['count_gate_4_1_web'];
+                            count_gate_4_2 = val['count_gate_4_2_sap'] + val['count_gate_4_2_web'];
+                            count_gate_4_12 = val['count_gate_4_12'];
+
+                            arivalDateCharts.push(val['arrival_date']);
+                            wb1O1SAP.push(val['count_gate_1_1_sap']);
+                            wb1O1Web.push(val['count_gate_1_1_web']);
+                            wb1O2SAP.push(val['count_gate_1_2_sap']);
+                            wb1O2Web.push(val['count_gate_1_2_web']);
+                            wb1O12.push(val['count_gate_1_12']);
+                            wb2O1SAP.push(val['count_gate_2_1_sap']);
+                            wb2O1Web.push(val['count_gate_2_1_web']);
+                            wb2O2SAP.push(val['count_gate_2_2_sap']);
+                            wb2O2Web.push(val['count_gate_2_2_web']);
+                            wb2O12.push(val['count_gate_2_12']);
+                            wb3O1SAP.push(val['count_gate_3_1_sap']);
+                            wb3O1Web.push(val['count_gate_3_1_web']);
+                            wb3O2SAP.push(val['count_gate_3_2_sap']);
+                            wb3O2Web.push(val['count_gate_3_2_web']);
+                            wb3O12.push(val['count_gate_3_12']);
+                            wb4O1SAP.push(val['count_gate_4_1_sap']);
+                            wb4O1Web.push(val['count_gate_4_1_web']);
+                            wb4O2SAP.push(val['count_gate_4_2_sap']);
+                            wb4O2Web.push(val['count_gate_4_2_web']);
+                            wb4O12.push(val['count_gate_4_12']);
+
                             tableBody.append(`
                                     <tr>
                                         <td>${key + 1}</td>
@@ -531,14 +625,18 @@
                                         <td class="text-end"><a href="javascript:void(0)" data-type_scenario="inbound" data-arrival_date="${val['arrival_date']}" class="btn-in">${numberFormat(val['count_inbounds'])}</a> </td>
                                         <td class="text-end"><a href="javascript:void(0)" data-type_scenario="outbound" data-arrival_date="${val['arrival_date']}" class="btn-out">${numberFormat(val['count_outbounds'])}</a> </td>
                                         <td class="text-end"><a href="javascript:void(0)" data-type_scenario="others" data-arrival_date="${val['arrival_date']}" class="btn-oth">${numberFormat(val['count_others'])}</a> </td>
-                                        <td class="text-end">${numberFormat(val['count_gate_1_1'])}</td>
-                                        <td class="text-end">${numberFormat(val['count_gate_1_2'])}</td>
-                                        <td class="text-end">${numberFormat(val['count_gate_2_1'])}</td>
-                                        <td class="text-end">${numberFormat(val['count_gate_2_2'])}</td>
-                                        <td class="text-end">${numberFormat(val['count_gate_3_1'])}</td>
-                                        <td class="text-end">${numberFormat(val['count_gate_3_2'])}</td>
-                                        <td class="text-end">${numberFormat(val['count_gate_4_1'])}</td>
-                                        <td class="text-end">${numberFormat(val['count_gate_4_2'])}</td>
+                                        <td class="text-end">${numberFormat(count_gate_1_1)}</td>
+                                        <td class="text-end">${numberFormat(count_gate_1_2)}</td>
+                                        <td class="text-end">${numberFormat(count_gate_1_12)}</td>
+                                        <td class="text-end">${numberFormat(count_gate_2_1)}</td>
+                                        <td class="text-end">${numberFormat(count_gate_2_2)}</td>
+                                        <td class="text-end">${numberFormat(count_gate_2_12)}</td>
+                                        <td class="text-end">${numberFormat(count_gate_3_1)}</td>
+                                        <td class="text-end">${numberFormat(count_gate_3_2)}</td>
+                                        <td class="text-end">${numberFormat(count_gate_3_12)}</td>
+                                        <td class="text-end">${numberFormat(count_gate_4_1)}</td>
+                                        <td class="text-end">${numberFormat(count_gate_4_2)}</td>
+                                        <td class="text-end">${numberFormat(count_gate_4_12)}</td>
                                     </tr>
                             `);
 
@@ -546,14 +644,18 @@
                             sumIn += val['count_inbounds'];
                             sumOut += val['count_outbounds'];
                             sumOth += val['count_others'];
-                            sumGate11 += val['count_gate_1_1'];
-                            sumGate12 += val['count_gate_1_2'];
-                            sumGate21 += val['count_gate_2_1'];
-                            sumGate22 += val['count_gate_2_2'];
-                            sumGate31 += val['count_gate_3_1'];
-                            sumGate32 += val['count_gate_3_2'];
-                            sumGate41 += val['count_gate_4_1'];
-                            sumGate42 += val['count_gate_4_2'];
+                            sumGate1_1 += count_gate_1_1;
+                            sumGate1_2 += count_gate_1_2;
+                            sumGate1_12 += count_gate_1_12;
+                            sumGate2_1 += count_gate_2_1;
+                            sumGate2_2 += count_gate_2_2;
+                            sumGate2_12 += count_gate_2_12;
+                            sumGate3_1 += count_gate_3_1;
+                            sumGate3_2 += count_gate_3_2;
+                            sumGate3_12 += count_gate_3_12;
+                            sumGate4_1 += count_gate_4_1;
+                            sumGate4_2 += count_gate_4_2;
+                            sumGate4_12 += count_gate_4_12;
                         });
 
                         // Calculate and append total row
@@ -563,14 +665,18 @@
                                         <td class="text-end">${numberFormat(sumIn)}</td>
                                         <td class="text-end">${numberFormat(sumOut)}</td>
                                         <td class="text-end">${numberFormat(sumOth)}</td>
-                                        <td class="text-end">${numberFormat(sumGate11)}</td>
-                                        <td class="text-end">${numberFormat(sumGate12)}</td>
-                                        <td class="text-end">${numberFormat(sumGate21)}</td>
-                                        <td class="text-end">${numberFormat(sumGate22)}</td>
-                                        <td class="text-end">${numberFormat(sumGate31)}</td>
-                                        <td class="text-end">${numberFormat(sumGate32)}</td>
-                                        <td class="text-end">${numberFormat(sumGate41)}</td>
-                                        <td class="text-end">${numberFormat(sumGate42)}</td>
+                                        <td class="text-end">${numberFormat(sumGate1_1)}</td>
+                                        <td class="text-end">${numberFormat(sumGate1_2)}</td>
+                                        <td class="text-end">${numberFormat(sumGate1_12)}</td>
+                                        <td class="text-end">${numberFormat(sumGate2_1)}</td>
+                                        <td class="text-end">${numberFormat(sumGate2_2)}</td>
+                                        <td class="text-end">${numberFormat(sumGate2_12)}</td>
+                                        <td class="text-end">${numberFormat(sumGate3_1)}</td>
+                                        <td class="text-end">${numberFormat(sumGate3_2)}</td>
+                                        <td class="text-end">${numberFormat(sumGate3_12)}</td>
+                                        <td class="text-end">${numberFormat(sumGate4_1)}</td>
+                                        <td class="text-end">${numberFormat(sumGate4_2)}</td>
+                                        <td class="text-end">${numberFormat(sumGate4_12)}</td>
                                     </tr>
                         `;
                         tableBody.append(totalRow);
@@ -592,6 +698,55 @@
                         pieChartsScenario(pieData);
 
                         pieChartsTruck(res[1]);
+
+                        barData.push({
+                            name: 'WB1, Open Gate 1 - by SAP',
+                            type: 'bar',
+                            barGap: 0,
+                            label: labelOption,
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: wb1O1SAP
+                        }, {
+                            name: 'WB1, Open Gate 1 - by Web',
+                            type: 'bar',
+                            barGap: 0,
+                            label: labelOption,
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: wb1O1Web
+                        }, {
+                            name: 'WB1, Open Gate 2 - by SAP',
+                            type: 'bar',
+                            barGap: 0,
+                            label: labelOption,
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: wb1O2SAP
+                        }, {
+                            name: 'WB1, Open Gate 2 - by Web',
+                            type: 'bar',
+                            barGap: 0,
+                            label: labelOption,
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: wb1O2Web
+                        }, {
+                            name: 'WB1, Open Gate 1 & 2',
+                            type: 'bar',
+                            barGap: 0,
+                            label: labelOption,
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: wb1O12
+                        });
+
+                        barChartsScale(arivalDateCharts, barData)
                     } else {
                         // Display "Data Not Found" message in the tableLog div
                         tableLog.html(`
@@ -601,6 +756,8 @@
                 }
             });
         }
+
+
 
         function numberFormat(number) {
             return Number(number).toLocaleString('en-US');
@@ -676,6 +833,47 @@
             });
         }
 
+        function barChartsScale(xAxisData, seriesData) {
+            let chartDom = document.getElementById('bc-scale');
+            let myChart = echarts.init(chartDom);
+            let option;
+
+            option = {
+                title: {
+                    text: 'Comparison by SAP & Web Dashboard',
+                    left: 'center',
+
+                },
+                tooltip: {
+                    trigger: 'axis',
+                    axisPointer: {
+                        type: 'shadow'
+                    }
+                },
+                legend: {
+                    top: 'bottom',
+                },
+                xAxis: [{
+                    type: 'category',
+                    axisTick: {
+                        show: false
+                    },
+                    data: xAxisData
+                }],
+                yAxis: [{
+                    type: 'value'
+                }],
+                series: seriesData
+            };
+
+            option && myChart.setOption(option);
+            $(window).on('resize', function() {
+                if (myChart != null && myChart != undefined) {
+                    myChart.resize();
+                }
+            });
+        }
+
         function pieChartsTruck(pieData) {
             let chartPie = document.getElementById('pc-truck');
             let myChart = echarts.init(chartPie);
@@ -693,7 +891,6 @@
                 },
                 legend: {
                     top: 'bottom',
-
                 },
                 series: [{
                     name: 'Type Truck',
