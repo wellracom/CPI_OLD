@@ -30,7 +30,22 @@
                     <div class="col-lg-12">
                         <div class="row">
                             <div class="col-lg-12">
-                                <div id="bc-scale" style="height: 370px; width: 100%;"></div>
+                                <div id="bc-scale-1" style="height: 370px; width: 100%;"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div id="bc-scale-2" style="height: 370px; width: 100%;"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div id="bc-scale-3" style="height: 370px; width: 100%;"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div id="bc-scale-4" style="height: 370px; width: 100%;"></div>
                             </div>
                         </div>
                         <div class="row mt-2">
@@ -467,7 +482,10 @@
                 success: function(res) {
                     const tableLog = $('.tablelog'),
                         pieData = [],
-                        barData = [],
+                        barData1 = [],
+                        barData2 = [],
+                        barData3 = [],
+                        barData4 = [],
                         arivalDateCharts = [],
                         wb1O1SAP = [],
                         wb1O1Web = [],
@@ -699,7 +717,7 @@
 
                         pieChartsTruck(res[1]);
 
-                        barData.push({
+                        barData1.push({
                             name: 'WB1, Open Gate 1 - by SAP',
                             type: 'bar',
                             barGap: 0,
@@ -745,8 +763,155 @@
                             },
                             data: wb1O12
                         });
+                        barChartsScale('Comparison by SAP & Web Dashboard WB1', arivalDateCharts, barData1,
+                            'bc-scale-1')
 
-                        barChartsScale(arivalDateCharts, barData)
+                        barData2.push({
+                            name: 'WB2, Open Gate 1 - by SAP',
+                            type: 'bar',
+                            barGap: 0,
+                            label: labelOption,
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: wb2O1SAP
+                        }, {
+                            name: 'WB2, Open Gate 1 - by Web',
+                            type: 'bar',
+                            barGap: 0,
+                            label: labelOption,
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: wb2O1Web
+                        }, {
+                            name: 'WB2, Open Gate 2 - by SAP',
+                            type: 'bar',
+                            barGap: 0,
+                            label: labelOption,
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: wb2O2SAP
+                        }, {
+                            name: 'WB2, Open Gate 2 - by Web',
+                            type: 'bar',
+                            barGap: 0,
+                            label: labelOption,
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: wb2O2Web
+                        }, {
+                            name: 'WB2, Open Gate 1 & 2',
+                            type: 'bar',
+                            barGap: 0,
+                            label: labelOption,
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: wb2O12
+                        });
+                        barChartsScale('Comparison by SAP & Web Dashboard WB2', arivalDateCharts, barData2,
+                            'bc-scale-2')
+
+                        barData3.push({
+                            name: 'WB3, Open Gate 1 - by SAP',
+                            type: 'bar',
+                            barGap: 0,
+                            label: labelOption,
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: wb3O1SAP
+                        }, {
+                            name: 'WB3, Open Gate 1 - by Web',
+                            type: 'bar',
+                            barGap: 0,
+                            label: labelOption,
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: wb3O1Web
+                        }, {
+                            name: 'WB3, Open Gate 2 - by SAP',
+                            type: 'bar',
+                            barGap: 0,
+                            label: labelOption,
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: wb3O2SAP
+                        }, {
+                            name: 'WB3, Open Gate 2 - by Web',
+                            type: 'bar',
+                            barGap: 0,
+                            label: labelOption,
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: wb3O2Web
+                        }, {
+                            name: 'WB3, Open Gate 1 & 2',
+                            type: 'bar',
+                            barGap: 0,
+                            label: labelOption,
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: wb3O12
+                        });
+                        barChartsScale('Comparison by SAP & Web Dashboard WB3', arivalDateCharts, barData3,
+                            'bc-scale-3')
+
+                        barData4.push({
+                            name: 'WB4, Open Gate 1 - by SAP',
+                            type: 'bar',
+                            barGap: 0,
+                            label: labelOption,
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: wb4O1SAP
+                        }, {
+                            name: 'WB4, Open Gate 1 - by Web',
+                            type: 'bar',
+                            barGap: 0,
+                            label: labelOption,
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: wb4O1Web
+                        }, {
+                            name: 'WB4, Open Gate 2 - by SAP',
+                            type: 'bar',
+                            barGap: 0,
+                            label: labelOption,
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: wb4O2SAP
+                        }, {
+                            name: 'WB4, Open Gate 2 - by Web',
+                            type: 'bar',
+                            barGap: 0,
+                            label: labelOption,
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: wb4O2Web
+                        }, {
+                            name: 'WB4, Open Gate 1 & 2',
+                            type: 'bar',
+                            barGap: 0,
+                            label: labelOption,
+                            emphasis: {
+                                focus: 'series'
+                            },
+                            data: wb4O12
+                        });
+                        barChartsScale('Comparison by SAP & Web Dashboard WB4', arivalDateCharts, barData4,
+                            'bc-scale-4')
                     } else {
                         // Display "Data Not Found" message in the tableLog div
                         tableLog.html(`
@@ -833,14 +998,14 @@
             });
         }
 
-        function barChartsScale(xAxisData, seriesData) {
-            let chartDom = document.getElementById('bc-scale');
+        function barChartsScale(title, xAxisData, seriesData, chartDomID) {
+            let chartDom = document.getElementById(chartDomID);
             let myChart = echarts.init(chartDom);
             let option;
 
             option = {
                 title: {
-                    text: 'Comparison by SAP & Web Dashboard',
+                    text: title,
                     left: 'center',
 
                 },
