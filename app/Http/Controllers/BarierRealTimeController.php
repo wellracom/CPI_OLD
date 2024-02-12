@@ -461,6 +461,7 @@ class BarierRealTimeController extends Controller
                         $cek_rb->scaling_date_4 = !empty($scaling_date_4) ? $scaling_date_4 : $cek_rb->scaling_date_4;
                         $cek_rb->scaling_time_4 = !empty($scaling_time_4) ? $scaling_time_4 : $cek_rb->scaling_time_4;
                         $cek_rb->qty_scaling_4 = !empty($qty_scaling_4) ? $qty_scaling_4 : $cek_rb->qty_scaling_4;
+                        $cek_rb->updated_at = now();
                         $cek_rb->update();
 
                         $ts = new TrackStatus();
@@ -673,6 +674,7 @@ class BarierRealTimeController extends Controller
                         $cek_rb->scaling_date_4 = !empty($scaling_date_4) ? $scaling_date_4 : $cek_rb->scaling_date_4;
                         $cek_rb->scaling_time_4 = !empty($scaling_time_4) ? $scaling_time_4 : $cek_rb->scaling_time_4;
                         $cek_rb->qty_scaling_4 = !empty($qty_scaling_4) ? $qty_scaling_4 : $cek_rb->qty_scaling_4;
+                        $cek_rb->updated_at = now();
                         $cek_rb->update();
 
                         $ts_old = TrackStatus::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->orderBy('id', 'DESC')->first();

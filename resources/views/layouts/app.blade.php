@@ -51,19 +51,19 @@
     <link rel="stylesheet"
         href="{{ asset('assets/plugins/bootstrap-datatable/css/buttons.bootstrap4.min.css?v=1.0.1') }}" type="text/css">
     <!-- CSS Files -->
-    <link id="pagestyle" href="{{ asset('assets/css/argon-dashboard.css?v=1.1.3') }}" rel="stylesheet" />
+    <link id="pagestyle" href="{{ asset('assets/css/argon-dashboard.css?v=1.1.4') }}" rel="stylesheet" />
 
     <link rel="stylesheet" href="{{ asset('assets/css/sweetalert2.min.css?v=1.0.0') }}" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('assets/jquery-confirm/jquery.confirm.min.css?v=1.0.0') }}">
 
-    <link rel="stylesheet" href="{{ asset('assets/css/styles_full.css?v=1.1.3') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/styles_full.css?v=1.1.4') }}">
 
     <link rel="stylesheet" href="{{ asset('assets/css/select2.min.css?v=1.0.0') }}" />
 
     {{-- Datepicker --}}
     <link rel="stylesheet" href="{{ asset('assets/css/jquery.datetimepicker.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/datepicker.min.css?v=1.0.0') }}">
-    <link rel="stylesheet" href="{{ asset('assets/date-range/daterangepicker.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/date-range/daterangepicker.css?v=1.0.1') }}">
 
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -346,6 +346,17 @@
                 // standalone: true,
                 callback: function(start, period) {
 
+                    var title = start.format('YYYY-MM-DD');
+                    $(this).val(title)
+                }
+            });
+            $("input[name=arrival_date]").daterangepicker({
+                forceUpdate: false,
+                single: true,
+                timeZone: 'Asia/Jakarta',
+                startDate: moment().subtract(0, 'days'),
+                periods: ['day'],
+                callback: function(start, period) {
                     var title = start.format('YYYY-MM-DD');
                     $(this).val(title)
                 }

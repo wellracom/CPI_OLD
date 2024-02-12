@@ -32,9 +32,9 @@ Route::get('/change-password', [ChangePassword::class, 'show'])->middleware('gue
 Route::post('/change-password', [ChangePassword::class, 'update'])->middleware('guest')->name('change.perform');
 
 Route::post('/api_cpi/registrasi', [BarierRealTimeController::class, 'registrasi']);
-Route::post('/api_cpi/delete', [BarierRealTimeController::class, 'destroy'])->name('delete.bg');
+Route::post('/api_cpi/delete', [BarierRealTimeController::class, 'destroy'])->name('api_cpi.delete');
 Route::get('/api_cpi/status', [BarierRealTimeController::class, 'status']);
-Route::post('/api_cpi', [BarierRealTimeController::class, 'timbangan']);
+Route::post('/api_cpi', [BarierRealTimeController::class, 'timbangan'])->name('api_cpi.timbangan');
 Route::post('/api_cpi/regis_token', [BarierRealTimeController::class, 'update_token']);
 
 Route::post('logout', [LoginController::class, 'logout'])->name('logout');
@@ -46,7 +46,6 @@ Route::group(['middleware' => ['auth', 'prevent-back-history']], function () {
 	Route::get('/report', [ReportController::class, 'index'])->name('report.index');
 	Route::get('/full_page/{parameter?}', [FullRealController::class, 'index'])->name('full_page');
 	Route::get('/full_table', [FullRealController::class, 'index'])->name('full_table');
-	Route::post('/get_bearier1', [ApiTimbanganController::class, 'getBearier1'])->name('get_bearier1');
 	Route::post('/get_bearier', [ApiTimbanganController::class, 'get_barrier_new'])->name('get_bearier');
 	Route::post('/register', [RegisterController::class, 'store'])->name('register.perform');
 	Route::post('/ajax_get_ts', [FullRealController::class, 'ajax_get_ts'])->name('get.ts');

@@ -1358,7 +1358,7 @@
                                 action: function() {
                                     $.ajax({
                                         type: "post",
-                                        url: '{{ route('delete.bg') }}',
+                                        url: '{{ route('api_cpi.delete') }}',
                                         data: {
                                             plant: plant,
                                             sequence: sequence,
@@ -1415,7 +1415,7 @@
                     let url_ts = '{{ route('full_page', ':id') }}';
                     url_ts = url_ts.replace(':id',
                         `?type_scenario=${type_scenario}&next_status=${next_status}&plat_nomor=${plat_nomor}`
-                        );
+                    );
                     $('.my-table').DataTable().ajax.url(url_ts).load();
                 });
 
@@ -1449,7 +1449,7 @@
                     let url_ts = '{{ route('full_page', ':id') }}';
                     url_ts = url_ts.replace(':id',
                         `?type_scenario=${type_scenario}&next_status=${next_status}&plat_nomor=${plat_nomor}`
-                        );
+                    );
                     $('.my-table').DataTable().ajax.url(url_ts).load();
                 });
 

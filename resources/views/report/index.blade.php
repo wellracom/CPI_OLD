@@ -922,8 +922,6 @@
             });
         }
 
-
-
         function numberFormat(number) {
             return Number(number).toLocaleString('en-US');
         }

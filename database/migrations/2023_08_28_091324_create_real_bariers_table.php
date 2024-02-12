@@ -31,7 +31,7 @@ return new class extends Migration
             $table->time('scaling_time_2')->nullable();
             $table->string('qty_scaling_2')->nullable();
             $table->string('ship_to_party')->nullable();
-            $table->string('delivery_order_no', 100)->nullable();
+            $table->text('delivery_order_no')->nullable();
             $table->string('material', 100)->nullable();
             $table->string('from_storage_location', 100)->nullable();
             $table->string('upto_storage_location', 100)->nullable();
