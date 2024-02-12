@@ -72,8 +72,7 @@
 <body class="{{ $class ?? '' }}">
 
     @guest
-        @if (in_array(request()->route()->getName(),
-                ['login']))
+        @if (in_array(request()->route()->getName(), ['login']))
             @yield('content')
         @else
             <div class="min-height-300 bg-primary position-absolute w-100"></div>
@@ -136,10 +135,24 @@
                                     <label for="default_wb" class="col-sm-3 ">Default Jembatan Timbang</label>
                                     <div class="col-sm-8">
                                         <select name="default_wb" id="default_wb" class="form-control">
-                                            <option value="WB1">Jembatan Timbang 1</option>
-                                            <option value="WB2">Jembatan Timbang 2</option>
-                                            <option value="WB3">Jembatan Timbang 3</option>
-                                            <option value="WB4">Jembatan Timbang 4</option>
+                                            @if (env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_DEVELOPMENT')
+                                                <option value="WB1">Jembatan Timbang 1</option>
+                                                <option value="WB2">Jembatan Timbang 2</option>
+                                                <option value="WB3">Jembatan Timbang 3</option>
+                                            @elseif (env('APP_NAME') == 'BARRIER_GATE_CIREBON_PRODUCTION' ||
+                                                    env('APP_NAME') == 'BARRIER_GATE_CIREBON_DEVELOPMENT' ||
+                                                    env('APP_NAME') == 'BARRIER_GATE_DEMAK_PRODUCTION' ||
+                                                    env('APP_NAME') == 'BARRIER_GATE_DEMAK_DEVELOPMENT' ||
+                                                    env('APP_NAME') == 'BARRIER_GATE_SEMARANG_PRODUCTION' ||
+                                                    env('APP_NAME') == 'BARRIER_GATE_SEMARANG_DEVELOPMENT')
+                                                <option value="WB1">Jembatan Timbang 1</option>
+                                                <option value="WB2">Jembatan Timbang 2</option>
+                                            @else
+                                                <option value="WB1">Jembatan Timbang 1</option>
+                                                <option value="WB2">Jembatan Timbang 2</option>
+                                                <option value="WB3">Jembatan Timbang 3</option>
+                                                <option value="WB4">Jembatan Timbang 4</option>
+                                            @endif
                                         </select>
                                     </div>
                                 </div>
