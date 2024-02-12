@@ -1125,7 +1125,7 @@
                     } else if (val == "WB2") {
                         $(".bg_val").val("Jembatan Timbang 2");
                         $("#bg-svg").html("");
-                        $(".row-btn-left").html(` 
+                        $(".row-btn-right").html(` 
                         @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
                         <a href="javascript:void(0)"
                                 class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
@@ -1136,7 +1136,7 @@
                            
                         @endif 
                                         `);
-                        $(".row-btn-right").html(`
+                        $(".row-btn-left").html(`
                         @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
                         <a href="javascript:void(0)"
                                 class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
@@ -1152,8 +1152,7 @@
                         $(".bg_val").val("Jembatan Timbang 3");
                         $("#bg-svg").html("");
                         $(".row-btn-right").html(` 
-                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
-                                        
+                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')                                   
                             <a href="javascript:void(0)"
                                 class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
                                 data-open_gate="BG1" data-wb="2">Open Gate 1</a>
@@ -1163,8 +1162,7 @@
                         @endif 
                                         `);
                         $(".row-btn-left").html(` 
-                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
-                                        
+                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')          
                             <a href="javascript:void(0)"
                                 class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
                                 data-open_gate="BG2" data-wb="2">Open Gate 2</a>
