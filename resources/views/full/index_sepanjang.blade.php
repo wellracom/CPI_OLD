@@ -1129,10 +1129,10 @@
                         @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
                         <a href="javascript:void(0)"
                                 class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                data-open_gate="BG2" data-wb="3">Open Gate 2</a>
+                                data-open_gate="BG2" data-wb="2">Open Gate 2</a>
                             <a href="javascript:void(0)"
                                 class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                data-close_gate="BG2" data-wb="3">Close Gate 2</a>
+                                data-close_gate="BG2" data-wb="2">Close Gate 2</a>
                            
                         @endif 
                                         `);
@@ -1140,10 +1140,10 @@
                         @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
                         <a href="javascript:void(0)"
                                 class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                data-open_gate="BG1" data-wb="3">Open Gate 1</a>
+                                data-open_gate="BG1" data-wb="2">Open Gate 1</a>
                             <a href="javascript:void(0)"
                                 class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                data-close_gate="BG1" data-wb="3">Close Gate 1</a>      
+                                data-close_gate="BG1" data-wb="2">Close Gate 1</a>      
                           
                         @endif  
                             `);
@@ -1155,20 +1155,20 @@
                         @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')                                   
                             <a href="javascript:void(0)"
                                 class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                data-open_gate="BG1" data-wb="2">Open Gate 1</a>
+                                data-open_gate="BG1" data-wb="3">Open Gate 1</a>
                             <a href="javascript:void(0)"
                                 class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                data-close_gate="BG1" data-wb="2">Close Gate 1</a>
+                                data-close_gate="BG1" data-wb="3">Close Gate 1</a>
                         @endif 
                                         `);
                         $(".row-btn-left").html(` 
                         @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')          
                             <a href="javascript:void(0)"
                                 class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                data-open_gate="BG2" data-wb="2">Open Gate 2</a>
+                                data-open_gate="BG2" data-wb="3">Open Gate 2</a>
                             <a href="javascript:void(0)"
                                 class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                data-close_gate="BG2" data-wb="2">Close Gate 2</a>
+                                data-close_gate="BG2" data-wb="3">Close Gate 2</a>
                         @endif 
                                         `);
                         wsBarrierGate("WB3");
