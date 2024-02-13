@@ -22,73 +22,33 @@ class FullRealController extends Controller
                 $bg = RealBarier::with('track')
                     ->where('type_scenario', $type_scenario)
                     ->where('next_status', $next_status)
-                    ->where(function ($query) {
-                        $query->whereBetween('created_at', [now()->subDays(7)->startOfDay(), now()->endOfDay()]);
-                        $query->whereNot(function ($query) {
-                            $query->where('next_status', 'completed')
-                                ->orWhere('next_status', 'reject all by qc');
-                        });
-                    })->orWhere(function ($query) {
-                        $query->whereBetween('created_at', [now()->startOfDay(), now()->endOfDay()]);
-                        $query->where(function ($query) {
-                            $query->where('next_status', 'completed')
-                                ->orWhere('next_status', 'reject all by qc');
-                        });
-                    })
+                    ->where('plat_nomor', $plat_nomor)
+                    ->whereBetween('created_at', [now()->startOfDay(), now()->endOfDay()])
                     ->orderByRaw("CASE WHEN next_status = 'completed' THEN 1  END ASC")
                     ->select('*');
-            } else if (!empty($type_scenario)) {
+            } else if (!empty($type_scenario) && !empty($next_status) && empty($plat_nomor)) {
                 $bg = RealBarier::with('track')
                     ->where('type_scenario', $type_scenario)
-                    ->where(function ($query) {
-                        $query->whereBetween('created_at', [now()->subDays(7)->startOfDay(), now()->endOfDay()]);
-                        $query->whereNot(function ($query) {
-                            $query->where('next_status', 'completed')
-                                ->orWhere('next_status', 'reject all by qc');
-                        });
-                    })->orWhere(function ($query) {
-                        $query->whereBetween('created_at', [now()->startOfDay(), now()->endOfDay()]);
-                        $query->where(function ($query) {
-                            $query->where('next_status', 'completed')
-                                ->orWhere('next_status', 'reject all by qc');
-                        });
-                    })
+                    ->where('next_status', $next_status)
+                    ->whereBetween('created_at', [now()->startOfDay(), now()->endOfDay()])
                     ->orderByRaw("CASE WHEN next_status = 'completed' THEN 1  END ASC")
                     ->select('*');
-            } else if (!empty($next_status)) {
+            } else if (!empty($type_scenario) && empty($next_status) && empty($plat_nomor)) {
+                $bg = RealBarier::with('track')
+                    ->where('type_scenario', $type_scenario)
+                    ->whereBetween('created_at', [now()->startOfDay(), now()->endOfDay()])
+                    ->orderByRaw("CASE WHEN next_status = 'completed' THEN 1  END ASC")
+                    ->select('*');
+            } else if (!empty($next_status) && empty($type_scenario) && empty($plat_nomor)) {
                 $bg = RealBarier::with('track')
                     ->where('next_status', $next_status)
-                    ->where(function ($query) {
-                        $query->whereBetween('created_at', [now()->subDays(7)->startOfDay(), now()->endOfDay()]);
-                        $query->whereNot(function ($query) {
-                            $query->where('next_status', 'completed')
-                                ->orWhere('next_status', 'reject all by qc');
-                        });
-                    })->orWhere(function ($query) {
-                        $query->whereBetween('created_at', [now()->startOfDay(), now()->endOfDay()]);
-                        $query->where(function ($query) {
-                            $query->where('next_status', 'completed')
-                                ->orWhere('next_status', 'reject all by qc');
-                        });
-                    })
+                    ->whereBetween('created_at', [now()->startOfDay(), now()->endOfDay()])
                     ->orderByRaw("CASE WHEN next_status = 'completed' THEN 1  END ASC")
                     ->select('*');
-            } else if (!empty($plat_nomor)) {
+            } else if (!empty($plat_nomor && empty($next_status) && empty($type_scenario))) {
                 $bg = RealBarier::with('track')
                     ->where('truck_no', 'like', "%$plat_nomor%")
-                    ->where(function ($query) {
-                        $query->whereBetween('created_at', [now()->subDays(7)->startOfDay(), now()->endOfDay()]);
-                        $query->whereNot(function ($query) {
-                            $query->where('next_status', 'completed')
-                                ->orWhere('next_status', 'reject all by qc');
-                        });
-                    })->orWhere(function ($query) {
-                        $query->whereBetween('created_at', [now()->startOfDay(), now()->endOfDay()]);
-                        $query->where(function ($query) {
-                            $query->where('next_status', 'completed')
-                                ->orWhere('next_status', 'reject all by qc');
-                        });
-                    })
+                    ->whereBetween('created_at', [now()->startOfDay(), now()->endOfDay()])
                     ->orderByRaw("CASE WHEN next_status = 'completed' THEN 1  END ASC")
                     ->select('*');
             } else {
