@@ -69,6 +69,9 @@
                             <li><a class="dropdown-item" href="{{ route('users.index') }}">
                                     <i class="fa fa-user-gear"></i> User Management</a>
                             </li>
+                            <li><a class="dropdown-item" href="{{ route('log_sap.index') }}">
+                                    <i class="fa fa-list-alt"></i> Log API SAP</a>
+                            </li>
                         @endif
                     @elseif (Request::is('log*'))
                         <li><a class="dropdown-item" href="{{ url('/') }}">
@@ -83,6 +86,9 @@
                         @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
                             <li><a class="dropdown-item" href="{{ route('users.index') }}">
                                     <i class="fa fa-user-gear"></i> User Management</a>
+                            </li>
+                            <li><a class="dropdown-item" href="{{ route('log_sap.index') }}">
+                                    <i class="fa fa-list-alt"></i> Log API SAP</a>
                             </li>
                         @endif
                     @elseif(Request::is('full_table*'))
@@ -99,6 +105,9 @@
                             <li><a class="dropdown-item" href="{{ route('users.index') }}">
                                     <i class="fa fa-user-gear"></i> User Management</a>
                             </li>
+                            <li><a class="dropdown-item" href="{{ route('log_sap.index') }}">
+                                    <i class="fa fa-list-alt"></i> Log API SAP</a>
+                            </li>
                         @endif
                     @elseif (Request::is('users*'))
                         <li><a class="dropdown-item" href="{{ route('full_table') }}">
@@ -113,6 +122,29 @@
                         <li><a class="dropdown-item" href="{{ route('report.index') }}">
                                 <i class="fa fa-clipboard"></i> Report Barrier Gate</a>
                         </li>
+                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
+                            <li><a class="dropdown-item" href="{{ route('log_sap.index') }}">
+                                    <i class="fa fa-list-alt"></i> Log API SAP</a>
+                            </li>
+                        @endif
+                    @elseif (Request::is('sap_log*'))
+                        <li><a class="dropdown-item" href="{{ route('full_table') }}">
+                                <i class="fa fa-table"></i> Dashboard Monitor</a>
+                        </li>
+                        <li><a class="dropdown-item" href="{{ url('/') }}">
+                                <i class="fa fa-tv"></i> Realtime Monitor</a>
+                        </li>
+                        <li><a class="dropdown-item" href="{{ route('log.index') }}">
+                                <i class="fa fa-history"></i> Log Barrier Gate</a>
+                        </li>
+                        <li><a class="dropdown-item" href="{{ route('report.index') }}">
+                                <i class="fa fa-clipboard"></i> Report Barrier Gate</a>
+                        </li>
+                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
+                            <li><a class="dropdown-item" href="{{ route('users.index') }}">
+                                    <i class="fa fa-user-gear"></i> User Management</a>
+                            </li>
+                        @endif
                     @else
                         <li><a class="dropdown-item" href="{{ route('full_table') }}">
                                 <i class="fa fa-table"></i> Dashboard Monitor</a>
@@ -126,6 +158,9 @@
                         @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
                             <li><a class="dropdown-item" href="{{ route('users.index') }}">
                                     <i class="fa fa-user-gear"></i> User Management</a>
+                            </li>
+                            <li><a class="dropdown-item" href="{{ route('log_sap.index') }}">
+                                    <i class="fa fa-list-alt"></i> Log API SAP</a>
                             </li>
                         @endif
                     @endif

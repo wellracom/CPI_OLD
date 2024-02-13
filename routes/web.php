@@ -20,6 +20,7 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ResetPassword;
 use App\Http\Controllers\ChangePassword;
 use App\Http\Controllers\FullRealController;
+use App\Http\Controllers\LogApiSapController;
 use App\Http\Controllers\LogBarierGateController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\UserController;
@@ -43,6 +44,7 @@ Route::group(['middleware' => ['auth', 'prevent-back-history']], function () {
 	Route::get('/', [FullRealController::class, 'index']);
 	Route::get('/home', [HomeController::class, 'index']);
 	Route::get('/log', [LogBarierGateController::class, 'index'])->name('log.index');
+	Route::get('/sap_log', [LogApiSapController::class, 'index'])->name('log_sap.index');
 	Route::get('/report', [ReportController::class, 'index'])->name('report.index');
 	Route::get('/full_page/{parameter?}', [FullRealController::class, 'index'])->name('full_page');
 	Route::get('/full_table', [FullRealController::class, 'index'])->name('full_table');
