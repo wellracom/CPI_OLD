@@ -9,6 +9,7 @@ use App\Models\LogBarierGate;
 use Illuminate\Http\Response;
 use App\Helpers\CodeNumbering;
 use App\Events\BarierGateEvent;
+use App\Models\LogApiSap;
 use App\Models\TokenBarrierGate;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -25,6 +26,11 @@ class BarierRealTimeController extends Controller
         $arrival_date = $request->arrival_date;
         $body_sap = json_encode($request->all());
         $api_url = env('API_URL');
+
+        $log_sap = new LogApiSap();
+        $log_sap->url = $request->url();
+        $log_sap->json_sap = $body_sap;
+        $log_sap->save();
 
         DB::beginTransaction();
         try {
@@ -132,6 +138,11 @@ class BarierRealTimeController extends Controller
         $scaling_date_4 = $request->scaling_date_4;
         $scaling_time_4 = $request->scaling_time_4;
         $qty_scaling_4 = preg_replace("/[^0-9]/", "", $request->qty_scaling_4);
+
+        $log_sap = new LogApiSap();
+        $log_sap->url = $request->url();
+        $log_sap->json_sap = $body_sap;
+        $log_sap->save();
 
         DB::beginTransaction();
         try {
@@ -296,6 +307,10 @@ class BarierRealTimeController extends Controller
     public function update_token(Request $request)
     {
         $token = $request->token;
+        $log_sap = new LogApiSap();
+        $log_sap->url = $request->url();
+        $log_sap->json_sap = json_encode($request->all());
+        $log_sap->save();
         try {
             $cek_token = TokenBarrierGate::first();
             if (!$cek_token) {
@@ -329,6 +344,11 @@ class BarierRealTimeController extends Controller
     {
         $wb = $request->wb;
         $api_url = env('API_URL');
+
+        $log_sap = new LogApiSap();
+        $log_sap->url = $request->url();
+        $log_sap->json_sap = json_encode($request->all());
+        $log_sap->save();
 
         if ($wb) {
             $response = Http::get("{$api_url}/status?WB={$wb}");
@@ -394,6 +414,11 @@ class BarierRealTimeController extends Controller
         $qty_scaling_4 = preg_replace("/[^0-9]/", "", $request->qty_scaling_4);
 
         $api_url = env('API_URL');
+
+        $log_sap = new LogApiSap();
+        $log_sap->url = $request->url();
+        $log_sap->json_sap = $body_sap;
+        $log_sap->save();
 
         DB::beginTransaction();
         try {
