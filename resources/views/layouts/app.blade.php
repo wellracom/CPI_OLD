@@ -31,6 +31,8 @@
             Barrier Gate - Lampung Fedmil
         @elseif (env('APP_NAME') == 'BARRIER_GATE_DEMAK_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_DEMAK_DEVELOPMENT')
             Barrier Gate - Demak
+        @elseif (env('APP_NAME') == 'BARRIER_GATE_BIMA_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_BIMA_DEVELOPMENT')
+            Barrier Gate - Bima
         @else
             Barrier Gate
         @endif
