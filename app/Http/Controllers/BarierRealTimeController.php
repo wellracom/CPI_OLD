@@ -79,6 +79,7 @@ class BarierRealTimeController extends Controller
                 } finally {
                     Http::post("{$api_url}/real-time", [
                         'status' => $log->next_status,
+                        'from'    => 'SAP',
                         'action' => null
                     ]);
                 }
@@ -285,6 +286,7 @@ class BarierRealTimeController extends Controller
             } finally {
                 Http::post("{$api_url}/real-time", [
                     'status'  => $next_status,
+                    'from'    => 'SAP',
                     'action'  => null,
                 ]);
             }
@@ -628,6 +630,7 @@ class BarierRealTimeController extends Controller
                                             'open_gate'  => $open_gate,
                                             'wb_condition'  => $wb_condition,
                                             'direction'  => $direction,
+                                            'from'    => 'SAP',
                                             'truck_no' => !empty($truck_no) ? $truck_no : $cek_rb->truck_no
                                         ]);
                                     }
@@ -849,6 +852,7 @@ class BarierRealTimeController extends Controller
                                             'open_gate'  => $open_gate,
                                             'wb_condition'  => $wb_condition,
                                             'direction'  => $direction,
+                                            'from'    => 'SAP',
                                             'truck_no' => !empty($truck_no) ? $truck_no : $cek_rb->truck_no
                                         ]);
                                     }
@@ -999,6 +1003,7 @@ class BarierRealTimeController extends Controller
                                 'wb'  => null,
                                 'open_gate'  => null,
                                 'direction' => null,
+                                'from'    => 'SAP',
                                 'wb_condition'  => null,
                             ]);
                         }

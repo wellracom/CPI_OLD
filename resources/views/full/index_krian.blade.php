@@ -2093,7 +2093,7 @@
                         }
 
                         if (val_bg === `WB${data.wb}`) {
-                            if (!data.from === 'web-btn') {
+                            if (data.from === 'SAP') {
                                 playAudio();
                             }
                         }
