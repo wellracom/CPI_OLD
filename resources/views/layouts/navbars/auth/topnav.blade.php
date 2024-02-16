@@ -68,7 +68,7 @@
                                 <i class="fa fa-history"></i> Log Barrier Gate</a>
                         </li>
                         <li><a class="dropdown-item" href="{{ route('antrian.index') }}">
-                                <i class="fa fa-list"></i> Queue Barrier Gate</a>
+                                <i class="fa fa-list"></i> Antrian Barrier Gate</a>
                         </li>
                         @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
                             <li><a class="dropdown-item" href="{{ route('users.index') }}">

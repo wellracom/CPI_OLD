@@ -1,6 +1,6 @@
 @extends('layouts.app', ['class' => 'g-sidenav-show bg-gray-100'])
 @section('content')
-    @include('layouts.navbars.auth.topnav', ['title' => 'Queue Barrier Gate'])
+    @include('layouts.navbars.auth.topnav', ['title' => 'Antrian Barrier Gate'])
     <style>
         .pagination-container {
             position: fixed;
@@ -87,7 +87,7 @@
                                 <div class="cardqueue cardqueue-1 text-center">
                                     <h4>${val.jenis_kendaraan == null ? '-' : val.jenis_kendaraan}</h4>
                                     <hr class="my-0">
-                                    <h2 class="text-white">
+                                    <h2 class="text-dark">
                                         ${val.truck_no}
                                     </h2>
                                     <h6>${val.type_scenario}</h6>

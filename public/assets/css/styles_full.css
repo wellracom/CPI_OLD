@@ -35,7 +35,7 @@ html {
 
 .cardqueue {
     background: url() center;
-    color: #fff;
+    color: #000;
     border-radius: 1rem;
     padding: 0px 18px;
     transition: 0.5s ease;
@@ -65,7 +65,7 @@ html {
 }
 
 .cardqueue-1::before {
-    background: linear-gradient(90deg, #b527cf 0%, #3546f0 100%);
+    background: yellow;
 }
 
 .form-nopol {
