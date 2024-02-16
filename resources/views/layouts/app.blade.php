@@ -33,6 +33,8 @@
             Barrier Gate - Demak
         @elseif (env('APP_NAME') == 'BARRIER_GATE_BIMA_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_BIMA_DEVELOPMENT')
             Barrier Gate - Bima
+        @elseif (env('APP_NAME') == 'BARRIER_GATE_MAKASSAR_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_MAKASSAR_DEVELOPMENT')
+            Barrier Gate - Makassar
         @else
             Barrier Gate
         @endif
