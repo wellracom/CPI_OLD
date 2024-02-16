@@ -33,6 +33,41 @@ html {
 
 }
 
+.cardqueue {
+    background: url() center;
+    color: #fff;
+    border-radius: 1rem;
+    padding: 0px 18px;
+    transition: 0.5s ease;
+    overflow: hidden;
+    transform: translate(0);
+}
+
+.cardqueue::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+}
+
+.cardqueue-1 {
+    background-size: cover;
+    transform: scale(1.02);
+    margin-right: 40px;
+}
+
+.cardqueue-1:hover {
+    transform: scale(1.11);
+    box-shadow: -7px 4px 28px -3px #b527cf;
+}
+
+.cardqueue-1::before {
+    background: linear-gradient(90deg, #b527cf 0%, #3546f0 100%);
+}
+
 .form-nopol {
     display: block;
     width: 100%;

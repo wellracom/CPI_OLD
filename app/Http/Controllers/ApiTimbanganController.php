@@ -141,7 +141,9 @@ class ApiTimbanganController extends Controller
                             'wb_condition'  => $wb_condition,
                             'direction'  => null,
                             'truck_no' => !empty($cek_rb->truck_no) ? $cek_rb->truck_no : '',
-                            'from' => $from
+                            'from' => $from,
+                            'antrian' => false,
+                            'data_antrian' => []
                         ]);
 
                         $log = new LogBarierGate();

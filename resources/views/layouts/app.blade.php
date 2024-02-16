@@ -58,7 +58,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/sweetalert2.min.css?v=1.0.0') }}" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('assets/jquery-confirm/jquery.confirm.min.css?v=1.0.0') }}">
 
-    <link rel="stylesheet" href="{{ asset('assets/css/styles_full.css?v=1.1.4') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/styles_full.css?v=1.1.5') }}">
 
     <link rel="stylesheet" href="{{ asset('assets/css/select2.min.css?v=1.0.0') }}" />
 

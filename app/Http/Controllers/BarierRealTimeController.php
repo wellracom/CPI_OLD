@@ -80,7 +80,9 @@ class BarierRealTimeController extends Controller
                     Http::post("{$api_url}/real-time", [
                         'status' => $log->next_status,
                         'from'    => 'SAP',
-                        'action' => null
+                        'action' => null,
+                        'antrian' => false,
+                        'data_antrian' => []
                     ]);
                 }
             }
@@ -288,6 +290,8 @@ class BarierRealTimeController extends Controller
                     'status'  => $next_status,
                     'from'    => 'SAP',
                     'action'  => null,
+                    'antrian' => false,
+                    'data_antrian' => []
                 ]);
             }
         } catch (QueryException $th) {
@@ -631,7 +635,9 @@ class BarierRealTimeController extends Controller
                                             'wb_condition'  => $wb_condition,
                                             'direction'  => $direction,
                                             'from'    => 'SAP',
-                                            'truck_no' => !empty($truck_no) ? $truck_no : $cek_rb->truck_no
+                                            'truck_no' => !empty($truck_no) ? $truck_no : $cek_rb->truck_no,
+                                            'antrian' => true,
+                                            'data_antrian' => [$plant, $sequence, $arrival_date]
                                         ]);
                                     }
                                 } else {
@@ -853,7 +859,9 @@ class BarierRealTimeController extends Controller
                                             'wb_condition'  => $wb_condition,
                                             'direction'  => $direction,
                                             'from'    => 'SAP',
-                                            'truck_no' => !empty($truck_no) ? $truck_no : $cek_rb->truck_no
+                                            'truck_no' => !empty($truck_no) ? $truck_no : $cek_rb->truck_no,
+                                            'antrian' => true,
+                                            'data_antrian' => [$plant, $sequence, $arrival_date]
                                         ]);
                                     }
                                 } else {
@@ -1005,6 +1013,8 @@ class BarierRealTimeController extends Controller
                                 'direction' => null,
                                 'from'    => 'SAP',
                                 'wb_condition'  => null,
+                                'antrian' => true,
+                                'data_antrian' => [$plant, $sequence, $arrival_date]
                             ]);
                         }
                     } else {

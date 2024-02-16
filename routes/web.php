@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AntrianBarierGateController;
 use App\Http\Controllers\ApiTimbanganController;
 use App\Http\Controllers\BarierRealTimeController;
 use Illuminate\Support\Facades\Route;
@@ -46,11 +47,13 @@ Route::group(['middleware' => ['auth', 'prevent-back-history']], function () {
 	Route::get('/log', [LogBarierGateController::class, 'index'])->name('log.index');
 	Route::get('/sap_log', [LogApiSapController::class, 'index'])->name('log_sap.index');
 	Route::get('/report', [ReportController::class, 'index'])->name('report.index');
+	Route::get('/antrian', [AntrianBarierGateController::class, 'index'])->name('antrian.index');
 	Route::get('/full_page/{parameter?}', [FullRealController::class, 'index'])->name('full_page');
 	Route::get('/full_table', [FullRealController::class, 'index'])->name('full_table');
 	Route::post('/get_bearier', [ApiTimbanganController::class, 'get_barrier_new'])->name('get_bearier');
 	Route::post('/register', [RegisterController::class, 'store'])->name('register.perform');
 	Route::post('/ajax_get_ts', [FullRealController::class, 'ajax_get_ts'])->name('get.ts');
+	Route::post('/ajax_data_queue', [AntrianBarierGateController::class, 'ajax_data_queue'])->name('get.queue');
 	Route::post('/ajax_get_sts', [FullRealController::class, 'ajax_get_sts'])->name('get.sts');
 	Route::post('/ajax_report', [ReportController::class, 'ajax_report'])->name('get.report');
 	Route::post('/ajax_detail_barrier', [ReportController::class, 'ajax_detail_barrier'])->name('get.detail.barrier');
