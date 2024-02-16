@@ -715,6 +715,13 @@
 
                         pieChartsScenario(pieData);
 
+                        $.each(res[1], function(index, item) {
+                            if (item.name === null) {
+                                item.name = 'Undefined';
+                            }
+                        });
+
+                        console.log(res[1]);
                         pieChartsTruck(res[1]);
 
                         barData1.push({
