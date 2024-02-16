@@ -474,6 +474,8 @@ class FullRealController extends Controller
             return view('full.index_sepanjang');
         } else if (env('APP_NAME') == 'BARRIER_GATE_CIREBON_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_CIREBON_DEVELOPMENT' || env('APP_NAME') == 'BARRIER_GATE_DEMAK_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_DEMAK_DEVELOPMENT' || env('APP_NAME') == 'BARRIER_GATE_SEMARANG_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_SEMARANG_DEVELOPMENT') {
             return view('full.index_csd');
+        } else if (env('APP_NAME') == 'BARRIER_GATE_MAKASSAR_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_MAKASSAR_DEVELOPMENT') {
+            return view('full.index_makassar');
         } else {
             return view('full.index');
         }
