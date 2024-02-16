@@ -46,11 +46,12 @@ class RealBarier extends Model
             ->get();
     }
 
-    public static function generateVehicleReport()
+    public static function generateVehicleReport($date_start, $date_end)
     {
         return self::select('jenis_kendaraan as name', DB::raw('COUNT(*) as value'))
             ->whereNotNull('jenis_kendaraan')
             ->where('jenis_kendaraan', '!=', '')
+            ->whereBetween('arrival_date', ["{$date_start}", "{$date_end}"])
             ->groupBy('jenis_kendaraan')
             ->get();
     }

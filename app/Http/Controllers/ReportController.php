@@ -21,7 +21,7 @@ class ReportController extends Controller
         DB::statement("SET sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''));");
         if ($request->ajax() && !empty($date_start) && !empty($date_end)) {
             $rp1 = RealBarier::generateReport($date_start, $date_end);
-            $rp2 = RealBarier::generateVehicleReport();
+            $rp2 = RealBarier::generateVehicleReport($date_start, $date_end);
 
             $report = [$rp1, $rp2];
         }
