@@ -159,7 +159,9 @@
                                             @elseif (env('APP_NAME') == 'BARRIER_GATE_BIMA_PRODUCTION' ||
                                                     env('APP_NAME') == 'BARRIER_GATE_BIMA_DEVELOPMENT' ||
                                                     env('APP_NAME') == 'BARRIER_GATE_PREMIX_PRODUCTION' ||
-                                                    env('APP_NAME') == 'BARRIER_GATE_PREMIX_DEVELOPMENT')
+                                                    env('APP_NAME') == 'BARRIER_GATE_PREMIX_DEVELOPMENT' ||
+                                                    env('APP_NAME') == 'BARRIER_GATE_GORONTALO_PRODUCTION' ||
+                                                    env('APP_NAME') == 'BARRIER_GATE_GORONTALO_DEVELOPMENT')
                                                 <option value="WB1">Jembatan Timbang 1</option>
                                             @else
                                                 <option value="WB1">Jembatan Timbang 1</option>
