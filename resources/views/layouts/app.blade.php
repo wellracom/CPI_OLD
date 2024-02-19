@@ -139,7 +139,10 @@
                                     <label for="default_wb" class="col-sm-3 ">Default Jembatan Timbang</label>
                                     <div class="col-sm-8">
                                         <select name="default_wb" id="default_wb" class="form-control">
-                                            @if (env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_DEVELOPMENT')
+                                            @if (env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_PRODUCTION' ||
+                                                    env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_DEVELOPMENT' ||
+                                                    env('APP_NAME') == 'BARRIER_GATE_MAKASSAR_PRODUCTION' ||
+                                                    env('APP_NAME') == 'BARRIER_GATE_MAKASSAR_DEVELOPMENT')
                                                 <option value="WB1">Jembatan Timbang 1</option>
                                                 <option value="WB2">Jembatan Timbang 2</option>
                                                 <option value="WB3">Jembatan Timbang 3</option>
