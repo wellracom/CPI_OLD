@@ -39,6 +39,9 @@
             @elseif (env('APP_NAME') == 'BARRIER_GATE_MAKASSAR_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_MAKASSAR_DEVELOPMENT')
                 <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk -
                     Makassar</span>
+            @elseif (env('APP_NAME') == 'BARRIER_GATE_GORONTALO_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_GORONTALO_DEVELOPMENT')
+                <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk -
+                    Gorontalo</span>
             @else
                 <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk</span>
             @endif
