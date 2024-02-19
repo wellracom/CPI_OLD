@@ -468,8 +468,8 @@ class FullRealController extends Controller
             return view('full.index_krian');
         } else if (env('APP_NAME') == 'BARRIER_GATE_BALAJARA_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_BALAJARA_DEVELOPMENT') {
             return view('full.index_balaraja');
-        } else if (env('APP_NAME') == 'BARRIER_GATE_PREMIX_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_PREMIX_DEVELOPMENT') {
-            return view('full.index_premix');
+        } else if (env('APP_NAME') == 'BARRIER_GATE_PREMIX_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_PREMIX_DEVELOPMENT' || env('APP_NAME') == 'BARRIER_GATE_GORONTALO_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_GORONTALO_DEVELOPMENT') {
+            return view('full.index_pg');
         } else if (env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_DEVELOPMENT') {
             return view('full.index_sepanjang');
         } else if (env('APP_NAME') == 'BARRIER_GATE_CIREBON_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_CIREBON_DEVELOPMENT' || env('APP_NAME') == 'BARRIER_GATE_DEMAK_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_DEMAK_DEVELOPMENT' || env('APP_NAME') == 'BARRIER_GATE_SEMARANG_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_SEMARANG_DEVELOPMENT') {
