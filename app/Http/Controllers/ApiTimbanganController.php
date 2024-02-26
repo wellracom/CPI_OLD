@@ -94,72 +94,89 @@ class ApiTimbanganController extends Controller
                     $name = auth()->user()->fullname;
 
                     if ($plant && $sequence && $arrival_date) {
-                        if ($close_gate) {
-                            $status = "WB {$wb}, close gate {$close_gate} - by Dashboard Web | {$name}";
+                        if ($plant == '0' && $sequence == '0') {
+                            $log = new LogBarierGate();
+                            $log->plant = "-";
+                            $log->sequence = "-";
+                            $log->arrival_date = date('Y-m-d');
+                            $log->date_at = date('Y-m-d');
+                            if ($close_gate) {
+                                $log->status = "WB {$wb}, close gate {$close_gate} - by Dashboard Web | {$name}";
+                                $log->next_status = "WB {$wb}, close gate {$close_gate} - by Dashboard Web | {$name}";
+                            } else {
+                                $log->status = "WB {$wb}, open gate {$open_gate} - by Dashboard Web | {$name}";
+                                $log->next_status = " WB {$wb}, open gate {$open_gate} - by Dashboard Web | {$name}";
+                            }
+                            $log->code_bg = 0;
+                            $log->save();
                         } else {
-                            $status = "WB {$wb}, open gate {$open_gate} - by Dashboard Web | {$name}";
+                            if ($close_gate) {
+                                $status = "WB {$wb}, close gate {$close_gate} - by Dashboard Web | {$name}";
+                            } else {
+                                $status = "WB {$wb}, open gate {$open_gate} - by Dashboard Web | {$name}";
+                            }
+
+                            $ts_old = TrackStatus::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->orderBy('id', 'DESC')->first();
+
+                            if ($ts_old) {
+                                $status_ts_old = $ts_old->status;
+
+                                $ts_old->delete();
+
+                                $ts = new TrackStatus();
+                                $ts_arr = [
+                                    [
+                                        'plant' => $plant,
+                                        'sequence' => $sequence,
+                                        'arrival_date' => $arrival_date,
+                                        'status' => $status,
+                                        'created_at' => now(),
+                                        'updated_at' => now()
+                                    ],
+                                    [
+                                        'plant' => $plant,
+                                        'sequence' => $sequence,
+                                        'arrival_date' => $arrival_date,
+                                        'status' => $status_ts_old,
+                                        'created_at' => now(),
+                                        'updated_at' => now()
+                                    ]
+                                ];
+                                $ts->insert($ts_arr);
+                            }
+
+                            $cek_rb = RealBarier::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->first();
+
+                            $cek_rb->updated_at = now();
+                            $cek_rb->update();
+
+                            Http::post("{$api_url}/real-time", [
+                                'status'  => $status,
+                                'wb'  => $wb,
+                                'open_gate'  => $open_gate,
+                                'wb_condition'  => $wb_condition,
+                                'direction'  => null,
+                                'truck_no' => !empty($cek_rb->truck_no) ? $cek_rb->truck_no : '',
+                                'from' => $from,
+                                'antrian' => false,
+                                'data_antrian' => []
+                            ]);
+
+                            $log = new LogBarierGate();
+                            $log->plant = $plant;
+                            $log->sequence = $sequence;
+                            $log->arrival_date = $arrival_date;
+                            $log->date_at = date('Y-m-d');
+                            if ($close_gate) {
+                                $log->status = "WB {$wb}, close gate {$close_gate} - by Dashboard Web | {$name}";
+                                $log->next_status = "WB {$wb}, close gate {$close_gate} - by Dashboard Web | {$name}";
+                            } else {
+                                $log->status = "WB {$wb}, open gate {$open_gate} - by Dashboard Web | {$name}";
+                                $log->next_status = " WB {$wb}, open gate {$open_gate} - by Dashboard Web | {$name}";
+                            }
+                            $log->code_bg = 0;
+                            $log->save();
                         }
-
-                        $ts_old = TrackStatus::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->orderBy('id', 'DESC')->first();
-
-                        if ($ts_old) {
-                            $status_ts_old = $ts_old->status;
-
-                            $ts_old->delete();
-
-                            $ts = new TrackStatus();
-                            $ts_arr = [
-                                [
-                                    'plant' => $plant,
-                                    'sequence' => $sequence,
-                                    'arrival_date' => $arrival_date,
-                                    'status' => $status,
-                                    'created_at' => now(),
-                                    'updated_at' => now()
-                                ],
-                                [
-                                    'plant' => $plant,
-                                    'sequence' => $sequence,
-                                    'arrival_date' => $arrival_date,
-                                    'status' => $status_ts_old,
-                                    'created_at' => now(),
-                                    'updated_at' => now()
-                                ]
-                            ];
-                            $ts->insert($ts_arr);
-                        }
-
-                        $cek_rb = RealBarier::where('plant', $plant)->where('sequence', $sequence)->where('arrival_date', $arrival_date)->first();
-
-                        $cek_rb->updated_at = now();
-                        $cek_rb->update();
-
-                        Http::post("{$api_url}/real-time", [
-                            'status'  => $status,
-                            'wb'  => $wb,
-                            'open_gate'  => $open_gate,
-                            'wb_condition'  => $wb_condition,
-                            'direction'  => null,
-                            'truck_no' => !empty($cek_rb->truck_no) ? $cek_rb->truck_no : '',
-                            'from' => $from,
-                            'antrian' => false,
-                            'data_antrian' => []
-                        ]);
-
-                        $log = new LogBarierGate();
-                        $log->plant = $plant;
-                        $log->sequence = $sequence;
-                        $log->arrival_date = $arrival_date;
-                        $log->date_at = date('Y-m-d');
-                        if ($close_gate) {
-                            $log->status = "WB {$wb}, close gate {$close_gate} - by Dashboard Web | {$name}";
-                            $log->next_status = "WB {$wb}, close gate {$close_gate} - by Dashboard Web | {$name}";
-                        } else {
-                            $log->status = "WB {$wb}, open gate {$open_gate} - by Dashboard Web | {$name}";
-                            $log->next_status = " WB {$wb}, open gate {$open_gate} - by Dashboard Web | {$name}";
-                        }
-                        $log->code_bg = 0;
-                        $log->save();
                     } else {
                         $log = new LogBarierGate();
                         $log->plant = "-";

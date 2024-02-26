@@ -242,6 +242,8 @@
                 </div>
                 <div class="modal-body">
                     <form class="row gx-3 gy-2 align-items-center savewb-form">
+                        <input type="hidden" name="open_gate">
+                        <input type="hidden" name="wb">
                         <div class="col-sm-3">
                             <label class="visually-hidden" for="plant">Plant</label>
                             <input type="text" class="form-control" id="plant" name="plant" autocomplete="off"

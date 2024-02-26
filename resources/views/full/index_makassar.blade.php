@@ -89,11 +89,11 @@
                                     <div class="col-lg-3 col-sm-12 row-btn-right">
                                         @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
                                             <a href="javascript:void(0)"
-                                                class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                                data-open_gate="BG2" data-wb="2">Open Gate 2</a>
+                                                class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
+                                                data-open_gate="BG1" data-wb="2">Open Gate 1</a>
                                             <a href="javascript:void(0)"
-                                                class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                                data-close_gate="BG2" data-wb="2">Close Gate 2</a>
+                                                class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
+                                                data-close_gate="BG1" data-wb="2">Close Gate 1</a>
                                         @endif
                                     </div>
                                     <div class="col-lg-6 col-sm-12 d-flex justify-content-center p-0 m-0" id="bg-svg">
@@ -101,11 +101,11 @@
                                     <div class="col-lg-3 col-sm-12 row-btn-left">
                                         @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
                                             <a href="javascript:void(0)"
-                                                class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                                data-open_gate="BG1" data-wb="2">Open Gate 1</a>
+                                                class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
+                                                data-open_gate="BG2" data-wb="2">Open Gate 2</a>
                                             <a href="javascript:void(0)"
-                                                class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                                data-close_gate="BG1" data-wb="2">Close Gate 1</a>
+                                                class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
+                                                data-close_gate="BG2" data-wb="2">Close Gate 2</a>
                                         @endif
                                     </div>
                                 </div>
@@ -114,48 +114,24 @@
                                     <div class="col-lg-3 col-sm-12 row-btn-right">
                                         @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
                                             <a href="javascript:void(0)"
-                                                class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                                data-open_gate="BG2" data-wb="3">Open Gate 2</a>
-                                            <a href="javascript:void(0)"
-                                                class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                                data-close_gate="BG2" data-wb="3">Close Gate 2</a>
-                                        @endif
-                                    </div>
-                                    <div class="col-lg-6 col-sm-12 d-flex justify-content-center p-0 m-0" id="bg-svg">
-                                    </div>
-                                    <div class="col-lg-3 col-sm-12 row-btn-left">
-                                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
-                                            <a href="javascript:void(0)"
                                                 class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
                                                 data-open_gate="BG1" data-wb="3">Open Gate 1</a>
                                             <a href="javascript:void(0)"
                                                 class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
                                                 data-close_gate="BG1" data-wb="3">Close Gate 1</a>
                                         @endif
-                                    </div>
-                                </div>
-                            @elseif (auth()->user()->default_wb === 'WB4')
-                                <div class="row align-items-center">
-                                    <div class="col-lg-3 col-sm-12 row-btn-right">
-                                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
-                                            <a href="javascript:void(0)"
-                                                class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                                data-open_gate="BG2" data-wb="4">Open Gate 2</a>
-                                            <a href="javascript:void(0)"
-                                                class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                                data-close_gate="BG2" data-wb="4">Close Gate 2</a>
-                                        @endif
+
                                     </div>
                                     <div class="col-lg-6 col-sm-12 d-flex justify-content-center p-0 m-0" id="bg-svg">
                                     </div>
                                     <div class="col-lg-3 col-sm-12 row-btn-left">
                                         @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
                                             <a href="javascript:void(0)"
-                                                class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                                data-open_gate="BG1" data-wb="4">Open Gate 1</a>
+                                                class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
+                                                data-open_gate="BG2" data-wb="3">Open Gate 2</a>
                                             <a href="javascript:void(0)"
-                                                class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                                data-close_gate="BG1" data-wb="4">Close Gate 1</a>
+                                                class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
+                                                data-close_gate="BG2" data-wb="3">Close Gate 2</a>
                                         @endif
                                     </div>
                                 </div>
@@ -1187,16 +1163,6 @@
                         $(".bg_val").val("Jembatan Timbang 2");
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` 
-                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')      
-                            <a href="javascript:void(0)"
-                                class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                data-open_gate="BG1" data-wb="2">Open Gate 1</a>
-                            <a href="javascript:void(0)"
-                                class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                data-close_gate="BG1" data-wb="2">Close Gate 1</a>
-                        @endif
-                                        `);
-                        $(".row-btn-right").html(` 
                         @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
                             <a href="javascript:void(0)"
                                 class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
@@ -1206,21 +1172,21 @@
                                 data-close_gate="BG2" data-wb="2">Close Gate 2</a>
                         @endif
                                         `);
+                        $(".row-btn-right").html(` 
+                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')      
+                            <a href="javascript:void(0)"
+                                class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
+                                data-open_gate="BG1" data-wb="2">Open Gate 1</a>
+                            <a href="javascript:void(0)"
+                                class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
+                                data-close_gate="BG1" data-wb="2">Close Gate 1</a>
+                        @endif
+                                        `);
                         wsBarrierGate("WB2");
                     } else if (val == "WB3") {
                         $(".bg_val").val("Jembatan Timbang 3");
                         $("#bg-svg").html("");
                         $(".row-btn-left").html(` 
-                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')      
-                            <a href="javascript:void(0)"
-                                class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                data-open_gate="BG1" data-wb="3">Open Gate 1</a>
-                            <a href="javascript:void(0)"
-                                class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                data-close_gate="BG1" data-wb="3">Close Gate 1</a>
-                        @endif
-                                        `);
-                        $(".row-btn-right").html(` 
                         @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
                             <a href="javascript:void(0)"
                                 class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
@@ -1228,6 +1194,16 @@
                             <a href="javascript:void(0)"
                                 class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
                                 data-close_gate="BG2" data-wb="3">Close Gate 2</a>
+                        @endif
+                                        `);
+                        $(".row-btn-right").html(` 
+                        @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')      
+                            <a href="javascript:void(0)"
+                                class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
+                                data-open_gate="BG1" data-wb="3">Open Gate 1</a>
+                            <a href="javascript:void(0)"
+                                class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
+                                data-close_gate="BG1" data-wb="3">Close Gate 1</a>
                         @endif
                                         `);
                         wsBarrierGate("WB3");
@@ -2136,13 +2112,17 @@
                     return alert('Connection websocket failed!');
                 }
 
-                let ws = new WebSocket(`${ws_url}/${WB}`);
+                let svgExample, ws = new WebSocket(`${ws_url}/${WB}`);
 
                 ws.onopen = function(event) {
                     console.log('Connection Barrier Gate Established');
                 };
 
-                let svgExample = "{{ asset('img/svg/barrier-gate.svg') }}";
+                if (WB == 'WB2' || WB == 'WB3') {
+                    svgExample = "{{ asset('img/svg/barrier-gate-reverse.svg') }}";
+                } else {
+                    svgExample = "{{ asset('img/svg/barrier-gate.svg') }}";
+                }
                 scadavisInit({
                     container: 'bg-svg',
                     iframeparams: 'frameborder="0" height="360" width="650"',
