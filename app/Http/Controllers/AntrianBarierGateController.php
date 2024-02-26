@@ -17,7 +17,7 @@ class AntrianBarierGateController extends Controller
     {
         $data = [];
         if ($request->ajax()) {
-            $data = RealBarier::where('next_status', 'please do scale 1')->whereBetween('created_at', [now()->subDays(2)->startOfDay(), now()->endOfDay()])->orderBy('id', 'DESC')->paginate(16);
+            $data = RealBarier::where('next_status', 'please do scale 1')->orWhere('next_status', 'please do scale 2')->orWhere('next_status', 'please do scale 3')->orWhere('next_status', 'please do scale 4')->whereBetween('created_at', [now()->subDays(2)->startOfDay(), now()->endOfDay()])->orderBy('id', 'DESC')->paginate(16);
         }
         return response()->json([
             'data' => $data->items(),

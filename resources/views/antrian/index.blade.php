@@ -82,15 +82,46 @@
                     let queue_html = ""
                     if (res.length > 0) {
                         res.forEach((val, key) => {
+                            const dateObject = new Date(val.created_at);
+                            const options = {
+                                timeZone: 'Asia/Jakarta',
+                                hour12: false,
+                                year: 'numeric',
+                                month: '2-digit',
+                                day: '2-digit',
+                                hour: '2-digit',
+                                minute: '2-digit',
+                                second: '2-digit'
+                            };
+                            const formattedDateTime = dateObject.toLocaleString('en-US', options),
+                                typeScenario = val.type_scenario.split(" ");
+                            let bg_card;
+
+                            if (typeScenario[0] == 'inbound') {
+                                bg_card = 'bg-success';
+                            } else if (typeScenario[0] == 'outbound') {
+                                bg_card = 'bg-primary';
+                            } else {
+                                bg_card = 'bg-info';
+                            }
                             queue_html += `
                             <div class="col-md-3 my-3 queue-${val.plant}|${val.sequence}|${val.arrival_date}" data-plant="${val.plant}" data-sequence="${val.sequence}" data-arrival_date="${val.arrival_date}">
-                                <div class="cardqueue cardqueue-1 text-center">
-                                    <h4>${val.jenis_kendaraan == null ? '-' : val.jenis_kendaraan}</h4>
+                                <div class="cardqueue cardqueue-1 ${bg_card}">
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <h6 class="m-0">${val.jenis_kendaraan == null ? '-' : val.jenis_kendaraan}</h6>
+                                        </div>
+                                        <div class="col-6">
+                                            <h6 class="m-0 text-end">${val.next_status}</h6>
+                                        </div>
+                                    </div>
                                     <hr class="my-0">
-                                    <h2 class="text-dark">
+                                    <h2 class="text-center my-0">
                                         ${val.truck_no}
-                                    </h2>
-                                    <h6>${val.type_scenario}</h6>
+                                        </h2>
+                                    <h6 class="text-center">${val.type_scenario}</h6>
+                                    <hr class="my-0">
+                                    <p class="text-center my-0">${formattedDateTime}</p>
                                 </div>
                             </div>                        
                             `;

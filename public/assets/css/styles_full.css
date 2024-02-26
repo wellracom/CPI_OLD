@@ -65,7 +65,7 @@ html {
 }
 
 .cardqueue-1::before {
-    background: yellow;
+    /* background: yellow; */
 }
 
 .form-nopol {
