@@ -478,6 +478,8 @@ class FullRealController extends Controller
             return view('full.index_makassar');
         } else if (env('APP_NAME') == 'BARRIER_GATE_BIMA_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_BIMA_DEVELOPMENT') {
             return view('full.index_bima');
+        } else if (env('APP_NAME') == 'BARRIER_GATE_LAMPUNGSILO_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_LAMPUNGSILO_DEVELOPMENT') {
+            return view('full.index_lampung_silo');
         } else {
             return view('full.index');
         }
