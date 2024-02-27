@@ -12,10 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('real_bariers', function (Blueprint $table) {
-            $table->string('po', 50)->nullable();
+            $table->string('po')->nullable();
         });
         Schema::table('log_barier_gates', function (Blueprint $table) {
-            $table->string('po', 50)->nullable();
+            $table->string('po')->nullable();
         });
     }
 

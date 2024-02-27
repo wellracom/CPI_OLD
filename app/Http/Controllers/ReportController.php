@@ -19,11 +19,12 @@ class ReportController extends Controller
         $report = [];
 
         DB::statement("SET sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''));");
-        if ($request->ajax() && !empty($date_start) && !empty($date_end)) {
+        if (!empty($date_start) && !empty($date_end)) {
             $rp1 = RealBarier::generateReport($date_start, $date_end);
             $rp2 = RealBarier::generateVehicleReport($date_start, $date_end);
+            $rp3 = RealBarier::generateScenarioReport($date_start, $date_end);
 
-            $report = [$rp1, $rp2];
+            $report = [$rp1, $rp2, $rp3];
         }
 
         return response()->json($report);

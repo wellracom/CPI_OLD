@@ -92,10 +92,14 @@
 
 
     @auth
-
         <div class="min-height-300 bg-primary position-absolute w-100"></div>
         <main class="main-content border-radius-lg">
             @yield('content')
+            <!-- Image loader -->
+            <div class="ajax-loader">
+                <img src="{{ asset('img/loader_2.gif') }}" class="img-responsive" />
+            </div>
+            <!-- Image loader -->
         </main>
         @include('layouts.footers.auth.footer')
 

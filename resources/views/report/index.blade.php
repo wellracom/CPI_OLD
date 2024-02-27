@@ -20,7 +20,6 @@
                         <div class="col-md-12 my-2">
                             <a href="{{ route('report.index') }}" class="btn btn-md btn-outline-warning">Refresh</a>
                             <a href="javascript:void(0)" class="btn btn-md btn-outline-primary btn-search">Search</a>
-
                         </div>
                     </div>
                 </form>
@@ -28,27 +27,29 @@
             <div class="card-body p-1">
                 <div class="row" id="row-content">
                     <div class="col-lg-12">
-                        <div class="row">
-                            <div class="col-lg-12">
+                        <div class="row report-title">
+
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-lg-6 col-sm-12">
                                 <div id="bc-scale-1" style="height: 370px; width: 100%;"></div>
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-lg-12">
+                            <div class="col-lg-6 col-sm-12">
                                 <div id="bc-scale-2" style="height: 370px; width: 100%;"></div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-lg-12">
+                        <div class="row mt-3">
+                            <div class="col-lg-6 col-sm-12">
                                 <div id="bc-scale-3" style="height: 370px; width: 100%;"></div>
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-lg-12">
+                            <div class="col-lg-6 col-sm-12">
                                 <div id="bc-scale-4" style="height: 370px; width: 100%;"></div>
                             </div>
                         </div>
-                        <div class="row mt-2">
+                        <div class="row mt-3">
+                            <div class="col-lg-12 col-sm-12 mb-3">
+                                <div id="pc-allscenario" style="height: 370px; width: 100%;"></div>
+                            </div>
                             <div class="col-lg-6 col-sm-12">
                                 <div id="pc-scenario" style="height: 370px; width: 100%;"></div>
                             </div>
@@ -470,490 +471,350 @@
 
         });
 
-        function dataReport(date_start, date_end) {
-            $.ajax({
-                type: "post",
-                url: '{{ route('get.report') }}',
-                data: {
-                    date_start: date_start,
-                    date_end: date_end
-                },
-                dataType: "json",
-                success: function(res) {
-                    const tableLog = $('.tablelog'),
-                        pieData = [],
-                        barData1 = [],
-                        barData2 = [],
-                        barData3 = [],
-                        barData4 = [],
-                        arivalDateCharts = [],
-                        wb1O1SAP = [],
-                        wb1O1Web = [],
-                        wb1O2SAP = [],
-                        wb1O2Web = [],
-                        wb1O12 = [],
-                        wb2O1SAP = [],
-                        wb2O1Web = [],
-                        wb2O2SAP = [],
-                        wb2O2Web = [],
-                        wb2O12 = [],
-                        wb3O1SAP = [],
-                        wb3O1Web = [],
-                        wb3O2SAP = [],
-                        wb3O2Web = [],
-                        wb3O12 = [],
-                        wb4O1SAP = [],
-                        wb4O1Web = [],
-                        wb4O2SAP = [],
-                        wb4O2Web = [],
-                        wb4O12 = [];
+        async function dataReport(date_start, date_end) {
+            const tableLog = $('.tablelog'),
+                pieData = [],
+                barData1 = [],
+                barData2 = [],
+                barData3 = [],
+                barData4 = [],
+                arivalDateCharts = [];
+            let res = [],
+                barYAxisData = [];
+            try {
+                $('.ajax-loader').css("visibility", "visible");
 
+                const response = await fetch('{{ route('get.report') }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        date_start: date_start,
+                        date_end: date_end,
+                        _token: '{{ csrf_token() }}'
+                    }),
+                });
 
-                    let app = {};
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
 
-                    app.config = {
-                        rotate: 90,
-                        align: 'left',
-                        verticalAlign: 'middle',
-                        position: 'insideBottom',
-                        distance: 15,
-                    };
+                res = await response.json();
 
-                    const labelOption = {
-                        show: true,
-                        position: app.config.position,
-                        distance: app.config.distance,
-                        align: app.config.align,
-                        verticalAlign: app.config.verticalAlign,
-                        rotate: app.config.rotate,
-                        formatter: '{c}  {name|{a}}',
-                        fontSize: 16,
-                        rich: {
-                            name: {}
-                        }
-                    };
+                if (res[0].length > 0) {
+                    // Create the entire result table with the specified class and append it to the tableLog div
+                    $(".report-title").empty().html('<h2 class="text-center">Report Barrier Gate</h2>');
+                    const resultTable = $(
+                        '<table class="table my-table my-tablelog my-table-striped w-100"></table>'
+                    );
+                    resultTable.append(`
+                        <thead>
+                            <tr>
+                                <th rowspan="2">No</th>
+                                <th rowspan="2">Arrival Date</th>
+                                <th rowspan="2">Inbound</th>
+                                <th rowspan="2">Outbound</th>
+                                <th rowspan="2">Other</th>
+                                <th colspan="3">WB1 (Open Gate)</th>
+                                <th colspan="3">WB2 (Open Gate)</th>
+                                <th colspan="3">WB3 (Open Gate)</th>
+                                <th colspan="3">WB4 (Open Gate)</th>
+                            </tr>
+                            <tr>
+                                <th>1</th>
+                                <th>2</th>
+                                <th>1 & 2</th>
+                                <th>1</th>
+                                <th>2</th>
+                                <th>1 & 2</th>
+                                <th>1</th>
+                                <th>2</th>
+                                <th>1 & 2</th>
+                                <th>1</th>
+                                <th>2</th>
+                                <th>1 & 2</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    `);
 
-                    if (res[0].length > 0) {
-                        // Create the entire result table with the specified class and append it to the tableLog div
-                        const resultTable = $(
-                            '<table class="table my-table my-tablelog my-table-striped w-100"></table>'
-                        );
-                        resultTable.append(`
-                                <thead>
-                                    <tr>
-                                        <th rowspan="2">No</th>
-                                        <th rowspan="2">Arrival Date</th>
-                                        <th rowspan="2">Inbound</th>
-                                        <th rowspan="2">Outbound</th>
-                                        <th rowspan="2">Other</th>
-                                        <th colspan="3">WB1 (Open Gate)</th>
-                                        <th colspan="3">WB2 (Open Gate)</th>
-                                        <th colspan="3">WB3 (Open Gate)</th>
-                                        <th colspan="3">WB4 (Open Gate)</th>
-                                    </tr>
-                                    <tr>
-                                        <th>1</th>
-                                        <th>2</th>
-                                        <th>1 & 2</th>
-                                        <th>1</th>
-                                        <th>2</th>
-                                        <th>1 & 2</th>
-                                        <th>1</th>
-                                        <th>2</th>
-                                        <th>1 & 2</th>
-                                        <th>1</th>
-                                        <th>2</th>
-                                        <th>1 & 2</th>
-                                    </tr>
-                                </thead>
-                            <tbody>
-                            </tbody>
+                    const tableBody = resultTable.find('tbody');
+                    let sumIn = 0,
+                        sumOut = 0,
+                        sumOth = 0,
+                        sumGate1_1 = 0,
+                        sumGate1_2 = 0,
+                        sumGate1_12 = 0,
+                        sumGate2_1 = 0,
+                        sumGate2_2 = 0,
+                        sumGate2_12 = 0,
+                        sumGate3_1 = 0,
+                        sumGate3_2 = 0,
+                        sumGate3_12 = 0,
+                        sumGate4_1 = 0,
+                        sumGate4_2 = 0,
+                        sumGate4_12 = 0,
+                        count_gate_1_1 = 0,
+                        count_gate_1_2 = 0,
+                        count_gate_1_12 = 0,
+                        count_gate_1_1_SAP = 0,
+                        count_gate_1_1_WEB = 0,
+                        count_gate_1_2_SAP = 0,
+                        count_gate_1_2_WEB = 0,
+                        count_gate_2_1 = 0,
+                        count_gate_2_2 = 0,
+                        count_gate_2_12 = 0,
+                        count_gate_2_1_SAP = 0,
+                        count_gate_2_1_WEB = 0,
+                        count_gate_2_2_SAP = 0,
+                        count_gate_2_2_WEB = 0,
+                        count_gate_3_1 = 0,
+                        count_gate_3_2 = 0,
+                        count_gate_3_12 = 0,
+                        count_gate_3_1_SAP = 0,
+                        count_gate_3_1_WEB = 0,
+                        count_gate_3_2_SAP = 0,
+                        count_gate_3_2_WEB = 0,
+                        count_gate_4_1 = 0,
+                        count_gate_4_2 = 0,
+                        count_gate_4_12 = 0,
+                        count_gate_4_1_SAP = 0,
+                        count_gate_4_1_WEB = 0,
+                        count_gate_4_2_SAP = 0,
+                        count_gate_4_2_WEB = 0;
+
+                    // Iterate through the result and append rows to the table body
+                    $.each(res[0], function(key, val) {
+                        count_gate_1_1 = val['count_gate_1_1_sap'] + val['count_gate_1_1_web'];
+                        count_gate_1_2 = val['count_gate_1_2_sap'] + val['count_gate_1_2_web'];
+                        count_gate_1_12 = val['count_gate_1_12'];
+                        count_gate_2_1 = val['count_gate_2_1_sap'] + val['count_gate_2_1_web'];
+                        count_gate_2_2 = val['count_gate_2_2_sap'] + val['count_gate_2_2_web'];
+                        count_gate_2_12 = val['count_gate_2_12'];
+                        count_gate_3_1 = val['count_gate_3_1_sap'] + val['count_gate_3_1_web'];
+                        count_gate_3_2 = val['count_gate_3_2_sap'] + val['count_gate_3_2_web'];
+                        count_gate_3_12 = val['count_gate_3_12'];
+                        count_gate_4_1 = val['count_gate_4_1_sap'] + val['count_gate_4_1_web'];
+                        count_gate_4_2 = val['count_gate_4_2_sap'] + val['count_gate_4_2_web'];
+                        count_gate_4_12 = val['count_gate_4_12'];
+
+                        arivalDateCharts.push(val['arrival_date']);
+
+                        tableBody.append(`
+                            <tr>
+                                <td>${key + 1}</td>
+                                <td>${val['arrival_date']}</td>
+                                <td class="text-end"><a href="javascript:void(0)" data-type_scenario="inbound" data-arrival_date="${val['arrival_date']}" class="btn-in">${numberFormat(val['count_inbounds'])}</a> </td>
+                                <td class="text-end"><a href="javascript:void(0)" data-type_scenario="outbound" data-arrival_date="${val['arrival_date']}" class="btn-out">${numberFormat(val['count_outbounds'])}</a> </td>
+                                <td class="text-end"><a href="javascript:void(0)" data-type_scenario="others" data-arrival_date="${val['arrival_date']}" class="btn-oth">${numberFormat(val['count_others'])}</a> </td>
+                                <td class="text-end">${numberFormat(count_gate_1_1)}</td>
+                                <td class="text-end">${numberFormat(count_gate_1_2)}</td>
+                                <td class="text-end">${numberFormat(count_gate_1_12)}</td>
+                                <td class="text-end">${numberFormat(count_gate_2_1)}</td>
+                                <td class="text-end">${numberFormat(count_gate_2_2)}</td>
+                                <td class="text-end">${numberFormat(count_gate_2_12)}</td>
+                                <td class="text-end">${numberFormat(count_gate_3_1)}</td>
+                                <td class="text-end">${numberFormat(count_gate_3_2)}</td>
+                                <td class="text-end">${numberFormat(count_gate_3_12)}</td>
+                                <td class="text-end">${numberFormat(count_gate_4_1)}</td>
+                                <td class="text-end">${numberFormat(count_gate_4_2)}</td>
+                                <td class="text-end">${numberFormat(count_gate_4_12)}</td>
+                            </tr>
                         `);
 
-                        const tableBody = resultTable.find('tbody');
-                        let sumIn = 0,
-                            sumOut = 0,
-                            sumOth = 0,
-                            sumGate1_1 = 0,
-                            sumGate1_2 = 0,
-                            sumGate1_12 = 0,
-                            sumGate2_1 = 0,
-                            sumGate2_2 = 0,
-                            sumGate2_12 = 0,
-                            sumGate3_1 = 0,
-                            sumGate3_2 = 0,
-                            sumGate3_12 = 0,
-                            sumGate4_1 = 0,
-                            sumGate4_2 = 0,
-                            sumGate4_12 = 0,
-                            count_gate_1_1 = 0,
-                            count_gate_1_2 = 0,
-                            count_gate_1_12 = 0,
-                            count_gate_2_1 = 0,
-                            count_gate_2_2 = 0,
-                            count_gate_2_12 = 0,
-                            count_gate_3_1 = 0,
-                            count_gate_3_2 = 0,
-                            count_gate_3_12 = 0,
-                            count_gate_4_1 = 0,
-                            count_gate_4_2 = 0,
-                            count_gate_4_12 = 0;
+                        // Calculate sums
+                        sumIn += val['count_inbounds'];
+                        sumOut += val['count_outbounds'];
+                        sumOth += val['count_others'];
+                        count_gate_1_1_SAP += val['count_gate_1_1_sap'];
+                        count_gate_1_1_WEB += val['count_gate_1_1_web'];
+                        count_gate_1_2_SAP += val['count_gate_1_2_sap'];
+                        count_gate_1_2_WEB += val['count_gate_1_2_web'];
+                        count_gate_2_1_SAP += val['count_gate_2_1_sap'];
+                        count_gate_2_1_WEB += val['count_gate_2_1_web'];
+                        count_gate_2_2_SAP += val['count_gate_2_2_sap'];
+                        count_gate_2_2_WEB += val['count_gate_2_2_web'];
+                        count_gate_3_1_SAP += val['count_gate_3_1_sap'];
+                        count_gate_3_1_WEB += val['count_gate_3_1_web'];
+                        count_gate_3_2_SAP += val['count_gate_3_2_sap'];
+                        count_gate_3_2_WEB += val['count_gate_3_2_web'];
+                        count_gate_4_1_SAP += val['count_gate_4_1_sap'];
+                        count_gate_4_1_WEB += val['count_gate_4_1_web'];
+                        count_gate_4_2_SAP += val['count_gate_4_2_sap'];
+                        count_gate_4_2_WEB += val['count_gate_4_2_web'];
+                        sumGate1_1 += count_gate_1_1;
+                        sumGate1_2 += count_gate_1_2;
+                        sumGate1_12 += count_gate_1_12;
+                        sumGate2_1 += count_gate_2_1;
+                        sumGate2_2 += count_gate_2_2;
+                        sumGate2_12 += count_gate_2_12;
+                        sumGate3_1 += count_gate_3_1;
+                        sumGate3_2 += count_gate_3_2;
+                        sumGate3_12 += count_gate_3_12;
+                        sumGate4_1 += count_gate_4_1;
+                        sumGate4_2 += count_gate_4_2;
+                        sumGate4_12 += count_gate_4_12;
+                    });
 
-                        // Iterate through the result and append rows to the table body
-                        $.each(res[0], function(key, val) {
-                            count_gate_1_1 = val['count_gate_1_1_sap'] + val['count_gate_1_1_web'];
-                            count_gate_1_2 = val['count_gate_1_2_sap'] + val['count_gate_1_2_web'];
-                            count_gate_1_12 = val['count_gate_1_12'];
-                            count_gate_2_1 = val['count_gate_2_1_sap'] + val['count_gate_2_1_web'];
-                            count_gate_2_2 = val['count_gate_2_2_sap'] + val['count_gate_2_2_web'];
-                            count_gate_2_12 = val['count_gate_2_12'];
-                            count_gate_3_1 = val['count_gate_3_1_sap'] + val['count_gate_3_1_web'];
-                            count_gate_3_2 = val['count_gate_3_2_sap'] + val['count_gate_3_2_web'];
-                            count_gate_3_12 = val['count_gate_3_12'];
-                            count_gate_4_1 = val['count_gate_4_1_sap'] + val['count_gate_4_1_web'];
-                            count_gate_4_2 = val['count_gate_4_2_sap'] + val['count_gate_4_2_web'];
-                            count_gate_4_12 = val['count_gate_4_12'];
+                    // Calculate and append total row
+                    const totalRow = `
+                            <tr>
+                                <td colspan="2" class="text-center"><strong>Total</strong></td>
+                                <td class="text-end">${numberFormat(sumIn)}</td>
+                                <td class="text-end">${numberFormat(sumOut)}</td>
+                                <td class="text-end">${numberFormat(sumOth)}</td>
+                                <td class="text-end">${numberFormat(sumGate1_1)}</td>
+                                <td class="text-end">${numberFormat(sumGate1_2)}</td>
+                                <td class="text-end">${numberFormat(sumGate1_12)}</td>
+                                <td class="text-end">${numberFormat(sumGate2_1)}</td>
+                                <td class="text-end">${numberFormat(sumGate2_2)}</td>
+                                <td class="text-end">${numberFormat(sumGate2_12)}</td>
+                                <td class="text-end">${numberFormat(sumGate3_1)}</td>
+                                <td class="text-end">${numberFormat(sumGate3_2)}</td>
+                                <td class="text-end">${numberFormat(sumGate3_12)}</td>
+                                <td class="text-end">${numberFormat(sumGate4_1)}</td>
+                                <td class="text-end">${numberFormat(sumGate4_2)}</td>
+                                <td class="text-end">${numberFormat(sumGate4_12)}</td>
+                            </tr>
+                    `;
+                    tableBody.append(totalRow);
 
-                            arivalDateCharts.push(val['arrival_date']);
-                            wb1O1SAP.push(val['count_gate_1_1_sap']);
-                            wb1O1Web.push(val['count_gate_1_1_web']);
-                            wb1O2SAP.push(val['count_gate_1_2_sap']);
-                            wb1O2Web.push(val['count_gate_1_2_web']);
-                            wb1O12.push(val['count_gate_1_12']);
-                            wb2O1SAP.push(val['count_gate_2_1_sap']);
-                            wb2O1Web.push(val['count_gate_2_1_web']);
-                            wb2O2SAP.push(val['count_gate_2_2_sap']);
-                            wb2O2Web.push(val['count_gate_2_2_web']);
-                            wb2O12.push(val['count_gate_2_12']);
-                            wb3O1SAP.push(val['count_gate_3_1_sap']);
-                            wb3O1Web.push(val['count_gate_3_1_web']);
-                            wb3O2SAP.push(val['count_gate_3_2_sap']);
-                            wb3O2Web.push(val['count_gate_3_2_web']);
-                            wb3O12.push(val['count_gate_3_12']);
-                            wb4O1SAP.push(val['count_gate_4_1_sap']);
-                            wb4O1Web.push(val['count_gate_4_1_web']);
-                            wb4O2SAP.push(val['count_gate_4_2_sap']);
-                            wb4O2Web.push(val['count_gate_4_2_web']);
-                            wb4O12.push(val['count_gate_4_12']);
+                    // Append the entire result table to the tableLog div
+                    tableLog.empty().append(resultTable);
 
-                            tableBody.append(`
-                                    <tr>
-                                        <td>${key + 1}</td>
-                                        <td>${val['arrival_date']}</td>
-                                        <td class="text-end"><a href="javascript:void(0)" data-type_scenario="inbound" data-arrival_date="${val['arrival_date']}" class="btn-in">${numberFormat(val['count_inbounds'])}</a> </td>
-                                        <td class="text-end"><a href="javascript:void(0)" data-type_scenario="outbound" data-arrival_date="${val['arrival_date']}" class="btn-out">${numberFormat(val['count_outbounds'])}</a> </td>
-                                        <td class="text-end"><a href="javascript:void(0)" data-type_scenario="others" data-arrival_date="${val['arrival_date']}" class="btn-oth">${numberFormat(val['count_others'])}</a> </td>
-                                        <td class="text-end">${numberFormat(count_gate_1_1)}</td>
-                                        <td class="text-end">${numberFormat(count_gate_1_2)}</td>
-                                        <td class="text-end">${numberFormat(count_gate_1_12)}</td>
-                                        <td class="text-end">${numberFormat(count_gate_2_1)}</td>
-                                        <td class="text-end">${numberFormat(count_gate_2_2)}</td>
-                                        <td class="text-end">${numberFormat(count_gate_2_12)}</td>
-                                        <td class="text-end">${numberFormat(count_gate_3_1)}</td>
-                                        <td class="text-end">${numberFormat(count_gate_3_2)}</td>
-                                        <td class="text-end">${numberFormat(count_gate_3_12)}</td>
-                                        <td class="text-end">${numberFormat(count_gate_4_1)}</td>
-                                        <td class="text-end">${numberFormat(count_gate_4_2)}</td>
-                                        <td class="text-end">${numberFormat(count_gate_4_12)}</td>
-                                    </tr>
-                            `);
+                    pieData.push({
+                        value: sumIn,
+                        name: 'Inbounds'
+                    }, {
+                        value: sumOut,
+                        name: 'Outbounds'
+                    }, {
+                        value: sumOth,
+                        name: 'Others'
+                    }, );
 
-                            // Calculate sums
-                            sumIn += val['count_inbounds'];
-                            sumOut += val['count_outbounds'];
-                            sumOth += val['count_others'];
-                            sumGate1_1 += count_gate_1_1;
-                            sumGate1_2 += count_gate_1_2;
-                            sumGate1_12 += count_gate_1_12;
-                            sumGate2_1 += count_gate_2_1;
-                            sumGate2_2 += count_gate_2_2;
-                            sumGate2_12 += count_gate_2_12;
-                            sumGate3_1 += count_gate_3_1;
-                            sumGate3_2 += count_gate_3_2;
-                            sumGate3_12 += count_gate_3_12;
-                            sumGate4_1 += count_gate_4_1;
-                            sumGate4_2 += count_gate_4_2;
-                            sumGate4_12 += count_gate_4_12;
-                        });
+                    barData1.push({
+                        name: 'Open gate 1 by SAP',
+                        value: count_gate_1_1_SAP
+                    }, {
+                        name: 'Open gate 1 by Manual',
+                        value: count_gate_1_1_WEB
+                    }, {
+                        name: 'Open gate 2 by SAP',
+                        value: count_gate_1_2_SAP
+                    }, {
+                        name: 'Open gate 2 by Manual',
+                        value: count_gate_1_2_WEB
+                    }, {
+                        name: 'Open gate 1 & 2',
+                        value: sumGate1_12
+                    });
 
-                        // Calculate and append total row
-                        const totalRow = `
-                                    <tr>
-                                        <td colspan="2" class="text-center"><strong>Total</strong></td>
-                                        <td class="text-end">${numberFormat(sumIn)}</td>
-                                        <td class="text-end">${numberFormat(sumOut)}</td>
-                                        <td class="text-end">${numberFormat(sumOth)}</td>
-                                        <td class="text-end">${numberFormat(sumGate1_1)}</td>
-                                        <td class="text-end">${numberFormat(sumGate1_2)}</td>
-                                        <td class="text-end">${numberFormat(sumGate1_12)}</td>
-                                        <td class="text-end">${numberFormat(sumGate2_1)}</td>
-                                        <td class="text-end">${numberFormat(sumGate2_2)}</td>
-                                        <td class="text-end">${numberFormat(sumGate2_12)}</td>
-                                        <td class="text-end">${numberFormat(sumGate3_1)}</td>
-                                        <td class="text-end">${numberFormat(sumGate3_2)}</td>
-                                        <td class="text-end">${numberFormat(sumGate3_12)}</td>
-                                        <td class="text-end">${numberFormat(sumGate4_1)}</td>
-                                        <td class="text-end">${numberFormat(sumGate4_2)}</td>
-                                        <td class="text-end">${numberFormat(sumGate4_12)}</td>
-                                    </tr>
-                        `;
-                        tableBody.append(totalRow);
+                    barData2.push({
+                        name: 'Open gate 1 by SAP',
+                        value: count_gate_2_1_SAP
+                    }, {
+                        name: 'Open gate 1 by Manual',
+                        value: count_gate_2_1_WEB
+                    }, {
+                        name: 'Open gate 2 by SAP',
+                        value: count_gate_2_2_SAP
+                    }, {
+                        name: 'Open gate 2 by Manual',
+                        value: count_gate_2_2_WEB
+                    }, {
+                        name: 'Open gate 1 & 2',
+                        value: sumGate2_12
+                    });
 
-                        // Append the entire result table to the tableLog div
-                        tableLog.empty().append(resultTable);
+                    barData3.push({
+                        name: 'Open gate 1 by SAP',
+                        value: count_gate_3_1_SAP
+                    }, {
+                        name: 'Open gate 1 by Manual',
+                        value: count_gate_3_1_WEB
+                    }, {
+                        name: 'Open gate 2 by SAP',
+                        value: count_gate_3_2_SAP
+                    }, {
+                        name: 'Open gate 2 by Manual',
+                        value: count_gate_3_2_WEB
+                    }, {
+                        name: 'Open gate 1 & 2',
+                        value: sumGate3_12
+                    });
 
-                        pieData.push({
-                            value: sumIn,
-                            name: 'Inbounds'
-                        }, {
-                            value: sumOut,
-                            name: 'Outbounds'
-                        }, {
-                            value: sumOth,
-                            name: 'Others'
-                        }, );
+                    barData4.push({
+                        name: 'Open gate 1 by SAP',
+                        value: count_gate_4_1_SAP
+                    }, {
+                        name: 'Open gate 1 by Manual',
+                        value: count_gate_4_1_WEB
+                    }, {
+                        name: 'Open gate 2 by SAP',
+                        value: count_gate_4_2_SAP
+                    }, {
+                        name: 'Open gate 2 by Manual',
+                        value: count_gate_4_2_WEB
+                    }, {
+                        name: 'Open gate 1 & 2',
+                        value: sumGate4_12
+                    });
 
-                        pieChartsScenario(pieData);
 
-                        $.each(res[1], function(index, item) {
-                            if (item.name === null) {
-                                item.name = 'Undefined';
-                            }
-                        });
+                    $.each(res[1], function(index, item) {
+                        if (item.name === null) {
+                            item.name = 'Undefined';
+                        }
+                    });
+                    pieCharts('pc-scenario', 'Type Scenario', pieData);
 
-                        console.log(res[1]);
-                        pieChartsTruck(res[1]);
+                    pieCharts('pc-truck', 'Type Truck', res[1]);
 
-                        barData1.push({
-                            name: 'WB1, Open Gate 1 - by SAP',
-                            type: 'bar',
-                            barGap: 0,
-                            label: labelOption,
-                            emphasis: {
-                                focus: 'series'
-                            },
-                            data: wb1O1SAP
-                        }, {
-                            name: 'WB1, Open Gate 1 - by Web',
-                            type: 'bar',
-                            barGap: 0,
-                            label: labelOption,
-                            emphasis: {
-                                focus: 'series'
-                            },
-                            data: wb1O1Web
-                        }, {
-                            name: 'WB1, Open Gate 2 - by SAP',
-                            type: 'bar',
-                            barGap: 0,
-                            label: labelOption,
-                            emphasis: {
-                                focus: 'series'
-                            },
-                            data: wb1O2SAP
-                        }, {
-                            name: 'WB1, Open Gate 2 - by Web',
-                            type: 'bar',
-                            barGap: 0,
-                            label: labelOption,
-                            emphasis: {
-                                focus: 'series'
-                            },
-                            data: wb1O2Web
-                        }, {
-                            name: 'WB1, Open Gate 1 & 2',
-                            type: 'bar',
-                            barGap: 0,
-                            label: labelOption,
-                            emphasis: {
-                                focus: 'series'
-                            },
-                            data: wb1O12
-                        });
-                        barChartsScale('Comparison by SAP & Web Dashboard WB1', arivalDateCharts, barData1,
-                            'bc-scale-1')
+                    pieCharts('pc-allscenario', 'All TypeScenario', res[2]);
 
-                        barData2.push({
-                            name: 'WB2, Open Gate 1 - by SAP',
-                            type: 'bar',
-                            barGap: 0,
-                            label: labelOption,
-                            emphasis: {
-                                focus: 'series'
-                            },
-                            data: wb2O1SAP
-                        }, {
-                            name: 'WB2, Open Gate 1 - by Web',
-                            type: 'bar',
-                            barGap: 0,
-                            label: labelOption,
-                            emphasis: {
-                                focus: 'series'
-                            },
-                            data: wb2O1Web
-                        }, {
-                            name: 'WB2, Open Gate 2 - by SAP',
-                            type: 'bar',
-                            barGap: 0,
-                            label: labelOption,
-                            emphasis: {
-                                focus: 'series'
-                            },
-                            data: wb2O2SAP
-                        }, {
-                            name: 'WB2, Open Gate 2 - by Web',
-                            type: 'bar',
-                            barGap: 0,
-                            label: labelOption,
-                            emphasis: {
-                                focus: 'series'
-                            },
-                            data: wb2O2Web
-                        }, {
-                            name: 'WB2, Open Gate 1 & 2',
-                            type: 'bar',
-                            barGap: 0,
-                            label: labelOption,
-                            emphasis: {
-                                focus: 'series'
-                            },
-                            data: wb2O12
-                        });
-                        barChartsScale('Comparison by SAP & Web Dashboard WB2', arivalDateCharts, barData2,
-                            'bc-scale-2')
-
-                        barData3.push({
-                            name: 'WB3, Open Gate 1 - by SAP',
-                            type: 'bar',
-                            barGap: 0,
-                            label: labelOption,
-                            emphasis: {
-                                focus: 'series'
-                            },
-                            data: wb3O1SAP
-                        }, {
-                            name: 'WB3, Open Gate 1 - by Web',
-                            type: 'bar',
-                            barGap: 0,
-                            label: labelOption,
-                            emphasis: {
-                                focus: 'series'
-                            },
-                            data: wb3O1Web
-                        }, {
-                            name: 'WB3, Open Gate 2 - by SAP',
-                            type: 'bar',
-                            barGap: 0,
-                            label: labelOption,
-                            emphasis: {
-                                focus: 'series'
-                            },
-                            data: wb3O2SAP
-                        }, {
-                            name: 'WB3, Open Gate 2 - by Web',
-                            type: 'bar',
-                            barGap: 0,
-                            label: labelOption,
-                            emphasis: {
-                                focus: 'series'
-                            },
-                            data: wb3O2Web
-                        }, {
-                            name: 'WB3, Open Gate 1 & 2',
-                            type: 'bar',
-                            barGap: 0,
-                            label: labelOption,
-                            emphasis: {
-                                focus: 'series'
-                            },
-                            data: wb3O12
-                        });
-                        barChartsScale('Comparison by SAP & Web Dashboard WB3', arivalDateCharts, barData3,
-                            'bc-scale-3')
-
-                        barData4.push({
-                            name: 'WB4, Open Gate 1 - by SAP',
-                            type: 'bar',
-                            barGap: 0,
-                            label: labelOption,
-                            emphasis: {
-                                focus: 'series'
-                            },
-                            data: wb4O1SAP
-                        }, {
-                            name: 'WB4, Open Gate 1 - by Web',
-                            type: 'bar',
-                            barGap: 0,
-                            label: labelOption,
-                            emphasis: {
-                                focus: 'series'
-                            },
-                            data: wb4O1Web
-                        }, {
-                            name: 'WB4, Open Gate 2 - by SAP',
-                            type: 'bar',
-                            barGap: 0,
-                            label: labelOption,
-                            emphasis: {
-                                focus: 'series'
-                            },
-                            data: wb4O2SAP
-                        }, {
-                            name: 'WB4, Open Gate 2 - by Web',
-                            type: 'bar',
-                            barGap: 0,
-                            label: labelOption,
-                            emphasis: {
-                                focus: 'series'
-                            },
-                            data: wb4O2Web
-                        }, {
-                            name: 'WB4, Open Gate 1 & 2',
-                            type: 'bar',
-                            barGap: 0,
-                            label: labelOption,
-                            emphasis: {
-                                focus: 'series'
-                            },
-                            data: wb4O12
-                        });
-                        barChartsScale('Comparison by SAP & Web Dashboard WB4', arivalDateCharts, barData4,
-                            'bc-scale-4')
-                    } else {
-                        // Display "Data Not Found" message in the tableLog div
-                        tableLog.html(`
-                                <p class="text-center">Data Not Found</p>
-                            `);
-                    }
+                    pieCharts('bc-scale-1', 'Summary WB 1', barData1);
+                    pieCharts('bc-scale-2', 'Summary WB 2', barData2);
+                    pieCharts('bc-scale-3', 'Summary WB 3', barData3);
+                    pieCharts('bc-scale-4', 'Summary WB 4', barData4);
+                } else {
+                    // Display "Data Not Found" message in the tableLog div
+                    tableLog.html(`
+                        <p class="text-center">Data Not Found</p>
+                    `);
                 }
-            });
+            } catch (error) {
+                console.error('An error occurred:', error);
+            } finally {
+                $('.ajax-loader').css("visibility", "hidden");
+            }
         }
 
         function numberFormat(number) {
             return Number(number).toLocaleString('en-US');
         }
 
-        function pieChartsScenario(pieData) {
-            let chartPie = document.getElementById('pc-scenario');
+        function pieCharts(chartTitle, chartText, pieData) {
+            let chartPie = document.getElementById(chartTitle);
             let myChart = echarts.init(chartPie);
             let option;
 
             option = {
                 title: {
-                    text: 'Type Scenario',
+                    text: chartText,
                     left: 'center',
-
                 },
                 tooltip: {
                     trigger: 'item',
                     formatter: '{a} <br/>{b}: {c} ({d}%)'
                 },
                 legend: {
-                    top: 'bottom',
-
+                    top: 'bottom'
                 },
                 series: [{
-                    name: 'Type Scenario',
+                    name: chartText,
                     type: 'pie',
                     radius: ['45%', '60%'],
                     labelLine: {
@@ -1034,75 +895,6 @@
                     type: 'value'
                 }],
                 series: seriesData
-            };
-
-            option && myChart.setOption(option);
-            $(window).on('resize', function() {
-                if (myChart != null && myChart != undefined) {
-                    myChart.resize();
-                }
-            });
-        }
-
-        function pieChartsTruck(pieData) {
-            let chartPie = document.getElementById('pc-truck');
-            let myChart = echarts.init(chartPie);
-            let option;
-
-            option = {
-                title: {
-                    text: 'Type Truck',
-                    left: 'center',
-
-                },
-                tooltip: {
-                    trigger: 'item',
-                    formatter: '{a} <br/>{b}: {c} ({d}%)'
-                },
-                legend: {
-                    top: 'bottom',
-                },
-                series: [{
-                    name: 'Type Truck',
-                    type: 'pie',
-                    radius: ['45%', '60%'],
-                    labelLine: {
-                        length: 30
-                    },
-                    label: {
-                        formatter: '{a|{a}}{abg|}\n{hr|}\n  {b|{b}：}{c}  {per|{d}%}  ',
-                        backgroundColor: '#F6F8FC',
-                        borderColor: '#8C8D8E',
-                        borderWidth: 1,
-                        borderRadius: 4,
-                        rich: {
-                            a: {
-                                color: '#6E7079',
-                                lineHeight: 22,
-                                align: 'center'
-                            },
-                            hr: {
-                                borderColor: '#8C8D8E',
-                                width: '100%',
-                                borderWidth: 1,
-                                height: 0
-                            },
-                            b: {
-                                color: '#4C5058',
-                                fontSize: 14,
-                                fontWeight: 'bold',
-                                lineHeight: 33
-                            },
-                            per: {
-                                color: '#fff',
-                                backgroundColor: '#4C5058',
-                                padding: [3, 4],
-                                borderRadius: 4
-                            }
-                        }
-                    },
-                    data: pieData
-                }]
             };
 
             option && myChart.setOption(option);
