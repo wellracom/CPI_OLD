@@ -27,10 +27,13 @@
             <div class="card-body p-1">
                 <div class="row" id="row-content">
                     <div class="col-lg-12">
-                        <div class="row report-title">
-
+                        <div class="row report-title"></div>
+                        <div class="row">
+                            <div class="col-lg-12 col-sm-12">
+                                <div id="bc-scale" style="height: 370px; width: 100%;"></div>
+                            </div>
                         </div>
-                        <div class="row mt-2">
+                        {{-- <div class="row mt-2">
                             <div class="col-lg-6 col-sm-12">
                                 <div id="bc-scale-1" style="height: 370px; width: 100%;"></div>
                             </div>
@@ -45,7 +48,7 @@
                             <div class="col-lg-6 col-sm-12">
                                 <div id="bc-scale-4" style="height: 370px; width: 100%;"></div>
                             </div>
-                        </div>
+                        </div> --}}
                         <div class="row mt-3">
                             <div class="col-lg-12 col-sm-12 mb-3">
                                 <div id="pc-allscenario" style="height: 370px; width: 100%;"></div>
@@ -475,12 +478,10 @@
             const tableLog = $('.tablelog'),
                 pieData = [],
                 barData1 = [],
-                barData2 = [],
-                barData3 = [],
-                barData4 = [],
                 arivalDateCharts = [];
             let res = [],
-                barYAxisData = [];
+                barYAxisData = [],
+                app = {};
             try {
                 $('.ajax-loader').css("visibility", "visible");
 
@@ -501,6 +502,27 @@
                 }
 
                 res = await response.json();
+
+                app.config = {
+                    rotate: 90,
+                    align: 'left',
+                    verticalAlign: 'middle',
+                    position: 'insideBottom',
+                    distance: 15
+                };
+                const labelOption = {
+                    show: true,
+                    position: app.config.position,
+                    distance: app.config.distance,
+                    align: app.config.align,
+                    verticalAlign: app.config.verticalAlign,
+                    rotate: app.config.rotate,
+                    formatter: '{c}  {name|{a}}',
+                    fontSize: 16,
+                    rich: {
+                        name: {}
+                    }
+                };
 
                 if (res[0].length > 0) {
                     // Create the entire result table with the specified class and append it to the tableLog div
@@ -695,90 +717,71 @@
                         name: 'Others'
                     }, );
 
-                    barData1.push({
-                        name: 'Open gate 1 by SAP',
-                        value: count_gate_1_1_SAP
-                    }, {
-                        name: 'Open gate 1 by Manual',
-                        value: count_gate_1_1_WEB
-                    }, {
-                        name: 'Open gate 2 by SAP',
-                        value: count_gate_1_2_SAP
-                    }, {
-                        name: 'Open gate 2 by Manual',
-                        value: count_gate_1_2_WEB
-                    }, {
-                        name: 'Open gate 1 & 2',
-                        value: sumGate1_12
-                    });
-
-                    barData2.push({
-                        name: 'Open gate 1 by SAP',
-                        value: count_gate_2_1_SAP
-                    }, {
-                        name: 'Open gate 1 by Manual',
-                        value: count_gate_2_1_WEB
-                    }, {
-                        name: 'Open gate 2 by SAP',
-                        value: count_gate_2_2_SAP
-                    }, {
-                        name: 'Open gate 2 by Manual',
-                        value: count_gate_2_2_WEB
-                    }, {
-                        name: 'Open gate 1 & 2',
-                        value: sumGate2_12
-                    });
-
-                    barData3.push({
-                        name: 'Open gate 1 by SAP',
-                        value: count_gate_3_1_SAP
-                    }, {
-                        name: 'Open gate 1 by Manual',
-                        value: count_gate_3_1_WEB
-                    }, {
-                        name: 'Open gate 2 by SAP',
-                        value: count_gate_3_2_SAP
-                    }, {
-                        name: 'Open gate 2 by Manual',
-                        value: count_gate_3_2_WEB
-                    }, {
-                        name: 'Open gate 1 & 2',
-                        value: sumGate3_12
-                    });
-
-                    barData4.push({
-                        name: 'Open gate 1 by SAP',
-                        value: count_gate_4_1_SAP
-                    }, {
-                        name: 'Open gate 1 by Manual',
-                        value: count_gate_4_1_WEB
-                    }, {
-                        name: 'Open gate 2 by SAP',
-                        value: count_gate_4_2_SAP
-                    }, {
-                        name: 'Open gate 2 by Manual',
-                        value: count_gate_4_2_WEB
-                    }, {
-                        name: 'Open gate 1 & 2',
-                        value: sumGate4_12
-                    });
-
 
                     $.each(res[1], function(index, item) {
                         if (item.name === null) {
                             item.name = 'Undefined';
                         }
                     });
+
+                    barData1.push({
+                        name: 'Jembatan Timbang 1',
+                        type: 'bar',
+                        barGap: 0,
+                        label: labelOption,
+                        emphasis: {
+                            focus: 'series'
+                        },
+                        data: [count_gate_1_1_SAP, count_gate_1_1_WEB, count_gate_1_2_SAP, count_gate_1_2_WEB,
+                            sumGate1_12
+                        ]
+                    }, {
+                        name: 'Jembatan Timbang 2',
+                        type: 'bar',
+                        barGap: 0,
+                        label: labelOption,
+                        emphasis: {
+                            focus: 'series'
+                        },
+                        data: [count_gate_2_1_SAP, count_gate_2_1_WEB, count_gate_2_2_SAP, count_gate_2_2_WEB,
+                            sumGate2_12
+                        ]
+                    }, {
+                        name: 'Jembatan Timbang 3',
+                        type: 'bar',
+                        barGap: 0,
+                        label: labelOption,
+                        emphasis: {
+                            focus: 'series'
+                        },
+                        data: [count_gate_3_1_SAP, count_gate_3_1_WEB, count_gate_3_2_SAP, count_gate_3_2_WEB,
+                            sumGate3_12
+                        ]
+                    }, {
+                        name: 'Jembatan Timbang 4',
+                        type: 'bar',
+                        barGap: 0,
+                        label: labelOption,
+                        emphasis: {
+                            focus: 'series'
+                        },
+                        data: [count_gate_4_1_SAP, count_gate_4_1_WEB, count_gate_4_2_SAP, count_gate_4_2_WEB,
+                            sumGate4_12
+                        ]
+                    });
+
                     pieCharts('pc-scenario', 'Type Scenario', pieData);
 
                     pieCharts('pc-truck', 'Type Truck', res[1]);
 
                     pieCharts('pc-allscenario', 'All TypeScenario', res[2]);
 
-                    pieCharts('bc-scale-1', 'Summary WB 1', barData1);
-                    pieCharts('bc-scale-2', 'Summary WB 2', barData2);
-                    pieCharts('bc-scale-3', 'Summary WB 3', barData3);
-                    pieCharts('bc-scale-4', 'Summary WB 4', barData4);
+                    barCharts('bc-scale', 'Summary Weight Barrier', ['Open gate 1 by SAP',
+                        'Open gate 1 by Dashboard',
+                        'Open gate 2 by SAP',
+                        'Open gate 2 by Dashboard', 'Open gate 1 & 2'
+                    ], barData1);
+
                 } else {
                     // Display "Data Not Found" message in the tableLog div
                     tableLog.html(`
@@ -796,8 +799,8 @@
             return Number(number).toLocaleString('en-US');
         }
 
-        function pieCharts(chartTitle, chartText, pieData) {
-            let chartPie = document.getElementById(chartTitle);
+        function pieCharts(chartID, chartText, pieData) {
+            let chartPie = document.getElementById(chartID);
             let myChart = echarts.init(chartPie);
             let option;
 
@@ -864,16 +867,16 @@
             });
         }
 
-        function barChartsScale(title, xAxisData, seriesData, chartDomID) {
-            let chartDom = document.getElementById(chartDomID);
+        function barCharts(chartID, chartText, xAxisData, barData) {
+
+            let chartDom = document.getElementById(chartID);
             let myChart = echarts.init(chartDom);
             let option;
 
             option = {
                 title: {
-                    text: title,
+                    text: chartText,
                     left: 'center',
-
                 },
                 tooltip: {
                     trigger: 'axis',
@@ -882,7 +885,7 @@
                     }
                 },
                 legend: {
-                    top: 'bottom',
+                    top: 'bottom'
                 },
                 xAxis: [{
                     type: 'category',
@@ -894,7 +897,7 @@
                 yAxis: [{
                     type: 'value'
                 }],
-                series: seriesData
+                series: barData
             };
 
             option && myChart.setOption(option);
