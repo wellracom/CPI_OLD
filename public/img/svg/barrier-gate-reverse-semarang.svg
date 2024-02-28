@@ -16,7 +16,7 @@
    version="1.1"
    id="svg8"
    inkscape:version="0.92.4 (e05b578f1, 2019-02-26, custom)"
-   sodipodi:docname="BarrierGateNEW.svg">
+   sodipodi:docname="BarrierGateNEW1 inverstsemarang.svg">
   <defs
      id="defs2" />
   <sodipodi:namedview
@@ -26,11 +26,11 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="1.4"
-     inkscape:cx="876.21044"
-     inkscape:cy="71.978925"
+     inkscape:zoom="0.7"
+     inkscape:cx="445.68843"
+     inkscape:cy="461.34983"
      inkscape:document-units="mm"
-     inkscape:current-layer="g972-8"
+     inkscape:current-layer="layer1"
      showgrid="false"
      showguides="true"
      inkscape:guide-bbox="true"
@@ -224,8 +224,8 @@
        id="rect1033-1-6-0"
        width="50.048824"
        height="26.796377"
-       x="212.6109"
-       y="216.68274"
+       x="59.540703"
+       y="190.95398"
        ry="0.39616477"
        inkscape:label="{&quot;attr&quot;:&quot;color&quot;,&quot;list&quot;:[{&quot;data&quot;:&quot;0&quot;,&quot;param&quot;:&quot;red&quot;,&quot;tag&quot;:&quot;@BG1Stat&quot;},{&quot;data&quot;:&quot;1&quot;,&quot;param&quot;:&quot;green&quot;,&quot;tag&quot;:&quot;@BG1Stat&quot;}]}" />
     <rect
@@ -233,16 +233,16 @@
        id="rect1230"
        width="50.074478"
        height="17.110132"
-       x="56.461212"
-       y="168.51814"
+       x="201.22609"
+       y="197.24434"
        ry="0.39616594" />
     <rect
        style="display:inline;opacity:1;fill:#9b9b9b;fill-opacity:1;stroke:#000000;stroke-width:0.26458332;stroke-opacity:1"
        id="rect1230-0"
        width="50.074478"
        height="17.110134"
-       x="212.73996"
-       y="198.51428"
+       x="59.669762"
+       y="172.78552"
        ry="0.39616594" />
     <image
        y="88.243744"
@@ -264,12 +264,6 @@
        d="m 276.82974,268.21019 0.23622,-31.98624 6.18937,-5.24442"
        id="path900"
        inkscape:connector-curvature="0" />
-    <path
-       style="fill:none;stroke:#000000;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-       d="m 277.06596,236.22395 c -3.00426,-10.73282 -10.54521,-5.47681 -11.30827,-3.13264 v 0"
-       id="path902"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="ccc" />
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:10.58333302px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:middle;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
@@ -308,56 +302,56 @@
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.05555534px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
-       x="238.30183"
-       y="205.90222"
+       x="85.231636"
+       y="180.17346"
        id="text1054"><tspan
          sodipodi:role="line"
          id="tspan1052"
-         x="239.54207"
-         y="205.90222"
+         x="86.47187"
+         y="180.17346"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.05555534px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;writing-mode:lr-tb;text-anchor:middle;stroke-width:0.26458332">Barrier Gate </tspan><tspan
          sodipodi:role="line"
-         x="238.30183"
-         y="214.72166"
+         x="85.231636"
+         y="188.9929"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.05555534px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;writing-mode:lr-tb;text-anchor:middle;stroke-width:0.26458332"
          id="tspan1056">Status</tspan></text>
     <path
        style="fill:none;stroke:#000000;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-       d="m 212.88067,216.68274 h 49.77896"
+       d="M 59.810472,190.95398 H 109.58943"
        id="path1062"
        inkscape:connector-curvature="0" />
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93888903px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:middle;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
-       x="229.25693"
-       y="231.8761"
+       x="76.186729"
+       y="206.14734"
        id="text1054-6-2"><tspan
          sodipodi:role="line"
-         x="229.25693"
-         y="231.8761"
+         x="76.186729"
+         y="206.14734"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93888903px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;writing-mode:lr-tb;text-anchor:middle;stroke-width:0.26458332"
          id="tspan1056-6-8">Sensor A:</tspan></text>
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93888903px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:middle;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
-       x="229.08339"
-       y="239.62001"
+       x="76.013191"
+       y="213.89125"
        id="text1054-6-2-8"><tspan
          sodipodi:role="line"
-         x="229.08339"
-         y="239.62001"
+         x="76.013191"
+         y="213.89125"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93888903px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;writing-mode:lr-tb;text-anchor:middle;stroke-width:0.26458332"
          id="tspan1056-6-8-7">Sensor B:</tspan></text>
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:4.93888903px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
-       x="243.38637"
-       y="232.11438"
+       x="90.31617"
+       y="206.38562"
        id="text1054-6-2-8-8"
        inkscape:label="{&quot;attr&quot;:&quot;text&quot;,&quot;map&quot;:[&quot;0=FALSE&quot;,&quot;1=TRUE&quot;],&quot;tag&quot;:&quot;@Sensor1&quot;}"><tspan
          sodipodi:role="line"
-         x="243.38637"
-         y="232.11438"
+         x="90.31617"
+         y="206.38562"
          style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:4.93888903px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;stroke-width:0.26458332"
          id="tspan1056-6-8-7-0">False</tspan></text>
     <rect
@@ -365,87 +359,87 @@
        id="rect1033-1-6"
        width="50.04882"
        height="26.796377"
-       x="56.303478"
-       y="186.62566"
+       x="201.06837"
+       y="215.35185"
        ry="0.39616477"
        inkscape:label="{&quot;attr&quot;:&quot;color&quot;,&quot;list&quot;:[{&quot;data&quot;:&quot;0&quot;,&quot;param&quot;:&quot;red&quot;,&quot;tag&quot;:&quot;@BG2Stat&quot;},{&quot;data&quot;:&quot;1&quot;,&quot;param&quot;:&quot;green&quot;,&quot;tag&quot;:&quot;@BG2Stat&quot;}]}" />
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.05555534px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:middle;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
-       x="80.293541"
-       y="175.46718"
+       x="225.05843"
+       y="204.19337"
        id="text1054-8"><tspan
          sodipodi:role="line"
          id="tspan1052-8"
-         x="81.533775"
-         y="175.46718"
+         x="226.29866"
+         y="204.19337"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.05555534px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;writing-mode:lr-tb;text-anchor:middle;stroke-width:0.26458332">Barrier Gate </tspan><tspan
          sodipodi:role="line"
-         x="80.293541"
-         y="184.28662"
+         x="225.05843"
+         y="213.01282"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.05555534px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;writing-mode:lr-tb;text-anchor:middle;stroke-width:0.26458332"
          id="tspan1056-2">Status</tspan></text>
     <path
        style="display:inline;fill:none;stroke:#000000;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-       d="M 56.573357,186.62566 H 106.3523"
+       d="m 201.33823,215.35185 h 49.77895"
        id="path1062-9"
        inkscape:connector-curvature="0" />
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.05555534px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:middle;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
-       x="81.018089"
-       y="193.79427"
+       x="225.78297"
+       y="222.52046"
        id="text1054-6-1"
        inkscape:label="{&quot;attr&quot;:&quot;text&quot;,&quot;map&quot;:[&quot;0=CLOSE&quot;,&quot;1=OPEN&quot;],&quot;tag&quot;:&quot;@BG2Stat&quot;}"><tspan
          sodipodi:role="line"
-         x="81.018089"
-         y="193.79427"
+         x="225.78297"
+         y="222.52046"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.05555534px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;writing-mode:lr-tb;text-anchor:middle;stroke-width:0.26458332"
          id="tspan1056-6-7">OPEN</tspan></text>
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93888903px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:middle;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
-       x="72.949516"
-       y="201.81903"
+       x="217.7144"
+       y="230.54523"
        id="text1054-6-2-1"><tspan
          sodipodi:role="line"
-         x="72.949516"
-         y="201.81903"
+         x="217.7144"
+         y="230.54523"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93888903px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;writing-mode:lr-tb;text-anchor:middle;stroke-width:0.26458332"
          id="tspan1056-6-8-71">Sensor A:</tspan></text>
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93888903px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:middle;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
-       x="72.775993"
-       y="209.56296"
+       x="217.54088"
+       y="238.28915"
        id="text1054-6-2-8-2"><tspan
          sodipodi:role="line"
-         x="72.775993"
-         y="209.56296"
+         x="217.54088"
+         y="238.28915"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93888903px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;writing-mode:lr-tb;text-anchor:middle;stroke-width:0.26458332"
          id="tspan1056-6-8-7-2">Sensor B:</tspan></text>
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:4.93888903px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
-       x="86.118584"
-       y="202.2509"
+       x="230.88347"
+       y="230.9771"
        id="text1054-6-2-0-6"
        inkscape:label="{&quot;attr&quot;:&quot;text&quot;,&quot;map&quot;:[&quot;0=FALSE&quot;,&quot;1=TRUE&quot;],&quot;tag&quot;:&quot;@Sensor3&quot;}"><tspan
          sodipodi:role="line"
-         x="86.118584"
-         y="202.2509"
+         x="230.88347"
+         y="230.9771"
          style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:4.93888903px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;stroke-width:0.26458332"
          id="tspan1056-6-8-5-3">True</tspan></text>
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:4.93888903px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
-       x="85.94503"
-       y="209.99483"
+       x="230.70992"
+       y="238.72102"
        id="text1054-6-2-8-8-7"
        inkscape:label="{&quot;attr&quot;:&quot;text&quot;,&quot;map&quot;:[&quot;0=FALSE&quot;,&quot;1=TRUE&quot;],&quot;tag&quot;:&quot;@Sensor4&quot;}"><tspan
          sodipodi:role="line"
-         x="85.94503"
-         y="209.99483"
+         x="230.70992"
+         y="238.72102"
          style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:4.93888903px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;stroke-width:0.26458332"
          id="tspan1056-6-8-7-0-4">False</tspan></text>
     <text
@@ -464,27 +458,38 @@
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.05555534px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:middle;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
-       x="237.88655"
-       y="224.34761"
+       x="84.816353"
+       y="198.61885"
        id="text1054-6-1-3"
        inkscape:label="{&quot;attr&quot;:&quot;text&quot;,&quot;map&quot;:[&quot;0=CLOSE&quot;,&quot;1=OPEN&quot;],&quot;tag&quot;:&quot;@BG1Stat&quot;}"><tspan
          sodipodi:role="line"
-         x="237.88655"
-         y="224.34761"
+         x="84.816353"
+         y="198.61885"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.05555534px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;writing-mode:lr-tb;text-anchor:middle;stroke-width:0.26458332"
          id="tspan1056-6-7-9">OPEN</tspan></text>
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:4.93888903px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
-       x="244.39857"
-       y="241.00847"
+       x="91.328377"
+       y="215.27971"
        id="text1054-6-2-8-8-5"
        inkscape:label="{&quot;attr&quot;:&quot;text&quot;,&quot;map&quot;:[&quot;0=FALSE&quot;,&quot;1=TRUE&quot;],&quot;tag&quot;:&quot;@Sensor2&quot;}"><tspan
          sodipodi:role="line"
-         x="244.39857"
-         y="241.00847"
+         x="91.328377"
+         y="215.27971"
          style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:4.93888903px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;stroke-width:0.26458332"
          id="tspan1056-6-8-7-0-0">False</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:10.58333302px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="219.98221"
+       y="177.96597"
+       id="text1763"><tspan
+         sodipodi:role="line"
+         id="tspan1761"
+         x="219.98221"
+         y="177.96597"
+         style="stroke-width:0.26458332">Type:1862</tspan></text>
   </g>
   <g
      inkscape:groupmode="layer"
@@ -497,7 +502,7 @@
        inkscape:label="Animation_close">
       <g
          id="g1228"
-         inkscape:label="{&quot;attr&quot;:&quot;opac&quot;,&quot;max&quot;:0,&quot;min&quot;:1,&quot;tag&quot;:&quot;@BG2Stat&quot;}"
+         inkscape:label="{&quot;attr&quot;:&quot;opac&quot;,&quot;max&quot;:0,&quot;min&quot;:1,&quot;tag&quot;:&quot;@BG1Stat&quot;}"
          transform="translate(-2.8726191,41.891725)">
         <path
            inkscape:connector-curvature="0"
@@ -527,7 +532,7 @@
        inkscape:label="Animamtion_open">
       <g
          id="g1222"
-         inkscape:label="{&quot;attr&quot;:&quot;opac&quot;,&quot;max&quot;:1,&quot;min&quot;:0,&quot;tag&quot;:&quot;@BG2Stat&quot;}"
+         inkscape:label="{&quot;attr&quot;:&quot;opac&quot;,&quot;max&quot;:1,&quot;min&quot;:0,&quot;tag&quot;:&quot;@BG1Stat&quot;}"
          transform="translate(-2.8726191,41.891725)">
         <path
            inkscape:connector-curvature="0"
@@ -580,7 +585,7 @@
        inkscape:label="Aniamtion_Close">
       <g
          id="g1209"
-         inkscape:label="{&quot;attr&quot;:&quot;opac&quot;,&quot;max&quot;:0,&quot;min&quot;:1,&quot;tag&quot;:&quot;@BG1Stat&quot;}"
+         inkscape:label="{&quot;attr&quot;:&quot;opac&quot;,&quot;max&quot;:0,&quot;min&quot;:1,&quot;tag&quot;:&quot;@BG2Stat&quot;}"
          transform="translate(-2.8726191,41.891725)">
         <path
            inkscape:connector-curvature="0"
@@ -615,7 +620,7 @@
        inkscape:label="Animamtion_Open" />
     <g
        id="g1216"
-       inkscape:label="{&quot;attr&quot;:&quot;opac&quot;,&quot;max&quot;:1,&quot;min&quot;:0,&quot;tag&quot;:&quot;@BG1Stat&quot;}"
+       inkscape:label="{&quot;attr&quot;:&quot;opac&quot;,&quot;max&quot;:1,&quot;min&quot;:0,&quot;tag&quot;:&quot;@BG2Stat&quot;}"
        transform="translate(-2.8726191,41.891725)">
       <g
          id="g959"
@@ -653,55 +658,129 @@
        inkscape:label=""
        transform="translate(261.5586,155.15609)">
       <path
-         style="opacity:0.97000002;fill:#4b4b4b;fill-opacity:1;stroke:none;stroke-width:0.38543814;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 3.6929131,3.6937195 v 3.918106 h 0.8428426 a 0.9382572,0.97981988 0 0 0 -0.096118,0.429432 0.9382572,0.97981988 0 0 0 0.938444,0.979787 0.9382572,0.97981988 0 0 0 0.938444,-0.979787 0.9382572,0.97981988 0 0 0 -0.096635,-0.429432 h 5.1392203 0.252182 a 0.9382572,0.97981988 0 0 0 -0.0956,0.429432 0.9382572,0.97981988 0 0 0 0.937927,0.979787 0.9382572,0.97981988 0 0 0 0.938445,-0.979787 0.9382572,0.97981988 0 0 0 -0.09612,-0.429432 h 0.300757 v -2.286164 h -2.237589 v -1.631942 z"
+         style="opacity:0.97000002;fill:#2010f1;fill-opacity:1;stroke:none;stroke-width:1.45908046;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         d="m -44.430788,-136.71897 v 15.82705 h 2.990005 a 3.328488,3.9579493 0 0 0 -0.340995,1.73469 3.328488,3.9579493 0 0 0 3.329154,3.95781 3.328488,3.9579493 0 0 0 3.329151,-3.95781 3.328488,3.9579493 0 0 0 -0.342833,-1.73469 h 18.231499 0.894621 a 3.328488,3.9579493 0 0 0 -0.339144,1.73469 3.328488,3.9579493 0 0 0 3.327317,3.95781 3.328488,3.9579493 0 0 0 3.329152,-3.95781 3.328488,3.9579493 0 0 0 -0.340987,-1.73469 h 1.066942 v -9.23487 h -7.937895 v -6.59218 z"
          id="rect920-2"
          inkscape:connector-curvature="0"
          inkscape:label="{&quot;attr&quot;:&quot;opac&quot;,&quot;max&quot;:1,&quot;min&quot;:0,&quot;tag&quot;:&quot;@manuver&quot;}" />
       <path
-         style="opacity:0.97000002;fill:#4b4b4b;fill-opacity:1;stroke:none;stroke-width:0.38543817;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 14.606974,3.7986215 v 3.917593 h 0.636138 a 0.9382572,0.97981988 0 0 0 -0.181901,0.577742 0.9382572,0.97981988 0 0 0 0.938445,0.979783 0.9382572,0.97981988 0 0 0 0.938443,-0.979783 0.9382572,0.97981988 0 0 0 -0.182417,-0.577742 h 3.348114 a 0.9382572,0.97981988 0 0 0 -0.220141,0.629933 0.9382572,0.97981988 0 0 0 0.938445,0.979787 0.9382572,0.97981988 0 0 0 0.937927,-0.979787 0.9382572,0.97981988 0 0 0 -0.220657,-0.629933 h 0.734322 v -3.917593 z"
+         style="opacity:0.97000002;fill:#00be1b;fill-opacity:1;stroke:none;stroke-width:1.45908058;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         d="m -5.7129195,-136.29522 v 15.82497 h 2.2567138 a 3.328488,3.9579493 0 0 0 -0.645298,2.33379 3.328488,3.9579493 0 0 0 3.32915422,3.95779 3.328488,3.9579493 0 0 0 3.32914708,-3.95779 3.328488,3.9579493 0 0 0 -0.6471279,-2.33379 H 13.787177 a 3.328488,3.9579493 0 0 0 -0.780954,2.54461 3.328488,3.9579493 0 0 0 3.329154,3.95781 3.328488,3.9579493 0 0 0 3.327316,-3.95781 3.328488,3.9579493 0 0 0 -0.782784,-2.54461 h 2.605023 v -15.82497 z"
          id="rect920-5-2"
          inkscape:connector-curvature="0"
          inkscape:label="{&quot;attr&quot;:&quot;opac&quot;,&quot;max&quot;:1,&quot;min&quot;:0,&quot;tag&quot;:&quot;@manuver&quot;}" />
       <text
          xml:space="preserve"
-         style="font-style:normal;font-weight:normal;font-size:2.71758127px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.06793953"
-         x="7.9994678"
-         y="2.8633881"
+         style="font-style:normal;font-weight:normal;font-size:10.28743458px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.25718585"
+         x="-38.37067"
+         y="-116.2357"
          id="text1012"
-         transform="scale(0.8942257,1.1182859)"
+         transform="scale(0.83800709,1.1933073)"
          inkscape:label="{&quot;attr&quot;:&quot;opac&quot;,&quot;max&quot;:1,&quot;min&quot;:0,&quot;tag&quot;:&quot;@manuver&quot;}"><tspan
            sodipodi:role="line"
            id="tspan1010"
-           x="7.9994678"
-           y="2.8633881"
-           style="stroke-width:0.06793953">Manuver</tspan></text>
-      <path
-         style="opacity:0.97000002;fill:#4b4b4b;fill-opacity:1;stroke:none;stroke-width:0.38543814;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m -6.6825994,3.4457925 v 3.9181 h -0.842843 a 0.93825721,0.9798199 0 0 1 0.09612,0.42944 0.93825721,0.9798199 0 0 1 -0.938444,0.97978 0.93825721,0.9798199 0 0 1 -0.938444,-0.97978 0.93825721,0.9798199 0 0 1 0.09664,-0.42944 h -5.1392216 -0.252182 a 0.93825721,0.9798199 0 0 1 0.0956,0.42944 0.93825721,0.9798199 0 0 1 -0.937926,0.97978 0.93825721,0.9798199 0 0 1 -0.938445,-0.97978 0.93825721,0.9798199 0 0 1 0.09612,-0.42944 h -0.300758 v -2.28616 h 2.237585 v -1.63194 z"
-         id="rect920-2-5"
-         inkscape:connector-curvature="0"
-         inkscape:label="{&quot;attr&quot;:&quot;opac&quot;,&quot;max&quot;:1,&quot;min&quot;:0,&quot;tag&quot;:&quot;@gandeng&quot;}" />
-      <path
-         style="opacity:0.97000002;fill:#4b4b4b;fill-opacity:1;stroke:none;stroke-width:0.38543817;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m -5.6723204,3.5506925 v 3.91759 h 0.636137 a 0.93825721,0.9798199 0 0 0 -0.181901,0.57774 0.93825721,0.9798199 0 0 0 0.938446,0.97979 0.93825721,0.9798199 0 0 0 0.9384421,-0.97979 0.93825721,0.9798199 0 0 0 -0.1824171,-0.57774 h 3.34811403 a 0.93825721,0.9798199 0 0 0 -0.220141,0.62994 0.93825721,0.9798199 0 0 0 0.938446,0.97978 0.93825721,0.9798199 0 0 0 0.93792597,-0.97978 0.93825721,0.9798199 0 0 0 -0.220657,-0.62994 h 0.734322 v -3.91759 z"
-         id="rect920-5-2-2"
-         inkscape:connector-curvature="0"
-         inkscape:label="{&quot;attr&quot;:&quot;opac&quot;,&quot;max&quot;:1,&quot;min&quot;:0,&quot;tag&quot;:&quot;@gandeng&quot;}" />
+           x="-38.37067"
+           y="-116.2357"
+           style="stroke-width:0.25718585">Manuver</tspan></text>
       <text
          xml:space="preserve"
-         style="font-style:normal;font-weight:normal;font-size:2.71758127px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.06793953"
-         x="-14.678583"
-         y="2.6416779"
-         id="text1012-0"
-         transform="scale(0.8942257,1.1182859)"
-         inkscape:label="{&quot;attr&quot;:&quot;opac&quot;,&quot;max&quot;:1,&quot;min&quot;:0,&quot;tag&quot;:&quot;@gandeng&quot;}"><tspan
+         style="font-style:normal;font-weight:normal;font-size:10.58333302px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+         x="-213.92345"
+         y="-113.42651"
+         id="text931"><tspan
            sodipodi:role="line"
-           id="tspan1010-4"
-           x="-14.678583"
-           y="2.6416779"
-           style="stroke-width:0.06793953">Gandeng</tspan></text>
+           id="tspan929"
+           x="-213.92345"
+           y="-113.42651"
+           style="stroke-width:0.26458332">Barrier Gate 1</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-weight:normal;font-size:10.58333302px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+         x="-59.319195"
+         y="-93.310188"
+         id="text931-5"><tspan
+           sodipodi:role="line"
+           id="tspan929-1"
+           x="-59.319195"
+           y="-93.310188"
+           style="stroke-width:0.26458332">Barrier Gate 2</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-weight:normal;font-size:10.58333302px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+         x="-33.620502"
+         y="-126.56175"
+         id="text953-0"
+         inkscape:label="{&quot;attr&quot;:&quot;opac&quot;,&quot;max&quot;:1,&quot;min&quot;:0,&quot;tag&quot;:&quot;@manuver&quot;}"><tspan
+           sodipodi:role="line"
+           id="tspan951-8"
+           x="-33.620502"
+           y="-126.56175"
+           style="fill:#ff0000;fill-opacity:1;stroke-width:0.26458332">K</tspan></text>
+      <g
+         id="g966"
+         transform="translate(81.642849)">
+        <path
+           inkscape:label="{&quot;attr&quot;:&quot;opac&quot;,&quot;max&quot;:1,&quot;min&quot;:0,&quot;tag&quot;:&quot;@gandeng&quot;}"
+           inkscape:connector-curvature="0"
+           id="rect920-2-5"
+           d="m -90.939748,-136.71896 v 15.82703 h -2.990019 a 3.328488,3.9579493 0 0 1 0.340993,1.7347 3.328488,3.9579493 0 0 1 -3.32915,3.95779 3.328488,3.9579493 0 0 1 -3.329136,-3.95779 3.328488,3.9579493 0 0 1 0.342811,-1.7347 h -18.231461 -0.89465 a 3.328488,3.9579493 0 0 1 0.33913,1.7347 3.328488,3.9579493 0 0 1 -3.32731,3.95779 3.328488,3.9579493 0 0 1 -3.32916,-3.95779 3.328488,3.9579493 0 0 1 0.34092,-1.7347 h -1.06695 v -9.23486 h 7.93789 v -6.59217 z"
+           style="opacity:0.97000002;fill:#2010f1;fill-opacity:0.97254902;stroke:none;stroke-width:1.45908046;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+        <path
+           inkscape:label="{&quot;attr&quot;:&quot;opac&quot;,&quot;max&quot;:1,&quot;min&quot;:0,&quot;tag&quot;:&quot;@gandeng&quot;}"
+           inkscape:connector-curvature="0"
+           id="rect920-5-2-2"
+           d="m -87.355777,-136.29523 v 15.82498 h 2.256716 a 3.328488,3.9579493 0 0 0 -0.645286,2.33376 3.328488,3.9579493 0 0 0 3.32915,3.95783 3.328488,3.9579493 0 0 0 3.329136,-3.95783 3.328488,3.9579493 0 0 0 -0.647118,-2.33376 h 11.877499 a 3.328488,3.9579493 0 0 0 -0.780958,2.54462 3.328488,3.9579493 0 0 0 3.329165,3.95779 3.328488,3.9579493 0 0 0 3.327305,-3.95779 3.328488,3.9579493 0 0 0 -0.782778,-2.54462 h 2.605018 v -15.82498 z"
+           style="opacity:0.97000002;fill:#00be1b;fill-opacity:0.97254902;stroke:none;stroke-width:1.45908058;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+        <text
+           inkscape:label="{&quot;attr&quot;:&quot;opac&quot;,&quot;max&quot;:1,&quot;min&quot;:0,&quot;tag&quot;:&quot;@gandeng&quot;}"
+           transform="scale(0.8380071,1.1933073)"
+           id="text1012-0"
+           y="-116.23573"
+           x="-135.7957"
+           style="font-style:normal;font-weight:normal;font-size:10.28743458px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.25718585"
+           xml:space="preserve"><tspan
+             style="stroke-width:0.25718585"
+             y="-116.23573"
+             x="-135.7957"
+             id="tspan1010-4"
+             sodipodi:role="line">Gandeng</tspan></text>
+        <text
+           inkscape:label="{&quot;attr&quot;:&quot;opac&quot;,&quot;max&quot;:1,&quot;min&quot;:0,&quot;tag&quot;:&quot;@gandeng&quot;}"
+           id="text953"
+           y="-126.00579"
+           x="-110.24236"
+           style="font-style:normal;font-weight:normal;font-size:10.58333302px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+           xml:space="preserve"><tspan
+             style="fill:#ff0000;fill-opacity:1;stroke-width:0.26458332"
+             y="-126.00579"
+             x="-110.24236"
+             id="tspan951"
+             sodipodi:role="line">K</tspan></text>
+        <text
+           inkscape:label="{&quot;attr&quot;:&quot;opac&quot;,&quot;max&quot;:1,&quot;min&quot;:0,&quot;tag&quot;:&quot;@gandeng&quot;}"
+           id="text953-0-1"
+           y="-125.56025"
+           x="-77.339966"
+           style="font-style:normal;font-weight:normal;font-size:10.58333302px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+           xml:space="preserve"><tspan
+             style="fill:#ff0000;fill-opacity:1;stroke-width:0.26458332"
+             y="-125.56025"
+             x="-77.339966"
+             id="tspan951-8-8"
+             sodipodi:role="line">E</tspan></text>
+      </g>
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-weight:normal;font-size:10.58333302px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+         x="3.6142151"
+         y="-125.42783"
+         id="text953-0-1-3"
+         inkscape:label="{&quot;attr&quot;:&quot;opac&quot;,&quot;max&quot;:1,&quot;min&quot;:0,&quot;tag&quot;:&quot;@manuver&quot;}"><tspan
+           sodipodi:role="line"
+           id="tspan951-8-8-5"
+           x="3.6142151"
+           y="-125.42783"
+           style="fill:#ff0000;fill-opacity:1;stroke-width:0.26458332">E</tspan></text>
     </g>
   </g>
 </svg>

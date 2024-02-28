@@ -2093,9 +2093,9 @@
                 };
 
                 if (WB == 'WB2') {
-                    svgExample = "{{ asset('img/svg/barrier-gate-reverse.svg') }}";
+                    svgExample = "{{ asset('img/svg/barrier-gate-reverse-semarang.svg') }}";
                 } else {
-                    svgExample = "{{ asset('img/svg/barrier-gate.svg') }}";
+                    svgExample = "{{ asset('img/svg/barrier-gate-semarang.svg') }}";
                 }
                 scadavisInit({
                     container: 'bg-svg',
