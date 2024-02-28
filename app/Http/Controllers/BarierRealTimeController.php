@@ -619,6 +619,7 @@ class BarierRealTimeController extends Controller
                                         "gandeng" => ($wb_condition == "short") ? 1 : 0,
                                         "manuver" => ($wb_condition == "long") ? 1 : 0,
                                         "save" => $direction == 'manuver' && $wb_condition == "long" ? true : false,
+                                        "manuver1862" => $direction == 'manuver1862' && $wb_condition == "short" ? true : false,
                                     ]);
 
                                     try {
@@ -843,6 +844,7 @@ class BarierRealTimeController extends Controller
                                         "gandeng" => ($wb_condition == "short") ? 1 : 0,
                                         "manuver" => ($wb_condition == "long") ? 1 : 0,
                                         "save" => $direction == 'manuver' && $wb_condition == "long" ? true : false,
+                                        "manuver1862" => $direction == 'manuver1862' && $wb_condition == "short" ? true : false,
                                     ]);
 
                                     try {
