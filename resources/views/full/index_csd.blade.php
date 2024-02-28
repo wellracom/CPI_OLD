@@ -2118,6 +2118,7 @@
                         sv.storeValue("@Sensor4", parseFloat(data.sensor4));
                         sv.storeValue("@gandeng", parseFloat(data.gandeng));
                         sv.storeValue("@manuver", parseFloat(data.manuver));
+                        sv.storeValue("@manuver1862", parseFloat(data.manuver1862));
                         sv.updateValues();
                     }
 
