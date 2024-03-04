@@ -35,13 +35,13 @@
                         </div>
                         <div class="row mt-3">
                             <div class="col-lg-12 col-sm-12 mb-3">
-                                <div id="pc-allscenario" style="height: 370px; width: 100%;"></div>
+                                <div id="pc-allscenario" style="height: 450px; width: 100%;"></div>
                             </div>
                             <div class="col-lg-6 col-sm-12">
-                                <div id="pc-scenario" style="height: 370px; width: 100%;"></div>
+                                <div id="pc-scenario" style="height: 450px; width: 100%;"></div>
                             </div>
                             <div class="col-lg-6 col-sm-12">
-                                <div id="pc-truck" style="height: 370px; width: 100%;"></div>
+                                <div id="pc-truck" style="height: 450px; width: 100%;"></div>
                             </div>
                         </div>
                         <div class="row mt-2">
@@ -805,7 +805,7 @@
                     type: 'pie',
                     radius: ['45%', '60%'],
                     labelLine: {
-                        length: 30
+                        length: 15
                     },
                     label: {
                         formatter: '{a|{a}}{abg|}\n{hr|}\n  {b|{b}：}{c}  {per|{d}%}  ',
@@ -852,7 +852,6 @@
         }
 
         function barCharts(chartID, chartText, xAxisData, barData) {
-
             let chartDom = document.getElementById(chartID);
             let myChart = echarts.init(chartDom);
             let option;
