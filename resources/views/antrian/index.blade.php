@@ -154,6 +154,6 @@
         setInterval(function() {
             const nextPage = (currentPage % totalPages) + 1;
             getQueue(nextPage);
-        }, 5000);
+        }, 15000);
     </script>
 @endsection

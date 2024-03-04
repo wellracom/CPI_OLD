@@ -482,6 +482,8 @@ class FullRealController extends Controller
             return view('full.index_bima');
         } else if (env('APP_NAME') == 'BARRIER_GATE_LAMPUNGSILO_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_LAMPUNGSILO_DEVELOPMENT') {
             return view('full.index_lampung_silo');
+        } else if (env('APP_NAME') == 'BARRIER_GATE_LAMPUNGFEDMIL_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_LAMPUNGFEDMIL_DEVELOPMENT') {
+            return view('full.index_lampung_fedmil');
         } else {
             return view('full.index');
         }
