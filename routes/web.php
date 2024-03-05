@@ -45,6 +45,7 @@ Route::group(['middleware' => ['auth', 'prevent-back-history']], function () {
 	Route::get('/', [FullRealController::class, 'index']);
 	Route::get('/home', [HomeController::class, 'index']);
 	Route::get('/log', [LogBarierGateController::class, 'index'])->name('log.index');
+	Route::get('logs', [\Rap2hpoutre\LaravelLogViewer\LogViewerController::class, 'index']);
 	Route::get('/sap_log', [LogApiSapController::class, 'index'])->name('log_sap.index');
 	Route::get('/report', [ReportController::class, 'index'])->name('report.index');
 	Route::get('/antrian', [AntrianBarierGateController::class, 'index'])->name('antrian.index');
