@@ -1355,7 +1355,7 @@
                                 action: function() {
                                     $.ajax({
                                         type: "post",
-                                        url: '{{ route('delete.bg') }}',
+                                        url: '{{ route('api_cpi.delete') }}',
                                         data: {
                                             plant: plant,
                                             sequence: sequence,
