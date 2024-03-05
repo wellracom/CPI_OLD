@@ -48,11 +48,11 @@
                                 <div class="col-lg-3 col-sm-12 row-btn-right">
                                     @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
                                         <a href="javascript:void(0)"
-                                            class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
-                                            data-open_gate="BG1" data-wb="1">Open Gate 1</a>
+                                            class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
+                                            data-open_gate="BG2" data-wb="1">Open Gate 2</a>
                                         <a href="javascript:void(0)"
-                                            class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
-                                            data-close_gate="BG1" data-wb="1">Close Gate 1</a>
+                                            class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
+                                            data-close_gate="BG2" data-wb="1">Close Gate 2</a>
                                     @endif
                                 </div>
                                 <div class="col-lg-6 col-sm-12 d-flex justify-content-center p-0 m-0" id="bg-svg">
@@ -60,11 +60,11 @@
                                 <div class="col-lg-3 col-sm-12 row-btn-left">
                                     @if (auth()->user()->role == 'admin' || auth()->user()->role == 'spv')
                                         <a href="javascript:void(0)"
-                                            class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-right"
-                                            data-open_gate="BG2" data-wb="1">Open Gate 2</a>
+                                            class="btn btn-lg form-control btn-outline-primary my-3 btn-gate btn-open-left"
+                                            data-open_gate="BG1" data-wb="1">Open Gate 1</a>
                                         <a href="javascript:void(0)"
-                                            class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-right"
-                                            data-close_gate="BG2" data-wb="1">Close Gate 2</a>
+                                            class="btn btn-lg form-control btn-outline-danger btn-gate btn-close-left"
+                                            data-close_gate="BG1" data-wb="1">Close Gate 1</a>
                                     @endif
                                 </div>
                             </div>
@@ -2139,7 +2139,7 @@
                     console.log('Connection Barrier Gate Established');
                 };
 
-                let svgExample = "{{ asset('img/svg/barrier-gate-reverse.svg') }}";
+                let svgExample = "{{ asset('img/svg/barrier-gate.svg') }}";
                 scadavisInit({
                     container: 'bg-svg',
                     iframeparams: 'frameborder="0" height="360" width="650"',
