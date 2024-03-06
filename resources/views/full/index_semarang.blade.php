@@ -316,7 +316,7 @@
                     let status = data.status;
                     let wb_condition = data.wb_condition;
                     let direction = data.direction;
-                    let truck_no = data.truck_no != null ? data.truck_no.replace(/\s/g, '').split(/(\/[A-Z])?/).filter(
+                    let truck_no = data.truck_no != null ? data.truck_no.replace(/\s/g, '').split(/(\-[A-Z])?/).filter(
                         Boolean) : null;
                     let audioFiles = [];
                     let currentAudioIndex = 0;
@@ -1339,7 +1339,7 @@
                 $(document).on("click", ".btn-plat", function(e) {
                     e.preventDefault();
                     let plat = $(this).data('plat');
-                    let truck_no = plat != null ? plat.replace(/\s/g, '').split(/(\/[A-Z])?/).filter(Boolean) :
+                    let truck_no = plat != null ? plat.replace(/\s/g, '').split(/(\-[A-Z])?/).filter(Boolean) :
                         null;
                     let audioFiles = [];
                     let currentAudioIndex = 0;
@@ -1540,7 +1540,8 @@
                 });
 
                 let url_page = '{{ route('full_page', ':id') }}';
-                url_page = url_page.replace(':id', `?type_scenario=${type_scenario}&next_status=${next_status}`);
+                url_page = url_page.replace(':id',
+                    `?type_scenario=${type_scenario}&next_status=${next_status}`);
 
                 $.fn.DataTable.ext.pager.numbers_length = 5;
                 $('.my-table').DataTable({
@@ -1627,9 +1628,10 @@
                     let status = data.status;
                     let wb_condition = data.wb_condition;
                     let direction = data.direction;
-                    let truck_no = data.truck_no != null ? data.truck_no.replace(/\s/g, '').split(/(\/[A-Z])?/).filter(
+                    let truck_no = data.truck_no != null ? data.truck_no.replace(/\s/g, '').split(/(\-[A-Z])?/).filter(
                         Boolean) : null;
                     let audioFiles = [];
+
                     let currentAudioIndex = 0;
                     if (data.wb && data.open_gate) {
                         if (status !== 'completed') {
