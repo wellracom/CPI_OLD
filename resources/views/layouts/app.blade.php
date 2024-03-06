@@ -148,7 +148,9 @@
                                             @if (env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_PRODUCTION' ||
                                                     env('APP_NAME') == 'BARRIER_GATE_SEPANJANG_DEVELOPMENT' ||
                                                     env('APP_NAME') == 'BARRIER_GATE_MAKASSAR_PRODUCTION' ||
-                                                    env('APP_NAME') == 'BARRIER_GATE_MAKASSAR_DEVELOPMENT')
+                                                    env('APP_NAME') == 'BARRIER_GATE_MAKASSAR_DEVELOPMENT' ||
+                                                    env('APP_NAME') == 'BARRIER_GATE_MEDAN_PRODUCTION' ||
+                                                    env('APP_NAME') == 'BARRIER_GATE_MEDAN_DEVELOPMENT')
                                                 <option value="WB1">Jembatan Timbang 1</option>
                                                 <option value="WB2">Jembatan Timbang 2</option>
                                                 <option value="WB3">Jembatan Timbang 3</option>
