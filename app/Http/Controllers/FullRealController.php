@@ -486,6 +486,8 @@ class FullRealController extends Controller
             return view('full.index_lampung_fedmil');
         } else if (env('APP_NAME') == 'BARRIER_GATE_MEDAN_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_MEDAN_DEVELOPMENT') {
             return view('full.index_medan');
+        } elseif (env('APP_NAME') == 'BARRIER_GATE_PADANG_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_PADANG_DEVELOPMENT') {
+            return view('full.index_padang');
         } else {
             return view('full.index');
         }
