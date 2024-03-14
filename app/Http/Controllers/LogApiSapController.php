@@ -14,7 +14,7 @@ class LogApiSapController extends Controller
         $date_start = $request->date_start ? $request->date_start : "";
         $date_end = $request->date_end ? $request->date_end : "";
 
-        $log = LogApiSap::whereBetween('created_at', [$date_start . " 00:00:00", $date_end . " 23:59:59"])->orderBy('id', 'DESC')->get();
+        $log = LogApiSap::whereBetween('created_at', [$date_start . " 00:00:00", $date_end . " 23:59:59"])->orderBy('id', 'DESC')->select('*');
         if ($request->ajax()) {
             return DataTables::of($log)
                 ->editColumn('created_at', function ($log) {

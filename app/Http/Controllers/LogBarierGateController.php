@@ -16,7 +16,7 @@ class LogBarierGateController extends Controller
         $date_start = $request->date_start;
         $date_end = $request->date_end;
 
-        $log = LogBarierGate::whereBetween('date_at', [$date_start, $date_end])->orderBy('id', 'DESC')->get();
+        $log = LogBarierGate::whereBetween('date_at', [$date_start, $date_end])->orderBy('id', 'DESC')->select('*');
         if ($request->ajax()) {
             return DataTables::of($log)
                 ->addColumn('scale_1', function ($log) {
@@ -49,11 +49,41 @@ class LogBarierGateController extends Controller
 
                     return $scale_2;
                 })
+                ->addColumn('scale_3', function ($log) {
+                    $scale_3 = null;
+                    if ($log->scaling_date_3 || $log->scaling_time_3 || $log->qty_scaling_3) {
+                        $scale_3 .= "
+                    <span class='badge bg-dark'>
+                    $log->scaling_date_3</span> <br>
+                    <span class='badge bg-dark'>
+                    $log->scaling_time_3</span> <br>
+                    <span class='badge bg-dark'>
+                    $log->qty_scaling_3 KG</span>
+                    ";
+                    }
+
+                    return $scale_3;
+                })
+                ->addColumn('scale_4', function ($log) {
+                    $scale_4 = null;
+                    if ($log->scaling_date_4 || $log->scaling_time_4 || $log->qty_scaling_4) {
+                        $scale_4 .= "
+                    <span class='badge bg-dark'>
+                    $log->scaling_date_4</span> <br>
+                    <span class='badge bg-dark'>
+                    $log->scaling_time_4</span> <br>
+                    <span class='badge bg-dark'>
+                    $log->qty_scaling_4 KG</span>
+                    ";
+                    }
+
+                    return $scale_4;
+                })
                 ->editColumn('updated_at', function ($log) {
                     return !empty($log->updated_at) ? date("d-m-Y H:i", strtotime($log->updated_at)) : null;
                 })
 
-                ->rawColumns(['scale_1', 'scale_2', 'updated_at'])
+                ->rawColumns(['scale_1', 'scale_2', 'scale_3', 'scale_4', 'updated_at'])
                 ->addIndexColumn()
                 ->make(true);
         }

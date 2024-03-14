@@ -46,6 +46,8 @@
                                     <th>status</th>
                                     <th>scalling 1</th>
                                     <th>scalling 2</th>
+                                    <th>scalling 3</th>
+                                    <th>scalling 4</th>
                                     <th>ship to party</th>
                                     <th>delivery order no</th>
                                     <th>from storage location</th>
@@ -74,7 +76,7 @@
 
             $.fn.DataTable.ext.pager.numbers_length = 5;
             $('.my-table').DataTable({
-                processing: false,
+                processing: true,
                 serverSide: true,
                 pageLength: 50,
                 lengthMenu: [50, 100, 150, 200],
@@ -133,6 +135,12 @@
                     },
                     {
                         data: 'scale_2'
+                    },
+                    {
+                        data: 'scale_3'
+                    },
+                    {
+                        data: 'scale_4'
                     },
                     {
                         data: 'ship_to_party'
