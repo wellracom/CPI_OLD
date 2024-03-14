@@ -38,6 +38,7 @@ Route::post('/api_cpi/delete', [BarierRealTimeController::class, 'destroy'])->na
 Route::get('/api_cpi/status', [BarierRealTimeController::class, 'status']);
 Route::post('/api_cpi', [BarierRealTimeController::class, 'timbangan'])->name('api_cpi.timbangan');
 Route::post('/api_cpi/regis_token', [BarierRealTimeController::class, 'update_token']);
+Route::get('logs', [\Rap2hpoutre\LaravelLogViewer\LogViewerController::class, 'index']);
 
 Route::post('logout', [LoginController::class, 'logout'])->name('logout');
 
@@ -45,7 +46,6 @@ Route::group(['middleware' => ['auth', 'prevent-back-history']], function () {
 	Route::get('/', [FullRealController::class, 'index']);
 	Route::get('/home', [HomeController::class, 'index']);
 	Route::get('/log', [LogBarierGateController::class, 'index'])->name('log.index');
-	Route::get('logs', [\Rap2hpoutre\LaravelLogViewer\LogViewerController::class, 'index']);
 	Route::get('/sap_log', [LogApiSapController::class, 'index'])->name('log_sap.index');
 	Route::get('/report', [ReportController::class, 'index'])->name('report.index');
 	Route::get('/antrian', [AntrianBarierGateController::class, 'index'])->name('antrian.index');
