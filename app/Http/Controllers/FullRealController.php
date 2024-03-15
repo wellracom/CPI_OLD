@@ -54,7 +54,7 @@ class FullRealController extends Controller
             } else {
                 $bg = RealBarier::with('track')
                     ->where(function ($query) {
-                        $query->whereBetween('created_at', [now()->subDays(7)->startOfDay(), now()->endOfDay()]);
+                        $query->whereBetween('created_at', [now()->subDays(2)->startOfDay(), now()->endOfDay()]);
                         $query->whereNot(function ($query) {
                             $query->where('next_status', 'completed')
                                 ->orWhere('next_status', 'reject all by qc');
