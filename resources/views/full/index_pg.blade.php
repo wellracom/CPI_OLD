@@ -839,10 +839,7 @@
                             }
                         }
 
-                        if (val_bg === `WB${data.wb}`) {
-                            playAudio();
-                        }
-
+                        playAudio();
                     }
 
                     function playAudio() {
@@ -2082,9 +2079,7 @@
                             }
                         }
 
-                        if (val_bg === `WB${data.wb}`) {
-                            playAudio();
-                        }
+                        playAudio();
 
                     }
 
