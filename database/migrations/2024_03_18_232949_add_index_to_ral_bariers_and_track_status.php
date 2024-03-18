@@ -28,10 +28,13 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('real_bariers', function (Blueprint $table) {
-            $table->dropIndex(['idx_plant_real_bariers', 'idx_sequence_real_bariers']);
+            $table->dropIndex('idx_plant_real_bariers');
+            $table->dropIndex('idx_sequence_real_bariers');
         });
         Schema::table('track_status', function (Blueprint $table) {
-            $table->dropIndex(['idx_plant_track_status', 'idx_sequence_track_status', 'idx_arrival_date_track_status']);
+            $table->dropIndex('idx_plant_track_status');
+            $table->dropIndex('idx_sequence_track_status');
+            $table->dropIndex('idx_arrival_date_track_status');
         });
     }
 };
