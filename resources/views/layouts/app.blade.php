@@ -390,8 +390,6 @@
 
     <!-- Control Center for Soft Dashboard: parallax effects, scripts for the example pages etc -->
 
-    @vite(['resources/js/app.js'])
-
     @stack('js')
     @yield('script')
 </body>
