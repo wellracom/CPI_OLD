@@ -1015,156 +1015,51 @@
                     let wb = $(this).data('wb');
                     let open_gate = $(this).data('open_gate');
 
-                    $('#wb-form').modal('show');
+                    $.ajax({
+                        type: "post",
+                        url: '{{ route('get_bearier') }}',
+                        data: {
+                            wb: wb,
+                            open_gate: open_gate,
+                            cache: false,
+                            from: "web-btn",
+                        },
+                        dataType: "json",
+                        success: function(res) {
+                            let audioFiles = [];
+                            let currentAudioIndex = 0;
 
-                    $('.savewb-form').safeform({
-                        timeout: 2000,
-                        submit: function(e) {
-                            e.preventDefault();
-                            if (validateFormData($(this))) {
-                                let formdata = $(this).serializeArray();
-                                $.ajax({
-                                    type: "post",
-                                    url: '{{ route('api_cpi.timbangan') }}',
-                                    data: formdata,
-                                    dataType: "json",
-                                    success: function(res) {
-                                        if (res.status === 'success') {
-                                            Swal.fire({
-                                                icon: 'success',
-                                                title: 'Success!',
-                                                text: `Jembatan timbang ${wb}, Open gate ${open_gate}`,
-                                            }).then(function() {
-                                                $.ajax({
-                                                    type: "post",
-                                                    url: '{{ route('get_bearier') }}',
-                                                    data: {
-                                                        wb: wb,
-                                                        open_gate: open_gate,
-                                                        cache: false,
-                                                        from: "web-btn",
-                                                        plant: getFieldValue(
-                                                            'plant',
-                                                            formdata
-                                                        ),
-                                                        sequence: getFieldValue(
-                                                            'sequence',
-                                                            formdata
-                                                        ),
-                                                        arrival_date: getFieldValue(
-                                                            'arrival_date',
-                                                            formdata
-                                                        ),
-                                                    },
-                                                    dataType: "json",
-                                                    success: function(
-                                                        res) {
-                                                        let
-                                                            audioFiles = [];
-                                                        let currentAudioIndex =
-                                                            0;
+                            audioFiles.push(`/audio/open/wb${wb}-${open_gate}.mp3`);
+                            audioFiles.push(``);
 
-                                                        audioFiles
-                                                            .push(
-                                                                `/audio/open/wb${wb}-${open_gate}.mp3`
-                                                            );
-                                                        audioFiles
-                                                            .push(
-                                                                ``);
+                            function playAudio() {
+                                const audio = new Audio(audioFiles[currentAudioIndex]);
+                                // Move to the next audio file in the array
+                                currentAudioIndex = (currentAudioIndex + 1) % audioFiles.length;
 
-                                                        function playAudio() {
-                                                            const
-                                                                audio =
-                                                                new Audio(
-                                                                    audioFiles[
-                                                                        currentAudioIndex
-                                                                    ]
-                                                                );
-                                                            // Move to the next audio file in the array
-                                                            currentAudioIndex
-                                                                = (currentAudioIndex +
-                                                                    1
-                                                                ) %
-                                                                audioFiles
-                                                                .length;
-
-                                                            if (currentAudioIndex ==
-                                                                0) {
-                                                                audio
-                                                                    .pause();
-                                                                audio
-                                                                    .currentTime =
-                                                                    0;
-                                                            } else {
-                                                                if (
-                                                                    auto
-                                                                ) {
-                                                                    audio
-                                                                        .play();
-                                                                } else {
-                                                                    audio
-                                                                        .pause();
-                                                                    audio
-                                                                        .currentTime =
-                                                                        0;
-                                                                }
-                                                            }
-
-                                                            // Listen for the 'ended' event to play the next audio
-                                                            audio
-                                                                .addEventListener(
-                                                                    'ended',
-                                                                    playAudio
-                                                                );
-                                                        }
-
-                                                        playAudio();
-
-                                                        $('#wb-form')
-                                                            .modal(
-                                                                'hide'
-                                                            );
-                                                        $(".savewb-form input")
-                                                            .val(
-                                                                "");
-                                                        return;
-                                                    },
-                                                    error: function(
-                                                        err) {
-                                                        console.log(
-                                                            err);
-                                                    }
-                                                });
-                                            });
-                                            return;
-                                        } else {
-                                            Swal.fire({
-                                                icon: 'warning',
-                                                title: 'Oops...',
-                                                text: res.message ? res
-                                                    .message :
-                                                    'Erorr system!!!',
-                                            });
-                                            return;
-                                        }
-                                    },
-                                    error: function(xhr, status, error) {
-                                        Swal.fire({
-                                            icon: 'warning',
-                                            title: 'Oops...',
-                                            text: xhr.responseJSON.message ? xhr
-                                                .responseJSON.message :
-                                                'Erorr system!!!',
-                                        });
+                                if (currentAudioIndex == 0) {
+                                    audio.pause();
+                                    audio.currentTime = 0;
+                                } else {
+                                    if (auto) {
+                                        audio.play();
+                                    } else {
+                                        audio.pause();
+                                        audio.currentTime = 0;
                                     }
-                                });
-                            } else {
-                                console.log('Validation failed. Form not submitted.');
+                                }
+
+                                // Listen for the 'ended' event to play the next audio
+                                audio.addEventListener('ended', playAudio);
                             }
+
+                            playAudio();
+                            return;
+                        },
+                        error: function(err) {
+                            console.log(err);
                         }
                     });
-                    return;
-
                 });
                 $(document).on("click", ".btn-close-left", function(e) {
                     e.preventDefault();
@@ -1222,155 +1117,51 @@
                     let wb = $(this).data('wb');
                     let open_gate = $(this).data('open_gate');
 
-                    $('#wb-form').modal('show');
+                    $.ajax({
+                        type: "post",
+                        url: '{{ route('get_bearier') }}',
+                        data: {
+                            wb: wb,
+                            open_gate: open_gate,
+                            cache: false,
+                            from: "web-btn",
+                        },
+                        dataType: "json",
+                        success: function(res) {
+                            let audioFiles = [];
+                            let currentAudioIndex = 0;
 
-                    $('.savewb-form').safeform({
-                        timeout: 2000,
-                        submit: function(e) {
-                            e.preventDefault();
-                            if (validateFormData($(this))) {
-                                let formdata = $(this).serializeArray();
-                                $.ajax({
-                                    type: "post",
-                                    url: '{{ route('api_cpi.timbangan') }}',
-                                    data: formdata,
-                                    dataType: "json",
-                                    success: function(res) {
-                                        if (res.status === 'success') {
-                                            Swal.fire({
-                                                icon: 'success',
-                                                title: 'Success!',
-                                                text: `Jembatan timbang ${wb}, Open gate ${open_gate}`,
-                                            }).then(function() {
-                                                $.ajax({
-                                                    type: "post",
-                                                    url: '{{ route('get_bearier') }}',
-                                                    data: {
-                                                        wb: wb,
-                                                        open_gate: open_gate,
-                                                        cache: false,
-                                                        from: "web-btn",
-                                                        plant: getFieldValue(
-                                                            'plant',
-                                                            formdata
-                                                        ),
-                                                        sequence: getFieldValue(
-                                                            'sequence',
-                                                            formdata
-                                                        ),
-                                                        arrival_date: getFieldValue(
-                                                            'arrival_date',
-                                                            formdata
-                                                        ),
-                                                    },
-                                                    dataType: "json",
-                                                    success: function(
-                                                        res) {
-                                                        let
-                                                            audioFiles = [];
-                                                        let currentAudioIndex =
-                                                            0;
+                            audioFiles.push(`/audio/open/wb${wb}-${open_gate}.mp3`);
+                            audioFiles.push(``);
 
-                                                        audioFiles
-                                                            .push(
-                                                                `/audio/open/wb${wb}-${open_gate}.mp3`
-                                                            );
-                                                        audioFiles
-                                                            .push(
-                                                                ``);
+                            function playAudio() {
+                                const audio = new Audio(audioFiles[currentAudioIndex]);
+                                // Move to the next audio file in the array
+                                currentAudioIndex = (currentAudioIndex + 1) % audioFiles.length;
 
-                                                        function playAudio() {
-                                                            const
-                                                                audio =
-                                                                new Audio(
-                                                                    audioFiles[
-                                                                        currentAudioIndex
-                                                                    ]
-                                                                );
-                                                            // Move to the next audio file in the array
-                                                            currentAudioIndex
-                                                                = (currentAudioIndex +
-                                                                    1
-                                                                ) %
-                                                                audioFiles
-                                                                .length;
-
-                                                            if (currentAudioIndex ==
-                                                                0) {
-                                                                audio
-                                                                    .pause();
-                                                                audio
-                                                                    .currentTime =
-                                                                    0;
-                                                            } else {
-                                                                if (
-                                                                    auto
-                                                                ) {
-                                                                    audio
-                                                                        .play();
-                                                                } else {
-                                                                    audio
-                                                                        .pause();
-                                                                    audio
-                                                                        .currentTime =
-                                                                        0;
-                                                                }
-                                                            }
-
-                                                            // Listen for the 'ended' event to play the next audio
-                                                            audio
-                                                                .addEventListener(
-                                                                    'ended',
-                                                                    playAudio
-                                                                );
-                                                        }
-
-                                                        playAudio();
-
-                                                        $('#wb-form')
-                                                            .modal(
-                                                                'hide'
-                                                            );
-                                                        $(".savewb-form input")
-                                                            .val(
-                                                                "");
-                                                        return;
-                                                    },
-                                                    error: function(
-                                                        err) {
-                                                        console.log(
-                                                            err);
-                                                    }
-                                                });
-                                            });
-                                            return;
-                                        } else {
-                                            Swal.fire({
-                                                icon: 'warning',
-                                                title: 'Oops...',
-                                                text: res.message ? res
-                                                    .message :
-                                                    'Erorr system!!!',
-                                            });
-                                            return;
-                                        }
-                                    },
-                                    error: function(xhr, status, error) {
-                                        Swal.fire({
-                                            icon: 'warning',
-                                            title: 'Oops...',
-                                            text: xhr.responseJSON.message ? xhr
-                                                .responseJSON.message :
-                                                'Erorr system!!!',
-                                        });
+                                if (currentAudioIndex == 0) {
+                                    audio.pause();
+                                    audio.currentTime = 0;
+                                } else {
+                                    if (auto) {
+                                        audio.play();
+                                    } else {
+                                        audio.pause();
+                                        audio.currentTime = 0;
                                     }
-                                });
-                            } else {
-                                console.log('Validation failed. Form not submitted.');
+                                }
+
+                                // Listen for the 'ended' event to play the next audio
+                                audio.addEventListener('ended', playAudio);
                             }
+
+                            playAudio();
+                            return;
+                        },
+                        error: function(err) {
+                            console.log(err);
                         }
                     });
-                    return;
                 });
                 $(document).on("click", ".btn-close-right", function(e) {
                     e.preventDefault();
