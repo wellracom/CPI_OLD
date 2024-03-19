@@ -28,7 +28,7 @@
             Barrier Gate - Lampung Silo
         @elseif (env('APP_NAME') == 'BARRIER_GATE_LAMPUNGFEDMIL_PRODUCTION' ||
                 env('APP_NAME') == 'BARRIER_GATE_LAMPUNGFEDMIL_DEVELOPMENT')
-            Barrier Gate - Lampung Fedmill
+            Barrier Gate - Lampung Feedmill
         @elseif (env('APP_NAME') == 'BARRIER_GATE_DEMAK_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_DEMAK_DEVELOPMENT')
             Barrier Gate - Demak
         @elseif (env('APP_NAME') == 'BARRIER_GATE_BIMA_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_BIMA_DEVELOPMENT')

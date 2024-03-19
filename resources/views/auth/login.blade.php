@@ -49,7 +49,7 @@
                                     @elseif (env('APP_NAME') == 'BARRIER_GATE_LAMPUNGFEDMIL_PRODUCTION' ||
                                             env('APP_NAME') == 'BARRIER_GATE_LAMPUNGFEDMIL_DEVELOPMENT')
                                         <h4 class="font-weight-bolder">Sign In</h4>
-                                        <h6 class="mb-0">PT Charoen Pokphand Indonesia Tbk - Lampung Fedmill</h6>
+                                        <h6 class="mb-0">PT Charoen Pokphand Indonesia Tbk - Lampung Feedmill</h6>
                                         <p class="mb-0">Barrier Gate Application Monitoring</p>
                                     @elseif (env('APP_NAME') == 'BARRIER_GATE_DEMAK_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_DEMAK_DEVELOPMENT')
                                         <h4 class="font-weight-bolder">Sign In</h4>

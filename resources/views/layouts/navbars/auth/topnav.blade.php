@@ -31,7 +31,7 @@
             @elseif (env('APP_NAME') == 'BARRIER_GATE_LAMPUNGFEDMIL_PRODUCTION' ||
                     env('APP_NAME') == 'BARRIER_GATE_LAMPUNGFEDMIL_DEVELOPMENT')
                 <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk - Lampung
-                    Fedmill</span>
+                    Feedmill</span>
             @elseif (env('APP_NAME') == 'BARRIER_GATE_DEMAK_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_DEMAK_DEVELOPMENT')
                 <span class="text-white font-weight-bolder mt-3 ms-2">PT Charoen Pokphand Indonesia Tbk - Demak</span>
             @elseif (env('APP_NAME') == 'BARRIER_GATE_BIMA_PRODUCTION' || env('APP_NAME') == 'BARRIER_GATE_BIMA_DEVELOPMENT')
