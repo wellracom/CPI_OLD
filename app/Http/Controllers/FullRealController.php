@@ -298,7 +298,7 @@ class FullRealController extends Controller
                 })
                 ->addColumn('status_bg', function ($bg) {
                     $next_status = wordwrap($bg->next_status, 10, "<br>\n");
-                    if (strpos($bg->next_status, 'completed') !== false) {
+                    if ($bg->next_status == 'completed') {
                         $qty_scaling_1 = (float)  preg_replace("/[^0-9]/", "", $bg->qty_scaling_1);
                         $qty_scaling_2 = (float)  preg_replace("/[^0-9]/", "", $bg->qty_scaling_2);
                         $qty_scaling_3 = (float)  preg_replace("/[^0-9]/", "", $bg->qty_scaling_3);
@@ -319,7 +319,7 @@ class FullRealController extends Controller
                             <span class='badge bg-primary'>{$this->time_elapsed_string($bg->created_at,$bg->updated_at)}</span> <br>
                             <span class='badge bg-warning'>{$result} KG</span> <br>
                         ";
-                    } else if (strpos($bg->next_status, 'reject') !== false) {
+                    } else if ($bg->next_status == 'reject all by qc') {
                         $status = "
                             <span class='badge bg-danger'>{$next_status}</span>
                         ";
